@@ -281,7 +281,7 @@ public class NavScreen extends Screen implements LocationTracker.Listener, Guida
                 if (guide.active() || guide.arrived()) {
                     guide.stop();
                 } else {
-                    NavHelper.openApp(act, LocationTracker.get(act).location());
+                    chooseApp(v);
                 }
             }
         });
@@ -343,6 +343,38 @@ public class NavScreen extends Screen implements LocationTracker.Listener, Guida
                         for (final OsmApi.Place p : res) placeRow(p, pick);
                     }
                 });
+    }
+
+    /**
+     * "Nav app": the installed navigation apps. The one picked opens now and from then on the
+     * Navigation tile opens it instead of this screen (Setup → Navigation switches back).
+     */
+    private void chooseApp(View key) {
+        List<String> apps = NavHelper.navApps(act);
+        if (apps.isEmpty()) {
+            Ui.toast(act, s("Nije pronađena", "None found"));
+            return;
+        }
+        String cur = NavHelper.chosenApp(act);
+        MibPopup p = new MibPopup(act).columns(apps.size() > 3 ? 2 : 1);
+        for (final String pkg : apps) {
+            android.graphics.drawable.Drawable icon = null;
+            try {
+                icon = act.getPackageManager().getApplicationIcon(pkg);
+            } catch (Exception ignored) {
+            }
+            p.add(NavHelper.label(act, pkg), icon, false, pkg.equals(cur), new Runnable() {
+                @Override
+                public void run() {
+                    Prefs.put(act, Prefs.NAV_PKG, pkg);
+                    Prefs.put(act, Prefs.NAV_USE_APP, true);
+                    com.thecarlauncher.mib.LoadingBanner.flash("nav-app", NavHelper.label(act, pkg) + " — "
+                            + s("vraćanje: Setup → Navigacija", "switch back in Setup → Navigation"), 5000);
+                    NavHelper.openApp(act, LocationTracker.get(act).location());
+                }
+            });
+        }
+        p.show(root, key);
     }
 
     private void showNearby(View key) {

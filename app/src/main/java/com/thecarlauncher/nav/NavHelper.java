@@ -49,6 +49,13 @@ public final class NavHelper {
         return apps.isEmpty() ? null : apps.get(0);
     }
 
+    /** The navigation app the Navigation tile opens, or null for the launcher's own navigation. */
+    public static String chosenApp(Context c) {
+        if (!Prefs.bool(c, Prefs.NAV_USE_APP, false)) return null;
+        String p = Prefs.str(c, Prefs.NAV_PKG, null);
+        return p != null && installed(c.getPackageManager(), p) ? p : null;
+    }
+
     public static String label(Context c, String pkg) {
         if (pkg == null) return "Maps";
         try {

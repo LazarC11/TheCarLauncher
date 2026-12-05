@@ -767,6 +767,16 @@ public class SettingsScreen extends Screen {
     }
 
     private void buildNav() {
+        // What the Navigation tile opens: this launcher's navigation or the chosen app.
+        String chosen = NavHelper.chosenApp(act);
+        action(s("Navigacija otvara", "Navigation opens"), chosen == null ? s("Navigacija launchera", "Launcher navigation")
+                : appLabel(chosen), new Runnable() {
+            public void run() {
+                push(s("Navigacija otvara", "Navigation opens"), new Page() {
+                    public void build() { buildNavOpens(); }
+                });
+            }
+        });
         String pkg = NavHelper.preferred(act);
         action(s("Aplikacija za navigaciju", "Navigation app"), pkg == null ? s("Nije pronađena", "None found")
                 : appLabel(pkg), new Runnable() {
@@ -1897,6 +1907,31 @@ public class SettingsScreen extends Screen {
                 }
             }
         });
+    }
+
+    private void buildNavOpens() {
+        String chosen = NavHelper.chosenApp(act);
+        choice(s("Navigacija launchera", "Launcher navigation"), chosen == null, new Runnable() {
+            public void run() {
+                Prefs.put(act, Prefs.NAV_USE_APP, false);
+                onBack();
+            }
+        });
+        for (final String p : NavHelper.navApps(act)) {
+            LinearLayout row = choice(appLabel(p), p.equals(chosen), new Runnable() {
+                public void run() {
+                    Prefs.put(act, Prefs.NAV_PKG, p);
+                    Prefs.put(act, Prefs.NAV_USE_APP, true);
+                    onBack();
+                }
+            });
+            try {
+                ImageView iv = new ImageView(act);
+                iv.setImageDrawable(act.getPackageManager().getApplicationIcon(p));
+                addLeading(row, iv);
+            } catch (Exception ignored) {
+            }
+        }
     }
 
     private void address(final String name, final String key) {

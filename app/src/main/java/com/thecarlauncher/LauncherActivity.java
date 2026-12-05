@@ -637,6 +637,15 @@ public class LauncherActivity extends Activity implements LocationTracker.Listen
      * reachable tuner). Only when the built-in radio is switched off in Setup does this go
      * straight to the factory radio app.
      */
+    /** MENU → Navigation: the launcher's navigation, or the navigation app chosen for it. */
+    public void openNavigation() {
+        if (com.thecarlauncher.nav.NavHelper.chosenApp(this) != null) {
+            com.thecarlauncher.nav.NavHelper.openApp(this, LocationTracker.get(this).location());
+            return;
+        }
+        show(NAV, true);
+    }
+
     public void openRadio() {
         // The built-in radio needs the QF MCU tuner; elsewhere the factory radio app is the radio.
         boolean internal = Prefs.bool(this, Prefs.RADIO_INTERNAL, true)
