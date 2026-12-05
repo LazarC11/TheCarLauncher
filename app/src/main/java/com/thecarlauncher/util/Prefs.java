@@ -13,6 +13,8 @@ public final class Prefs {
     public static final String UNITS = "units";
     public static final String VEHICLE = "vehicle_name";
     public static final String NAV_PKG = "nav_pkg";
+    /** The Navigation tile opens the chosen navigation app instead of the launcher's navigation. */
+    public static final String NAV_USE_APP = "nav_use_app";
     public static final String PHONE_PKG = "phone_pkg";
     public static final String HOME_ADDR = "home_addr";
     public static final String WORK_ADDR = "work_addr";

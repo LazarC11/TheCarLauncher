@@ -54,7 +54,7 @@ public class MenuScreen extends Screen implements AppRepository.Listener {
             public void run() { act.show(LauncherActivity.VEHICLE, true); }
         }));
         main.add(tile(Mib.t(act, "Navigacija", "Navigation"), R.drawable.ui_tile_nav, new Runnable() {
-            public void run() { act.show(LauncherActivity.NAV, true); }
+            public void run() { act.openNavigation(); }
         }));
         main.add(tile(Mib.t(act, "Podešavanja", "Setup"), R.drawable.ui_tile_settings, new Runnable() {
             public void run() { act.show(LauncherActivity.SETTINGS, true); }
