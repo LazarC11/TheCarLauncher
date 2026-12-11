@@ -1,4 +1,6 @@
 [en]
 - Setup: the back key in the corner is also on Setup's first page, so Setup can always be left to the home screen (units and phones without a MENU key).
+- Vehicle → Service: set your own service intervals (oil change every … km, service every … months). "Service done today" schedules the next service with them.
 [sr]
 - Setup: taster za nazad u uglu je i na prvoj strani Setup-a, pa se iz Setup-a uvek može vratiti na početni ekran (uređaji i telefoni bez MENU tastera).
+- Vozilo → Servis: sopstveni servisni intervali (zamena ulja na svakih … km, servis na svakih … meseci). „Servis obavljen danas” po njima zakazuje sledeći servis.

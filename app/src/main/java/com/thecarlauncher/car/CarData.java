@@ -49,7 +49,8 @@ public final class CarData {
     public static final double DEFAULT_TANK = 44; // Corsa C fuel tank, litres
     private static final String P_ODO = "car_odo_km", P_ODO_LIFE = "car_odo_life_km", P_FUEL = "car_fuel_log",
             P_TANK = "car_tank", P_OIL_KM = "car_oil_km", P_OIL_DATE = "car_oil_date",
-            P_REG_DATE = "car_reg_date", P_TYRES = "car_tyre_reminder", P_WINTER = "car_winter_tyres";
+            P_REG_DATE = "car_reg_date", P_TYRES = "car_tyre_reminder", P_WINTER = "car_winter_tyres",
+            P_EVERY_KM = "car_service_every_km", P_EVERY_MONTHS = "car_service_every_months";
 
     private final Context c;
 
@@ -205,11 +206,22 @@ public final class CarData {
     public void setWinterTyres(boolean on) { Prefs.put(c, P_WINTER, on); }
 
     /** Oil service: logs it as done now and sets the next one 15 000 km / one year away. */
+    /** Oil change interval in km (Vehicle → Service; 15,000 by default). */
+    public double serviceEveryKm() { return d(P_EVERY_KM, 15000); }
+
+    public void setServiceEveryKm(double km) { put(P_EVERY_KM, Math.max(500, Math.min(100000, km))); }
+
+    /** Service interval in months (12 by default). */
+    public int serviceEveryMonths() { return (int) Math.round(d(P_EVERY_MONTHS, 12)); }
+
+    public void setServiceEveryMonths(double months) { put(P_EVERY_MONTHS, Math.max(1, Math.min(60, Math.round(months)))); }
+
+    /** Service done today: the next one is one interval away (in km and in months). */
     public void oilServiceDone() {
         double odo = currentKm();
-        setOilDueKm(Math.round((odo + 15000) / 100.0) * 100.0);
+        setOilDueKm(Math.round((odo + serviceEveryKm()) / 100.0) * 100.0);
         Calendar cal = Calendar.getInstance();
-        cal.add(Calendar.YEAR, 1);
+        cal.add(Calendar.MONTH, serviceEveryMonths());
         setOilDueDate(cal.getTimeInMillis());
     }
 
