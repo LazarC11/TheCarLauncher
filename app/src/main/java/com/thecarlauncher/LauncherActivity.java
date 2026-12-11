@@ -536,28 +536,29 @@ public class LauncherActivity extends Activity implements LocationTracker.Listen
                     ViewGroup.LayoutParams.MATCH_PARENT));
         }
         v.setVisibility(View.VISIBLE);
-        if (animate) slideIn(v, goingBack);
+        if (animate) swivelIn(v, goingBack);
         s.onShow();
         Mib.keyFeedback(v);
     }
 
     /**
-     * Tabs open like the factory MIB: the new page fades in while moving in from the side (from
-     * the right going forward, from the left going back). The swivel is only for menus inside a
-     * tab (Screen.swivel).
+     * Pages swivel in like the factory MIB: the new page turns in around a vertical edge (the left
+     * one going forward, the right one going back), fading in as it comes flat.
      */
-    private void slideIn(final View v, boolean back) {
+    private void swivelIn(final View v, boolean back) {
         v.animate().cancel();
         float w = content.getWidth() > 0 ? content.getWidth() : getResources().getDisplayMetrics().widthPixels;
-        v.setRotationY(0f);
-        v.setTranslationX((back ? -1 : 1) * w * 0.18f);
+        v.setCameraDistance(w * 6f);
+        v.setPivotY((content.getHeight() > 0 ? content.getHeight() : w / 2f) / 2f);
+        v.setPivotX(back ? w : 0f);
+        v.setRotationY(back ? -62f : 62f);
         v.setAlpha(0f);
-        v.animate().translationX(0f).alpha(1f).setDuration(300)
+        v.animate().rotationY(0f).alpha(1f).setDuration(340)
                 .setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f))
                 .withEndAction(new Runnable() {
                     @Override
                     public void run() {
-                        v.setTranslationX(0f);
+                        v.setRotationY(0f);
                         v.setAlpha(1f);
                     }
                 }).start();
