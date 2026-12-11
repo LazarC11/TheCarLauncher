@@ -141,9 +141,20 @@ public class SettingsScreen extends Screen {
 
     // ---- Navigation between pages ------------------------------------------------------------
 
-    private void push(String t, Page p) {
-        stack.add(new Entry(t, p));
-        render();
+    private void push(String t, final Page p) {
+        final Entry e = new Entry(t, p);
+        if (stack.isEmpty() || content == null) {
+            stack.add(e);
+            render();
+            return;
+        }
+        swivel(false, new Runnable() {
+            @Override
+            public void run() {
+                stack.add(e);
+                render();
+            }
+        });
     }
 
     private void render() {
@@ -154,11 +165,6 @@ public class SettingsScreen extends Screen {
         act.updateBackArrow();
         content.removeAllViews();
         e.page.build();
-        // Pages fade in like the rest of the launcher (not when only refreshing values).
-        if (!quietRender) {
-            content.setAlpha(0f);
-            content.animate().alpha(1f).setDuration(180).start();
-        }
         quietRender = false;
         scroll.scrollTo(0, 0);
         scroll.post(new Runnable() {
@@ -188,8 +194,13 @@ public class SettingsScreen extends Screen {
             render();
             return false;
         }
-        stack.remove(stack.size() - 1);
-        render();
+        swivel(true, new Runnable() {
+            @Override
+            public void run() {
+                if (stack.size() > 1) stack.remove(stack.size() - 1);
+                render();
+            }
+        });
         return true;
     }
 
@@ -363,6 +374,9 @@ public class SettingsScreen extends Screen {
         colorStepper(s("Zasićenost", "Saturation"), 0, 10);
         colorStepper(s("Kontrast", "Contrast"), 1, 5);
         colorStepper(s("Toplina boja", "Warmth"), 2, 1);
+        toggle(s("Ikone aplikacija u MIB stilu", "App icons in the MIB style"), Prefs.MIB_ICONS, true, new Runnable() {
+            public void run() { com.thecarlauncher.apps.AppRepository.get(act).makeTiles(); }
+        });
         toggle(s("Pun ekran (sakrij Android trake)", "Full screen (hide Android bars)"), Prefs.IMMERSIVE, false, true);
         note(s("Profil boja menja sliku launchera (sve njegove ekrane, i mapu). Boje drugih aplikacija mogu se menjati tek kada launcher postane sistemska aplikacija.",
                 "The colour profile changes the launcher's picture (all its screens, the map too). Other apps' colours can only be changed once the launcher is a system app."));

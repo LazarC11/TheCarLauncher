@@ -17,11 +17,15 @@ import com.thecarlauncher.util.Prefs;
 
 import java.util.List;
 
-/** The MENU page: 4×2 tiles, a second page of favourite apps, page dots at the bottom. */
+/**
+ * The MENU page: 4×2 tiles, then pages of favourite apps (8 tiles each, as many pages as needed;
+ * the Favourites folder first), page dots at the bottom.
+ */
 public class MenuScreen extends Screen implements AppRepository.Listener {
     private MibPager pager;
     private LinearLayout dots;
-    private Grid favPage;
+    /** Favourites shown on the pages after the first, to rebuild only when they change. */
+    private String favShown;
 
     public MenuScreen(LauncherActivity act) {
         super(act);
@@ -60,8 +64,6 @@ public class MenuScreen extends Screen implements AppRepository.Listener {
             public void run() { act.show(LauncherActivity.SETTINGS, true); }
         }));
         pager.addView(main);
-        favPage = new Grid();
-        pager.addView(favPage);
         root.addView(pager);
 
         dots = new LinearLayout(act);
@@ -76,7 +78,6 @@ public class MenuScreen extends Screen implements AppRepository.Listener {
                 updateDots(page);
             }
         });
-        buildDots();
         buildFavourites();
         return root;
     }
@@ -93,28 +94,59 @@ public class MenuScreen extends Screen implements AppRepository.Listener {
     }
 
     private void buildFavourites() {
-        favPage.removeAllViews();
         List<AppRepository.App> favs = AppRepository.get(act).favourites();
+        StringBuilder sig = new StringBuilder();
+        boolean mib = Prefs.bool(act, Prefs.MIB_ICONS, true);
+        for (AppRepository.App a : favs) sig.append(a.key()).append(a.tile != null ? "+|" : "|");
+        sig.append(Mib.t(act, "Omiljene", "Favourites")).append(mib);
+        if (sig.toString().equals(favShown)) return;
+        favShown = sig.toString();
+
+        // Folder first, then the apps, then "Add"; 8 tiles a page, as many pages as that takes.
+        List<View> tiles = new java.util.ArrayList<>();
+        MibTile folder = mib ? MibTile.artwork(act, Mib.t(act, "Omiljene", "Favourites"),
+                com.thecarlauncher.apps.IconStyler.resTile(act, R.drawable.ui_ic_folder))
+                : new MibTile(act, Mib.t(act, "Omiljene", "Favourites"), R.drawable.ui_ic_folder);
+        folder.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                act.openFolder();
+            }
+        });
+        tiles.add(folder);
         for (final AppRepository.App a : favs) {
-            MibTile t = new MibTile(act, a.label, a.icon, true);
+            MibTile t = a.tile != null ? MibTile.artwork(act, a.label, a.tile) : new MibTile(act, a.label, a.icon, true);
             t.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
                     AppRepository.launch(act, a);
                 }
             });
-            favPage.add(t);
+            tiles.add(t);
         }
-        if (favs.size() < 8) {
-            MibTile add = new MibTile(act, Mib.t(act, "Dodaj", "Add"), R.drawable.ui_ic_plus);
-            add.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    act.show(LauncherActivity.APPS, true);
-                }
-            });
-            favPage.add(add);
+        MibTile add = mib ? MibTile.artwork(act, Mib.t(act, "Dodaj", "Add"),
+                com.thecarlauncher.apps.IconStyler.resTile(act, R.drawable.ui_ic_plus))
+                : new MibTile(act, Mib.t(act, "Dodaj", "Add"), R.drawable.ui_ic_plus);
+        add.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                act.show(LauncherActivity.APPS, true);
+            }
+        });
+        tiles.add(add);
+
+        int keep = pager.page();
+        while (pager.getChildCount() > 1) pager.removeViewAt(pager.getChildCount() - 1);
+        Grid page = null;
+        for (int i = 0; i < tiles.size(); i++) {
+            if (i % 8 == 0) {
+                page = new Grid();
+                pager.addView(page);
+            }
+            page.add(tiles.get(i));
         }
+        buildDots();
+        if (keep >= pager.getChildCount()) pager.setPage(pager.getChildCount() - 1);
     }
 
     private void buildDots() {

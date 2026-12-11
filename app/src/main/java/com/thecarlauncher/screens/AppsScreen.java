@@ -35,13 +35,27 @@ public class AppsScreen extends Screen implements AppRepository.Listener {
     private View root;
     private String query = "";
     private MibBar.Key searchKey;
+    /** Showing the Favourites folder (MENU page 2) instead of all apps. */
+    private boolean folder;
+    private TextView folderHint;
 
     public AppsScreen(LauncherActivity act) {
         super(act);
     }
 
     @Override
-    public String title() { return s("Aplikacije", "Apps"); }
+    public String title() { return folder ? s("Omiljene", "Favourites") : s("Aplikacije", "Apps"); }
+
+    /** Folder mode: only the apps put in the Favourites folder. */
+    public void setFolder(boolean on) {
+        if (folder == on) return;
+        folder = on;
+        query = "";
+        if (list != null) {
+            filter();
+            list.setSelection(0);
+        }
+    }
 
     private String s(String sr, String en) { return Mib.t(act, sr, en); }
 
@@ -80,6 +94,13 @@ public class AppsScreen extends Screen implements AppRepository.Listener {
                 return true;
             }
         });
+        // Empty folder: how to fill it.
+        folderHint = Mib.text(act, s("Dugo pritisnite aplikaciju u Aplikacijama → Dodaj u Omiljene",
+                "Long-press an app in Apps → Add to Favourites"), 24, Mib.regular(act), Mib.GREY);
+        folderHint.setGravity(Gravity.CENTER);
+        folderHint.setPadding(0, Mib.px(act, 30), 0, Mib.px(act, 30));
+        folderHint.setVisibility(View.GONE);
+        la.addView(folderHint, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         la.addView(list, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         r.addView(la, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
@@ -94,6 +115,7 @@ public class AppsScreen extends Screen implements AppRepository.Listener {
             @Override
             public void onClick(View v) {
                 query = "";
+                folder = false;
                 filter();
             }
         });
@@ -144,11 +166,13 @@ public class AppsScreen extends Screen implements AppRepository.Listener {
     private void filter() {
         String q = query.trim().toLowerCase(Locale.getDefault());
         shown.clear();
-        for (AppRepository.App a : AppRepository.get(act).all()) {
+        AppRepository repo = AppRepository.get(act);
+        for (AppRepository.App a : folder ? repo.folder() : repo.all()) {
             if (q.length() == 0 || a.label.toLowerCase(Locale.getDefault()).contains(q)) shown.add(a);
         }
         searchKey.setActive(q.length() > 0);
-        listTitle.setText(s("Aplikacije", "Apps") + "  —  " + shown.size());
+        listTitle.setText((folder ? s("Omiljene", "Favourites") : s("Aplikacije", "Apps")) + "  —  " + shown.size());
+        folderHint.setVisibility(folder && q.length() == 0 && shown.isEmpty() ? View.VISIBLE : View.GONE);
         adapter.notifyDataSetChanged();
     }
 
@@ -158,6 +182,8 @@ public class AppsScreen extends Screen implements AppRepository.Listener {
         MibPopup m = new MibPopup(act).columns(1);
         m.add(repo.isFavourite(a) ? s("Ukloni iz MENU", "Remove from MENU") : s("Dodaj u MENU", "Add to MENU"),
                 R.drawable.ui_ic_home, false, new Runnable() { public void run() { repo.toggleFavourite(a); filter(); } });
+        m.add(repo.inFolder(a) ? s("Ukloni iz Omiljenih", "Remove from Favourites") : s("Dodaj u Omiljene", "Add to Favourites"),
+                R.drawable.ui_ic_folder, false, new Runnable() { public void run() { repo.toggleFolder(a); filter(); } });
         m.add(s("Koristi kao telefon", "Use as phone app"), R.drawable.ui_ic_phone, false,
                 new Runnable() { public void run() { Prefs.put(act, Prefs.PHONE_PKG, a.pkg); } });
         m.add(s("Koristi kao radio", "Use as radio app"), R.drawable.ui_ic_radio, false,
