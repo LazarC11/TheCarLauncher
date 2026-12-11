@@ -1,4 +1,6 @@
 [en]
-- Page animations are back to how they were before 4.19.0 (the new tab and menu animations are taken out for now).
+- Home screen tiles no longer light up when touched, like the factory MENU.
+- Page animations are as before 4.19.0.
 [sr]
-- Animacije strana su vraćene na stanje pre 4.19.0 (nove animacije kartica i menija su za sada uklonjene).
+- Pločice početnog ekrana više ne svetle na dodir, kao u fabričkom MENU-u.
+- Animacije strana su kao pre 4.19.0.

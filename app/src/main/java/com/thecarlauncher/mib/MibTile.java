@@ -27,7 +27,8 @@ public class MibTile extends ViewGroup {
         super(c);
         this.appIcon = appIcon;
         box = new FrameLayout(c);
-        box.setBackground(Mib.tile(c));
+        // MENU tiles show no touch feedback (as the factory home screen): the page just opens.
+        box.setBackground(Mib.skin(c, com.thecarlauncher.R.drawable.ui_skin_tile, 12, 12));
         box.setDuplicateParentStateEnabled(true);
         icon = new ImageView(c);
         icon.setImageDrawable(d);
