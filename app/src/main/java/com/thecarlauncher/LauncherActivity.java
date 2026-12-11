@@ -498,6 +498,11 @@ public class LauncherActivity extends Activity implements LocationTracker.Listen
             idx = com.thecarlauncher.screens.WelcomeScreen.inProgress(this) ? WELCOME : INTRO;
         }
         hideKeyboard();
+        // Apps opened from anywhere but the folder tile show all apps (going back keeps the mode).
+        if (idx == APPS && !goingBack && screens[APPS] instanceof com.thecarlauncher.screens.AppsScreen) {
+            ((com.thecarlauncher.screens.AppsScreen) screens[APPS]).setFolder(folderNext);
+        }
+        folderNext = false;
         if (idx == current) return;
         if (!goingBack) {
             if (idx == MENU) {
@@ -637,6 +642,15 @@ public class LauncherActivity extends Activity implements LocationTracker.Listen
      * reachable tuner). Only when the built-in radio is switched off in Setup does this go
      * straight to the factory radio app.
      */
+    /** The next show(APPS) opens the Favourites folder instead of all apps. */
+    private boolean folderNext;
+
+    /** MENU page 2 → Favourites: the Apps list with only the folder's apps. */
+    public void openFolder() {
+        folderNext = true;
+        show(APPS, true);
+    }
+
     /** MENU → Navigation: the launcher's navigation, or the navigation app chosen for it. */
     public void openNavigation() {
         if (com.thecarlauncher.nav.NavHelper.chosenApp(this) != null) {

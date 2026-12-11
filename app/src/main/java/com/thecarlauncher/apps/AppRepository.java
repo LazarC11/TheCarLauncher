@@ -252,13 +252,41 @@ public final class AppRepository {
 
     public void toggleFavourite(App a) {
         List<String> keys = new ArrayList<>(favouriteKeys());
-        if (!keys.remove(a.key())) {
-            if (keys.size() >= 4) keys.remove(0);
-            keys.add(a.key());
-        }
+        // As many as the driver wants: MENU adds pages for them.
+        if (!keys.remove(a.key())) keys.add(a.key());
         StringBuilder sb = new StringBuilder();
         for (String k : keys) sb.append(k).append('|');
         Prefs.put(app, Prefs.FAVOURITES, sb.toString());
+        for (Listener l : listeners) l.onAppsChanged();
+    }
+
+    // ---- Favourites folder (a tile on MENU page 2 that opens its own app list) ----------------
+
+    public List<String> folderKeys() {
+        List<String> out = new ArrayList<>();
+        String raw = Prefs.str(app, Prefs.FOLDER, "");
+        for (String s : raw.split("\\|")) if (s.length() > 0) out.add(s);
+        return out;
+    }
+
+    /** The folder's apps, A–Z. */
+    public List<App> folder() {
+        List<String> keys = folderKeys();
+        List<App> out = new ArrayList<>();
+        for (App a : all()) if (keys.contains(a.key())) out.add(a);
+        return out;
+    }
+
+    public boolean inFolder(App a) {
+        return folderKeys().contains(a.key());
+    }
+
+    public void toggleFolder(App a) {
+        List<String> keys = folderKeys();
+        if (!keys.remove(a.key())) keys.add(a.key());
+        StringBuilder sb = new StringBuilder();
+        for (String k : keys) sb.append(k).append('|');
+        Prefs.put(app, Prefs.FOLDER, sb.toString());
         for (Listener l : listeners) l.onAppsChanged();
     }
 

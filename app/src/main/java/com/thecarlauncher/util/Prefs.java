@@ -22,6 +22,8 @@ public final class Prefs {
     public static final String MAP_ZOOM = "map_zoom";
     public static final String RESUME_MEDIA = "resume_media";
     public static final String FAVOURITES = "favourites";
+    /** Apps in the Favourites folder on MENU page 2 ("key|key|"). */
+    public static final String FOLDER = "fav_folder";
     public static final String LAST_QUEUE = "last_queue";
     public static final String LAST_TRACK = "last_track";
     public static final String LAST_POS = "last_pos";

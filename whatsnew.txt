@@ -1,8 +1,6 @@
 [en]
-- Navigation: the "Nav app" key lists your navigation apps; the one you pick opens, and from then on the Navigation tile opens it. Switch back to the launcher's navigation in Setup → Navigation → Navigation opens.
-- hzbhd units: Bluetooth music shows the song when the phone sends it in another field than the title.
-- hzbhd units: the launcher keeps coming back over the factory radio app for ten seconds after switching to radio.
+- MENU page 2: as many apps as you like. New pages are added as you pin more apps.
+- Favourites folder: the first tile on MENU page 2 opens a list of your favourite apps. Add or remove apps by long-pressing them in Apps → Add to Favourites.
 [sr]
-- Navigacija: taster "Aplikacija" prikazuje aplikacije za navigaciju; izabrana se otvara, i od tada je otvara i pločica Navigacija. Povratak na navigaciju launchera: Setup → Navigacija → Navigacija otvara.
-- hzbhd uređaji: Bluetooth muzika prikazuje pesmu i kada je telefon pošalje u drugom polju umesto u nazivu.
-- hzbhd uređaji: launcher se deset sekundi posle uključivanja radija vraća preko fabričke radio aplikacije.
+- MENU strana 2: koliko god aplikacija želite. Nove strane se dodaju kako dodajete aplikacije.
+- Folder Omiljene: prva pločica na MENU strani 2 otvara listu omiljenih aplikacija. Dodajte ili uklonite aplikaciju dugim pritiskom u Aplikacijama → Dodaj u Omiljene.
