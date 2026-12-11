@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <!-- Mib.swivel: the page change waiting for the page to turn edge-on. -->
-    <item name="swivel_pending" type="id" />
-</resources>
