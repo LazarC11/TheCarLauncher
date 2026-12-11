@@ -2,7 +2,9 @@
 - MENU page 2: as many apps as you like. New pages are added as you pin more apps.
 - Favourites folder: the first tile on MENU page 2 opens a list of your favourite apps. Add or remove apps by long-pressing them in Apps → Add to Favourites.
 - Home screen apps get factory-style icons: each app's own icon is traced in the thin silver line of the VW tiles. Switch back to the apps' own icons in Setup → Screen.
+- Animations as in the factory MIB: tabs fade in from the side; menus inside a tab (Setup, Bluetooth) turn around their middle. Home screen tiles no longer light up when touched.
 [sr]
 - MENU strana 2: koliko god aplikacija želite. Nove strane se dodaju kako dodajete aplikacije.
 - Folder Omiljene: prva pločica na MENU strani 2 otvara listu omiljenih aplikacija. Dodajte ili uklonite aplikaciju dugim pritiskom u Aplikacijama → Dodaj u Omiljene.
 - Aplikacije na početnom ekranu dobijaju fabričke ikone: ikona svake aplikacije se iscrtava tankom srebrnom linijom kao VW pločice. Povratak na originalne ikone: Setup → Ekran.
+- Animacije kao u fabričkom MIB-u: kartice ulaze sa strane uz pretapanje; meniji unutar kartice (Setup, Bluetooth) se okreću oko sredine. Pločice početnog ekrana više ne svetle na dodir.

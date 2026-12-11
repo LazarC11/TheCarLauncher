@@ -171,6 +171,46 @@ public final class Mib {
         return ColorStateList.valueOf(color);
     }
 
+    /**
+     * The factory swivel for menus inside a tab: the page turns around a vertical line down its
+     * middle until edge-on, changes to the new menu, and turns on flat again. Going back turns the
+     * other way.
+     */
+    public static void swivel(final android.view.View v, final boolean back, final Runnable change) {
+        if (v == null || v.getWidth() == 0 || !v.isShown()) {
+            change.run();
+            return;
+        }
+        // A turn still running (a quick second tap): finish its change first.
+        Object pending = v.getTag(com.thecarlauncher.R.id.swivel_pending);
+        v.setTag(com.thecarlauncher.R.id.swivel_pending, null);
+        v.animate().cancel();
+        if (pending instanceof Runnable) ((Runnable) pending).run();
+        v.setRotationY(0f);
+        v.setCameraDistance(v.getWidth() * 6f);
+        v.setTag(com.thecarlauncher.R.id.swivel_pending, change);
+        v.setPivotX(v.getWidth() / 2f);
+        v.setPivotY(v.getHeight() / 2f);
+        final float turn = back ? -90f : 90f;
+        v.animate().rotationY(turn).setDuration(150)
+                .setInterpolator(new android.view.animation.AccelerateInterpolator(1.2f))
+                .withEndAction(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (v.getTag(com.thecarlauncher.R.id.swivel_pending) != change) return;
+                        v.setTag(com.thecarlauncher.R.id.swivel_pending, null);
+                        change.run();
+                        v.setRotationY(-turn);
+                        v.animate().rotationY(0f).setDuration(190)
+                                .setInterpolator(new android.view.animation.DecelerateInterpolator(1.4f))
+                                .withEndAction(new Runnable() {
+                                    @Override
+                                    public void run() { v.setRotationY(0f); }
+                                }).start();
+                    }
+                }).start();
+    }
+
     /** Text keys (framed boxes without an icon): the caption turns the ambient colour. */
     public static void pressText(TextView t) {
         t.setTextColor(pressTint(t.getCurrentTextColor()));

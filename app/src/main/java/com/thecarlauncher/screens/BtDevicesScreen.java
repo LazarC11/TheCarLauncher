@@ -121,7 +121,7 @@ public class BtDevicesScreen extends Screen implements BtDevices.Listener {
         bt().refresh();
         lastConnected = bt().connectedAddress();
         main.post(poll);
-        render(true);
+        render(false);
     }
 
     @Override
@@ -136,8 +136,13 @@ public class BtDevicesScreen extends Screen implements BtDevices.Listener {
     @Override
     public boolean onBack() {
         if (newDevice) {
-            newDevice = false;
-            render(true);
+            swivel(true, new Runnable() {
+                @Override
+                public void run() {
+                    newDevice = false;
+                    render(false);
+                }
+            });
             return true;
         }
         return false;
@@ -160,8 +165,13 @@ public class BtDevicesScreen extends Screen implements BtDevices.Listener {
     };
 
     private void openNewDevice() {
-        newDevice = true;
-        render(true);
+        swivel(false, new Runnable() {
+            @Override
+            public void run() {
+                newDevice = true;
+                render(false);
+            }
+        });
         if (!bt().isConnected()) bt().search();
     }
 
@@ -173,10 +183,6 @@ public class BtDevicesScreen extends Screen implements BtDevices.Listener {
         content.removeAllViews();
         if (newDevice) buildNew();
         else buildList();
-        if (fade) {
-            content.setAlpha(0f);
-            content.animate().alpha(1f).setDuration(180).start();
-        }
     }
 
     private void buildList() {
