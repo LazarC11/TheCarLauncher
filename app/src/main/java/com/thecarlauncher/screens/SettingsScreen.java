@@ -150,7 +150,9 @@ public class SettingsScreen extends Screen {
         if (content == null || stack.isEmpty()) return;
         Entry e = stack.get(stack.size() - 1);
         title.setText(e.title);
-        back.setVisibility(stack.size() > 1 ? View.VISIBLE : View.GONE);
+        // Always shown: on the first page it goes back to where Setup was opened from (MENU),
+        // so the page can be left without a hardware MENU / back key.
+        back.setVisibility(View.VISIBLE);
         act.updateBackArrow();
         content.removeAllViews();
         e.page.build();

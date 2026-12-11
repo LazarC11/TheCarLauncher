@@ -402,6 +402,10 @@ public class VehicleScreen extends Screen implements LocationTracker.Listener {
         row.addView(box, new LinearLayout.LayoutParams(Mib.px(act, 42), Mib.px(act, 42)));
     }
 
+    private String months(int m) {
+        return m + (m == 1 ? s(" mesec", " month") : s(" meseci", " months"));
+    }
+
     private String km(double v) {
         return v < 0 ? "–" : String.format(Locale.US, "%,.0f km", v).replace(',', '.');
     }
@@ -484,8 +488,32 @@ public class VehicleScreen extends Screen implements LocationTracker.Listener {
                         });
                     }
                 });
+        row(col, R.drawable.ui_ic_eq, s("Zamena ulja na svakih", "Oil change every"),
+                km(cd.serviceEveryKm()), new Runnable() {
+                    public void run() {
+                        Dialogs.number(act, s("Interval zamene ulja (km)", "Oil change interval (km)"), "15000",
+                                String.valueOf(Math.round(cd.serviceEveryKm())), new Dialogs.NumberEntered() {
+                                    public void onNumber(double v) {
+                                        cd.setServiceEveryKm(v);
+                                        setPage(SERVICE);
+                                    }
+                                });
+                    }
+                });
+        row(col, R.drawable.ui_ic_clock, s("Servis na svakih", "Service every"),
+                months(cd.serviceEveryMonths()), new Runnable() {
+                    public void run() {
+                        Dialogs.number(act, s("Interval servisa (meseci)", "Service interval (months)"), "12",
+                                String.valueOf(cd.serviceEveryMonths()), new Dialogs.NumberEntered() {
+                                    public void onNumber(double v) {
+                                        cd.setServiceEveryMonths(v);
+                                        setPage(SERVICE);
+                                    }
+                                });
+                    }
+                });
         row(col, R.drawable.ui_ic_refresh, s("Servis obavljen danas", "Service done today"),
-                s("+15.000 km / +1 god.", "+15,000 km / +1 yr"), new Runnable() {
+                "+" + km(cd.serviceEveryKm()) + " / +" + months(cd.serviceEveryMonths()), new Runnable() {
                     public void run() {
                         cd.oilServiceDone();
                         Ui.toast(act, s("Sledeći servis zakazan", "Next service scheduled"));
