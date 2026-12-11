@@ -30,6 +30,8 @@ public final class AppRepository {
         public final Drawable icon;
         /** A screen without a launcher icon (e.g. the unit's Bluetooth music), found by scanning. */
         public boolean hidden;
+        /** MENU tile picture traced from the icon in the factory style (null: the app's own icon). */
+        public volatile Drawable tile;
 
         App(String pkg, String cls, String label, Drawable icon) {
             this.pkg = pkg;
@@ -83,13 +85,66 @@ public final class AppRepository {
                 main.post(new Runnable() {
                     @Override
                     public void run() {
+                        // Keep the tile pictures already made (no flash of the plain icons).
+                        java.util.Map<String, Drawable> made = new java.util.HashMap<>();
+                        for (App o : apps) if (o.tile != null) made.put(o.key(), o.tile);
+                        for (App n : list) n.tile = made.get(n.key());
                         apps = list;
                         loading = false;
                         for (Listener l : listeners) l.onAppsChanged();
+                        makeTiles();
                     }
                 });
             }
         }, "app-loader").start();
+    }
+
+    private boolean tiling;
+
+    /**
+     * MENU tile pictures for the favourites, traced from their icons in the factory style
+     * (Setup → Display → App icons in the MIB style); made in the background, cached on disk.
+     */
+    public void makeTiles() {
+        if (tiling) return;
+        final boolean on = Prefs.bool(app, Prefs.MIB_ICONS, true);
+        final List<App> todo = new ArrayList<>();
+        for (App a : favourites()) if (on ? a.tile == null : a.tile != null) todo.add(a);
+        if (todo.isEmpty()) return;
+        if (!on) {
+            for (App a : apps) a.tile = null;
+            for (Listener l : listeners) l.onAppsChanged();
+            return;
+        }
+        tiling = true;
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                PackageManager pm = app.getPackageManager();
+                for (App a : todo) {
+                    try {
+                        if (BT_AUDIO.equals(a.pkg)) {
+                            a.tile = IconStyler.resTile(app, com.thecarlauncher.R.drawable.ui_ic_bt);
+                            continue;
+                        }
+                        android.content.pm.ApplicationInfo ai = pm.getApplicationInfo(a.pkg, 0);
+                        boolean system = (ai.flags & (android.content.pm.ApplicationInfo.FLAG_SYSTEM
+                                | android.content.pm.ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)) != 0;
+                        long stamp = new java.io.File(ai.sourceDir).lastModified();
+                        a.tile = IconStyler.tile(app, a.pkg, a.cls, a.label, a.icon, system, stamp);
+                    } catch (Throwable ignored) {
+                    }
+                }
+                main.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        tiling = false;
+                        for (Listener l : listeners) l.onAppsChanged();
+                        makeTiles(); // favourites added meanwhile
+                    }
+                });
+            }
+        }, "tile-maker").start();
     }
 
     private List<App> query() {
@@ -258,6 +313,7 @@ public final class AppRepository {
         for (String k : keys) sb.append(k).append('|');
         Prefs.put(app, Prefs.FAVOURITES, sb.toString());
         for (Listener l : listeners) l.onAppsChanged();
+        makeTiles();
     }
 
     // ---- Favourites folder (a tile on MENU page 2 that opens its own app list) ----------------

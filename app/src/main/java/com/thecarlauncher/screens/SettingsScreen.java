@@ -363,6 +363,9 @@ public class SettingsScreen extends Screen {
         colorStepper(s("Zasićenost", "Saturation"), 0, 10);
         colorStepper(s("Kontrast", "Contrast"), 1, 5);
         colorStepper(s("Toplina boja", "Warmth"), 2, 1);
+        toggle(s("Ikone aplikacija u MIB stilu", "App icons in the MIB style"), Prefs.MIB_ICONS, true, new Runnable() {
+            public void run() { com.thecarlauncher.apps.AppRepository.get(act).makeTiles(); }
+        });
         toggle(s("Pun ekran (sakrij Android trake)", "Full screen (hide Android bars)"), Prefs.IMMERSIVE, false, true);
         note(s("Profil boja menja sliku launchera (sve njegove ekrane, i mapu). Boje drugih aplikacija mogu se menjati tek kada launcher postane sistemska aplikacija.",
                 "The colour profile changes the launcher's picture (all its screens, the map too). Other apps' colours can only be changed once the launcher is a system app."));

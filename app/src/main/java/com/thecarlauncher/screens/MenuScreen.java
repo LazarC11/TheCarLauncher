@@ -96,14 +96,17 @@ public class MenuScreen extends Screen implements AppRepository.Listener {
     private void buildFavourites() {
         List<AppRepository.App> favs = AppRepository.get(act).favourites();
         StringBuilder sig = new StringBuilder();
-        for (AppRepository.App a : favs) sig.append(a.key()).append('|');
-        sig.append(Mib.t(act, "Omiljene", "Favourites"));
+        boolean mib = Prefs.bool(act, Prefs.MIB_ICONS, true);
+        for (AppRepository.App a : favs) sig.append(a.key()).append(a.tile != null ? "+|" : "|");
+        sig.append(Mib.t(act, "Omiljene", "Favourites")).append(mib);
         if (sig.toString().equals(favShown)) return;
         favShown = sig.toString();
 
         // Folder first, then the apps, then "Add"; 8 tiles a page, as many pages as that takes.
         List<View> tiles = new java.util.ArrayList<>();
-        MibTile folder = new MibTile(act, Mib.t(act, "Omiljene", "Favourites"), R.drawable.ui_ic_folder);
+        MibTile folder = mib ? MibTile.artwork(act, Mib.t(act, "Omiljene", "Favourites"),
+                com.thecarlauncher.apps.IconStyler.resTile(act, R.drawable.ui_ic_folder))
+                : new MibTile(act, Mib.t(act, "Omiljene", "Favourites"), R.drawable.ui_ic_folder);
         folder.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -112,7 +115,7 @@ public class MenuScreen extends Screen implements AppRepository.Listener {
         });
         tiles.add(folder);
         for (final AppRepository.App a : favs) {
-            MibTile t = new MibTile(act, a.label, a.icon, true);
+            MibTile t = a.tile != null ? MibTile.artwork(act, a.label, a.tile) : new MibTile(act, a.label, a.icon, true);
             t.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -121,7 +124,9 @@ public class MenuScreen extends Screen implements AppRepository.Listener {
             });
             tiles.add(t);
         }
-        MibTile add = new MibTile(act, Mib.t(act, "Dodaj", "Add"), R.drawable.ui_ic_plus);
+        MibTile add = mib ? MibTile.artwork(act, Mib.t(act, "Dodaj", "Add"),
+                com.thecarlauncher.apps.IconStyler.resTile(act, R.drawable.ui_ic_plus))
+                : new MibTile(act, Mib.t(act, "Dodaj", "Add"), R.drawable.ui_ic_plus);
         add.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

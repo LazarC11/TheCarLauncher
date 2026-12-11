@@ -59,7 +59,12 @@ public class MibTile extends ViewGroup {
 
     /** MENU tile using the factory 235×154 tile artwork (drawn edge to edge, untinted). */
     public static MibTile artwork(Context c, String text, int res) {
-        MibTile t = new MibTile(c, text, c.getDrawable(res), true);
+        return artwork(c, text, c.getDrawable(res));
+    }
+
+    /** MENU tile with a 235×154 picture in the factory artwork's layout (any resolution). */
+    public static MibTile artwork(Context c, String text, Drawable d) {
+        MibTile t = new MibTile(c, text, d, true);
         t.artwork = true;
         t.icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
         // The artwork carries generous padding; the factory tiles show the glyph a little larger.
