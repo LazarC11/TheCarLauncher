@@ -172,7 +172,7 @@ public final class Mib {
     }
 
     /**
-     * The factory swivel for menus inside a tab: the page turns around a vertical line down its
+     * The factory swivel for menus inside a tab: the page flips around a horizontal line across its
      * middle until edge-on, changes to the new menu, and turns on flat again. Going back turns the
      * other way. Driven frame by frame (not by the animator), so it also runs on head units with
      * the system animations switched off.
@@ -223,7 +223,7 @@ public final class Mib {
             done = true;
             v.removeCallbacks(this);
             swap();
-            v.setRotationY(0f);
+            v.setRotationX(0f);
             if (v.getTag(com.thecarlauncher.R.id.swivel_pending) == this)
                 v.setTag(com.thecarlauncher.R.id.swivel_pending, null);
         }
@@ -234,11 +234,11 @@ public final class Mib {
             long t = android.os.SystemClock.uptimeMillis() - t0;
             if (t < OUT) {
                 float f = t / (float) OUT;
-                v.setRotationY(turn * f * f);
+                v.setRotationX(turn * f * f);
             } else if (t < OUT + IN) {
                 swap();
                 float f = 1f - (t - OUT) / (float) IN;
-                v.setRotationY(-turn * f * f);
+                v.setRotationX(-turn * f * f);
             } else {
                 finish();
                 return;

@@ -24,7 +24,7 @@ public abstract class Screen {
     public final boolean isCreated() { return view != null; }
 
     /**
-     * A menu inside this tab opens or closes: the page turns around a vertical line down its
+     * A menu inside this tab opens or closes: the page flips around a horizontal line across its
      * middle, changing to the new menu while edge-on (the factory swivel).
      */
     protected void swivel(boolean back, Runnable change) {
