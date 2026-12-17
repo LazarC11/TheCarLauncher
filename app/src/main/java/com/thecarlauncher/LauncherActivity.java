@@ -523,11 +523,18 @@ public class LauncherActivity extends Activity implements LocationTracker.Listen
                 }
             }
         }
-        // Every page fades in softly (not on the very first page after start).
+        // A turn still running (a quick second tap): finish it first.
+        Mib.finishSwivel(content);
+        // Not on the very first page after start. From / to the home screen the page slides in
+        // from the side; between tabs (a tab → its Setup, Setup → back) the page flips around a
+        // horizontal line like the menus inside a tab.
         animate = current >= 0;
-        if (current >= 0) {
-            screens[current].onHide();
-            screens[current].view(content).setVisibility(View.GONE);
+        final int prev = current;
+        final boolean flip = animate && prev != MENU && idx != MENU;
+        final View oldV = prev >= 0 ? screens[prev].view(content) : null;
+        if (prev >= 0) {
+            screens[prev].onHide();
+            if (!flip) oldV.setVisibility(View.GONE);
         }
         current = idx;
         // The home screen is just the tile grid, like the factory MENU: no status bar.
@@ -541,16 +548,30 @@ public class LauncherActivity extends Activity implements LocationTracker.Listen
             content.addView(v, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT));
         }
-        v.setVisibility(View.VISIBLE);
-        if (animate) slideIn(v, goingBack);
+        if (flip) {
+            final View newV = v;
+            v.setVisibility(View.GONE);
+            Mib.swivel(content, goingBack, new Runnable() {
+                @Override
+                public void run() {
+                    oldV.setVisibility(View.GONE);
+                    newV.setAlpha(1f);
+                    newV.setTranslationX(0f);
+                    newV.setVisibility(View.VISIBLE);
+                }
+            });
+        } else {
+            v.setVisibility(View.VISIBLE);
+            if (animate) slideIn(v, goingBack);
+        }
         s.onShow();
         Mib.keyFeedback(v);
     }
 
     /**
      * Tabs open like the factory MIB: the new page fades in while moving in from the side (from
-     * the right going forward, from the left going back). The swivel is only for menus inside a
-     * tab (Screen.swivel). Driven frame by frame with its own clock, so it also runs on units with
+     * the right going forward, from the left going back). Only from / to the home screen; between
+     * tabs the page flips (Mib.swivel). Driven frame by frame with its own clock, so it also runs on units with
      * the system animations switched off.
      */
     private void slideIn(final View v, boolean back) {

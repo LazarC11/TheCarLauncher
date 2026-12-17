@@ -1,4 +1,6 @@
 [en]
 - Vehicle: the Fuel and Service lists use the Setup design too: light rows with dark text and tick boxes.
+- Opening Setup (or another tab) from a tab flips the page around its middle; only tabs opened from the home screen slide in from the side.
 [sr]
 - Vozilo: liste Gorivo i Servis takođe imaju dizajn Setup-a: svetli redovi sa tamnim tekstom i kvadratićima.
+- Otvaranje Setup-a (ili druge kartice) iz kartice okreće stranu oko sredine; samo kartice otvorene sa početnog ekrana ulaze sa strane.
