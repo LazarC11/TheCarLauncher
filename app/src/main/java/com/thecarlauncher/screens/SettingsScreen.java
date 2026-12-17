@@ -64,6 +64,9 @@ public class SettingsScreen extends Screen {
     }
 
     @Override
+    public boolean hasCornerBack() { return true; }
+
+    @Override
     public String title() { return s("Podešavanje sistema", "System settings"); }
 
     private String s(String sr, String en) { return Mib.t(act, sr, en); }
@@ -142,8 +145,19 @@ public class SettingsScreen extends Screen {
     // ---- Navigation between pages ------------------------------------------------------------
 
     private void push(String t, Page p) {
-        stack.add(new Entry(t, p));
-        render();
+        final Entry e = new Entry(t, p);
+        if (stack.isEmpty() || content == null) {
+            stack.add(e);
+            render();
+            return;
+        }
+        swivel(false, new Runnable() {
+            @Override
+            public void run() {
+                stack.add(e);
+                render();
+            }
+        });
     }
 
     private void render() {
@@ -156,11 +170,6 @@ public class SettingsScreen extends Screen {
         act.updateBackArrow();
         content.removeAllViews();
         e.page.build();
-        // Pages fade in like the rest of the launcher (not when only refreshing values).
-        if (!quietRender) {
-            content.setAlpha(0f);
-            content.animate().alpha(1f).setDuration(180).start();
-        }
         quietRender = false;
         scroll.scrollTo(0, 0);
         scroll.post(new Runnable() {
@@ -190,8 +199,13 @@ public class SettingsScreen extends Screen {
             render();
             return false;
         }
-        stack.remove(stack.size() - 1);
-        render();
+        swivel(true, new Runnable() {
+            @Override
+            public void run() {
+                if (stack.size() > 1) stack.remove(stack.size() - 1);
+                render();
+            }
+        });
         return true;
     }
 
@@ -377,52 +391,59 @@ public class SettingsScreen extends Screen {
     /** Optional start picture (off by default). */
     private void buildBootScreen() {
         final boolean has = com.thecarlauncher.util.BootScreen.hasPicture(act);
-        checkRowWithAction(s("Prikaži sliku pri pokretanju", "Show a picture at start"),
+        final boolean video = com.thecarlauncher.util.BootScreen.isVideo(act);
+        checkRowWithAction(s("Prikaži sliku ili video pri pokretanju", "Show a picture or video at start"),
                 com.thecarlauncher.util.BootScreen.on(act), new Runnable() {
                     public void run() {
                         if (!com.thecarlauncher.util.BootScreen.hasPicture(act)) {
-                            Ui.toast(act, s("Prvo izaberi sliku", "Choose a picture first"));
+                            Ui.toast(act, s("Prvo izaberi sliku ili video", "Choose a picture or video first"));
                             return;
                         }
                         Prefs.put(act, com.thecarlauncher.util.BootScreen.P_ON, !com.thecarlauncher.util.BootScreen.on(act));
                         refreshKeep();
                     }
                 });
-        action(s("Izaberi sliku", "Choose a picture"), has ? s("izabrana", "chosen") : s("nije izabrana", "none"), new Runnable() {
+        action(s("Izaberi sliku ili video", "Choose a picture or video"),
+                !has ? s("nije izabrana", "none") : video ? s("video", "video") : s("slika", "picture"), new Runnable() {
             public void run() {
-                act.pickImage(LauncherActivity.PICK_BOOT_SCREEN, new LauncherActivity.ImagePicked() {
+                act.pickImage(LauncherActivity.PICK_BOOT_SCREEN, true, new LauncherActivity.ImagePicked() {
                     public void onPicked(android.net.Uri uri) {
-                        if (com.thecarlauncher.util.BootScreen.set(act, uri)) {
-                            Prefs.put(act, com.thecarlauncher.util.BootScreen.P_ON, true);
-                        } else {
-                            Ui.toast(act, s("Slika ne može da se otvori", "The picture cannot be opened"));
-                        }
-                        refreshKeep();
+                        Ui.toast(act, s("Čuvanje…", "Saving…"));
+                        com.thecarlauncher.util.BootScreen.set(act, uri, new com.thecarlauncher.util.BootScreen.Done() {
+                            public void onDone(boolean ok) {
+                                if (!ok) Ui.toast(act, s("Datoteka ne može da se otvori", "The file cannot be opened"));
+                                refreshKeep();
+                            }
+                        });
                     }
                 });
             }
         });
-        stepper(s("Trajanje", "Duration"), com.thecarlauncher.util.BootScreen.seconds(act) + " s", new Runnable() {
-            public void run() {
-                com.thecarlauncher.util.BootScreen.setSeconds(act, com.thecarlauncher.util.BootScreen.seconds(act) - 1);
-                refreshKeep();
-            }
-        }, new Runnable() {
-            public void run() {
-                com.thecarlauncher.util.BootScreen.setSeconds(act, com.thecarlauncher.util.BootScreen.seconds(act) + 1);
-                refreshKeep();
-            }
-        });
+        if (video) {
+            toggle(s("Pusti zvuk videa", "Play the video's sound"), com.thecarlauncher.util.BootScreen.P_SOUND, false, (Runnable) null);
+        } else {
+            stepper(s("Trajanje", "Duration"), com.thecarlauncher.util.BootScreen.seconds(act) + " s", new Runnable() {
+                public void run() {
+                    com.thecarlauncher.util.BootScreen.setSeconds(act, com.thecarlauncher.util.BootScreen.seconds(act) - 1);
+                    refreshKeep();
+                }
+            }, new Runnable() {
+                public void run() {
+                    com.thecarlauncher.util.BootScreen.setSeconds(act, com.thecarlauncher.util.BootScreen.seconds(act) + 1);
+                    refreshKeep();
+                }
+            });
+        }
         if (has) {
-            action(s("Ukloni sliku", "Remove the picture"), null, new Runnable() {
+            action(s("Ukloni sliku ili video", "Remove the picture or video"), null, new Runnable() {
                 public void run() {
                     com.thecarlauncher.util.BootScreen.clear(act);
                     refreshKeep();
                 }
             });
         }
-        note(s("Slika se prikazuje kada se launcher pokrene posle paljenja uređaja, pa nestaje (dodir je odmah sklanja). Fabrička Android animacija pri paljenju se ne menja.",
-                "The picture shows when the launcher starts after the unit powers on, then fades away (a touch removes it at once). The unit's own Android boot animation is not changed."));
+        note(s("Slika ili video se prikazuje kada se launcher pokrene posle paljenja uređaja: slika ostaje izabrano vreme, video se pušta do kraja, pa nestaje (dodir ih odmah sklanja). Fabrička Android animacija pri paljenju se ne menja.",
+                "The picture or video shows when the launcher starts after the unit powers on: a picture stays for the chosen time, a video plays to its end, then it fades away (a touch removes it at once). The unit's own Android boot animation is not changed."));
     }
 
     /** Saturation (0), contrast (1) or warmth (2) with − / + keys. */

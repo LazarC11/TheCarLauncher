@@ -81,6 +81,9 @@ public class WelcomeScreen extends Screen implements RadioController.Listener, M
     public static boolean inProgress(Context c) { return Prefs.integer(c, P_STEP, -1) >= 0; }
 
     @Override
+    public boolean hasCornerBack() { return true; }
+
+    @Override
     public String title() { return s("Asistent za podešavanje", "Setup assistant"); }
 
     @Override

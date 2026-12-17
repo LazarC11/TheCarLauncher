@@ -251,7 +251,23 @@ public class LauncherActivity extends Activity implements LocationTracker.Listen
         LinearLayout left = new LinearLayout(this);
         left.setGravity(Gravity.CENTER_VERTICAL);
         left.setBackground(Mib.keyPlain());
-        left.setPadding(pad, 0, Mib.px(this, 10), 0);
+        left.setPadding(Mib.px(this, 12), 0, Mib.px(this, 10), 0);
+        // Back key for pages without one of their own (Media, Radio, Vehicle, Navigation, …):
+        // the same as the Android back key (closes a list or sub-page first, then the tab).
+        sbBack = new FrameLayout(this);
+        sbBack.setBackground(Mib.box(this));
+        sbBack.addView(Mib.icon(this, R.drawable.ui_ic_back, Mib.WHITE),
+                new FrameLayout.LayoutParams(Mib.px(this, 26), Mib.px(this, 26), Gravity.CENTER));
+        sbBack.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                onBackPressed();
+            }
+        });
+        LinearLayout.LayoutParams sbl = new LinearLayout.LayoutParams(Mib.px(this, 56), Mib.px(this, 42));
+        sbl.rightMargin = Mib.px(this, 14);
+        left.addView(sbBack, sbl);
+        sbBack.setVisibility(View.GONE);
         left.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -481,10 +497,14 @@ public class LauncherActivity extends Activity implements LocationTracker.Listen
         }
     }
 
+    private FrameLayout sbBack;
+
     /** Shows the status-bar back arrow unless the page has its own back key. */
     public void updateBackArrow() {
-        // The factory has no back key in the status bar: pages show their own in the corner
-        // (settings pages, Sound, Ambient, lists) when there is somewhere to go back to.
+        if (sbBack == null) return;
+        boolean need = current >= 0 && current != MENU && screens[current] != null
+                && !screens[current].hasCornerBack();
+        sbBack.setVisibility(need ? View.VISIBLE : View.GONE);
     }
 
     /** Kept for screens that still ask for an accent colour. */
@@ -536,32 +556,40 @@ public class LauncherActivity extends Activity implements LocationTracker.Listen
                     ViewGroup.LayoutParams.MATCH_PARENT));
         }
         v.setVisibility(View.VISIBLE);
-        if (animate) swivelIn(v, goingBack);
+        if (animate) slideIn(v, goingBack);
         s.onShow();
         Mib.keyFeedback(v);
     }
 
     /**
-     * Pages swivel in like the factory MIB: the new page turns in around a vertical edge (the left
-     * one going forward, the right one going back), fading in as it comes flat.
+     * Tabs open like the factory MIB: the new page fades in while moving in from the side (from
+     * the right going forward, from the left going back). The swivel is only for menus inside a
+     * tab (Screen.swivel). Driven frame by frame with its own clock, so it also runs on units with
+     * the system animations switched off.
      */
-    private void swivelIn(final View v, boolean back) {
+    private void slideIn(final View v, boolean back) {
         v.animate().cancel();
         float w = content.getWidth() > 0 ? content.getWidth() : getResources().getDisplayMetrics().widthPixels;
-        v.setCameraDistance(w * 6f);
-        v.setPivotY((content.getHeight() > 0 ? content.getHeight() : w / 2f) / 2f);
-        v.setPivotX(back ? w : 0f);
-        v.setRotationY(back ? -62f : 62f);
+        final float from = (back ? -1 : 1) * w * 0.18f;
+        final long t0 = android.os.SystemClock.uptimeMillis(), dur = 300;
+        v.setRotationY(0f);
+        v.setTranslationX(from);
         v.setAlpha(0f);
-        v.animate().rotationY(0f).alpha(1f).setDuration(340)
-                .setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f))
-                .withEndAction(new Runnable() {
-                    @Override
-                    public void run() {
-                        v.setRotationY(0f);
-                        v.setAlpha(1f);
-                    }
-                }).start();
+        v.postOnAnimation(new Runnable() {
+            @Override
+            public void run() {
+                float f = (android.os.SystemClock.uptimeMillis() - t0) / (float) dur;
+                if (f >= 1f || v.getVisibility() != View.VISIBLE) {
+                    v.setTranslationX(0f);
+                    v.setAlpha(1f);
+                    return;
+                }
+                float e = 1f - (float) Math.pow(1f - f, 3.2f);
+                v.setTranslationX(from * (1f - e));
+                v.setAlpha(e);
+                v.postOnAnimation(this);
+            }
+        });
     }
 
     public interface ImagePicked { void onPicked(android.net.Uri uri); }
@@ -572,15 +600,26 @@ public class LauncherActivity extends Activity implements LocationTracker.Listen
 
     /** Lets the owner choose a picture from the unit's storage. */
     public void pickImage(int which, ImagePicked cb) {
+        pickImage(which, false, cb);
+    }
+
+    /** Lets the owner choose a picture (or, with videoToo, a picture or a video). */
+    public void pickImage(int which, boolean videoToo, ImagePicked cb) {
         imagePicked = cb;
         // Remembered too: if the launcher is rebuilt while the picker is open, the result still applies.
         Prefs.put(this, "pending_picture", which);
-        Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*");
+        String type = videoToo ? "*/*" : "image/*";
+        Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(type);
+        if (videoToo && android.os.Build.VERSION.SDK_INT >= 19) {
+            i.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"image/*", "video/*"});
+        }
         try {
             startActivityForResult(i, REQ_IMAGE);
         } catch (Exception e) {
             try {
-                startActivityForResult(new Intent(Intent.ACTION_GET_CONTENT).setType("image/*"), REQ_IMAGE);
+                Intent g = new Intent(Intent.ACTION_GET_CONTENT).setType(type);
+                if (videoToo) g.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"image/*", "video/*"});
+                startActivityForResult(g, REQ_IMAGE);
             } catch (Exception e2) {
                 Ui.toast(this, Mib.t(this, "Nema aplikacije za izbor slike", "No app to choose a picture"));
             }
@@ -596,7 +635,7 @@ public class LauncherActivity extends Activity implements LocationTracker.Listen
             } else {
                 int which = Prefs.integer(this, "pending_picture", -1);
                 if (which == PICK_BOOT_SCREEN) {
-                    if (com.thecarlauncher.util.BootScreen.set(this, data.getData())) Prefs.put(this, com.thecarlauncher.util.BootScreen.P_ON, true);
+                    com.thecarlauncher.util.BootScreen.set(this, data.getData(), null);
                 } else if (which >= 0 && com.thecarlauncher.util.CarImages.set(this, which, data.getData())) carPicturesChanged();
             }
         }

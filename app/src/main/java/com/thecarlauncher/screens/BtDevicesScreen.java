@@ -45,6 +45,9 @@ public class BtDevicesScreen extends Screen implements BtDevices.Listener {
     private BtDevices bt() { return BtDevices.get(act); }
 
     @Override
+    public boolean hasCornerBack() { return true; }
+
+    @Override
     public String title() { return s("Bluetooth uređaji", "Bluetooth devices"); }
 
     @Override
@@ -136,8 +139,13 @@ public class BtDevicesScreen extends Screen implements BtDevices.Listener {
     @Override
     public boolean onBack() {
         if (newDevice) {
-            newDevice = false;
-            render(true);
+            swivel(true, new Runnable() {
+                @Override
+                public void run() {
+                    newDevice = false;
+                    render(false);
+                }
+            });
             return true;
         }
         return false;
@@ -160,8 +168,13 @@ public class BtDevicesScreen extends Screen implements BtDevices.Listener {
     };
 
     private void openNewDevice() {
-        newDevice = true;
-        render(true);
+        swivel(false, new Runnable() {
+            @Override
+            public void run() {
+                newDevice = true;
+                render(false);
+            }
+        });
         if (!bt().isConnected()) bt().search();
     }
 
