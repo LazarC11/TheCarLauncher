@@ -625,3 +625,7 @@ The file cannot be opened	Файлът не може да бъде отворе�
 Play the video's sound	Звук на видеото
 Remove the picture or video	Премахване на снимката или видеото
 The picture or video shows when the launcher starts after the unit powers on: a picture stays for the chosen time, a video plays to its end, then it fades away (a touch removes it at once). The unit's own Android boot animation is not changed.	Снимката или видеото се показва, когато launcher-ът стартира след включване на устройството: снимката остава избраното време, видеото се възпроизвежда до края, след което изчезва (докосване го премахва веднага). Анимацията при стартиране на Android на устройството не се променя.
+Date	Дата
+Month	Месец
+Year	Година
+Save	Запази

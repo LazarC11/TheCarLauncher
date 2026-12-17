@@ -671,3 +671,7 @@ The file cannot be opened	Dosya açılamıyor
 Play the video's sound	Videonun sesini çal
 Remove the picture or video	Resmi veya videoyu kaldır
 The picture or video shows when the launcher starts after the unit powers on: a picture stays for the chosen time, a video plays to its end, then it fades away (a touch removes it at once). The unit's own Android boot animation is not changed.	Resim veya video, cihaz açıldıktan sonra launcher başladığında gösterilir: resim seçilen süre kadar kalır, video sonuna kadar oynatılır, ardından kaybolur (bir dokunuş hemen kaldırır). Cihazın kendi Android açılış animasyonu değişmez.
+Date	Tarih
+Month	Ay
+Year	Yıl
+Save	Kaydet

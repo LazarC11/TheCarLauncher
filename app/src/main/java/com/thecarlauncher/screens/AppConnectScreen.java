@@ -328,8 +328,7 @@ public class AppConnectScreen extends Screen {
                 "Phones connect by USB cable or wirelessly (Android Auto, Apple CarPlay, screen mirroring). "
                         + "The phone's screen is shown by the unit's ZLink app.\n\nStatus: ") + st + "\n"
                 + s("Način: ", "Mode: ") + md;
-        new android.app.AlertDialog.Builder(act).setTitle("App-Connect").setMessage(text)
-                .setPositiveButton("OK", null).show();
+        Dialogs.message(act, "App-Connect", text, "OK", null);
     }
 
     @Override

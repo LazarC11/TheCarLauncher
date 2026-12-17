@@ -452,8 +452,12 @@ public class LauncherActivity extends Activity implements LocationTracker.Listen
         if (hasFocus) applyImmersive();
     }
 
+    /** The frame the tabs are shown in (menu pages inside a tab are added on top). */
+    public FrameLayout contentFrame() { return content; }
+
     @Override
     public void onBackPressed() {
+        if (com.thecarlauncher.mib.MibSheet.back()) return;
         if (current >= 0 && screens[current].onBack()) return;
         goBack();
     }
@@ -495,6 +499,7 @@ public class LauncherActivity extends Activity implements LocationTracker.Listen
 
     public void show(int idx, boolean animate) {
         if (idx < 0 || idx >= screens.length || screens[idx] == null) return;
+        com.thecarlauncher.mib.MibSheet.dismiss();
         if (setupOnly(this) && !setupPage(idx)) {
             idx = com.thecarlauncher.screens.WelcomeScreen.inProgress(this) ? WELCOME : INTRO;
         }

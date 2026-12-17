@@ -414,6 +414,24 @@ public final class Mib {
         return s;
     }
 
+    /** A list row in the Setup design: the light bar, dark text (see lightList). */
+    public static void lightRow(android.widget.LinearLayout row) {
+        Context c = row.getContext();
+        row.setBackground(settingsBar(c));
+        row.setPadding(px(c, 18), 0, px(c, 22), 0);
+        row.setMinimumHeight(px(c, 78));
+    }
+
+    /** A list of light bars (lightRow) with a gap between them, as on the Setup pages. */
+    public static void lightList(android.widget.ListView list) {
+        Context c = list.getContext();
+        list.setDivider(new android.graphics.drawable.ColorDrawable(0x00000000));
+        list.setDividerHeight(px(c, 8));
+        list.setSelector(new android.graphics.drawable.ColorDrawable(0x00000000));
+        list.setPadding(0, px(c, 12), 0, px(c, 12));
+        list.setClipToPadding(false);
+    }
+
     /** Square checkbox used on settings bars. */
     public static GradientDrawable checkbox(Context c) {
         GradientDrawable d = new GradientDrawable();

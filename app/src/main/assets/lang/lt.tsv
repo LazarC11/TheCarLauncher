@@ -625,3 +625,7 @@ The file cannot be opened	Failo atidaryti nepavyksta
 Play the video's sound	Leisti vaizdo įrašo garsą
 Remove the picture or video	Pašalinti paveikslėlį ar vaizdo įrašą
 The picture or video shows when the launcher starts after the unit powers on: a picture stays for the chosen time, a video plays to its end, then it fades away (a touch removes it at once). The unit's own Android boot animation is not changed.	Paveikslėlis ar vaizdo įrašas rodomas, kai launcher paleidžiamas įjungus įrenginį: paveikslėlis rodomas pasirinktą laiką, vaizdo įrašas grojamas iki galo, tada išnyksta (prisilietimas jį pašalina iškart). Paties įrenginio Android paleidimo animacija nekeičiama.
+Date	Data
+Month	Mėnuo
+Year	Metai
+Save	Išsaugoti

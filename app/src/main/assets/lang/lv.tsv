@@ -625,3 +625,7 @@ The file cannot be opened	Failu nevar atvērt
 Play the video's sound	Atskaņot video skaņu
 Remove the picture or video	Noņemt attēlu vai video
 The picture or video shows when the launcher starts after the unit powers on: a picture stays for the chosen time, a video plays to its end, then it fades away (a touch removes it at once). The unit's own Android boot animation is not changed.	Attēls vai video tiek rādīts, kad launcher startē pēc ierīces ieslēgšanas: attēls paliek izvēlēto laiku, video tiek atskaņots līdz beigām, tad tas izgaist (pieskāriens to uzreiz noņem). Ierīces Android sāknēšanas animācija netiek mainīta.
+Date	Datums
+Month	Mēnesis
+Year	Gads
+Save	Saglabāt

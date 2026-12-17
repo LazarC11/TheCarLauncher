@@ -625,3 +625,7 @@ The file cannot be opened	A fájl nem nyitható meg
 Play the video's sound	A videó hangjának lejátszása
 Remove the picture or video	A kép vagy videó eltávolítása
 The picture or video shows when the launcher starts after the unit powers on: a picture stays for the chosen time, a video plays to its end, then it fades away (a touch removes it at once). The unit's own Android boot animation is not changed.	A kép vagy videó akkor jelenik meg, amikor a launcher elindul az egység bekapcsolása után: a kép a választott ideig marad, a videó a végéig lejátszódik, majd elhalványul (egy érintés azonnal eltünteti). Az egység saját Android indítóanimációja nem változik.
+Date	Dátum
+Month	Hónap
+Year	Év
+Save	Mentés

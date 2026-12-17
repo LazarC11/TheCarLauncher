@@ -625,3 +625,7 @@ The file cannot be opened	Soubor nelze otevřít
 Play the video's sound	Přehrát zvuk videa
 Remove the picture or video	Odebrat obrázek nebo video
 The picture or video shows when the launcher starts after the unit powers on: a picture stays for the chosen time, a video plays to its end, then it fades away (a touch removes it at once). The unit's own Android boot animation is not changed.	Obrázek nebo video se zobrazí, když se launcher spustí po zapnutí jednotky: obrázek zůstane po zvolenou dobu, video se přehraje do konce, pak zmizí (dotyk jej skryje ihned). Vlastní spouštěcí animace Androidu se nemění.
+Date	Datum
+Month	Měsíc
+Year	Rok
+Save	Uložit

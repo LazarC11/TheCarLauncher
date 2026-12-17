@@ -144,7 +144,9 @@ public class SettingsScreen extends Screen {
 
     private void push(String t, Page p) {
         final Entry e = new Entry(t, p);
-        if (stack.isEmpty() || content == null) {
+        // Opened straight on a page (a tab's own Setup key): no swivel, the page is there at once
+        // and back returns to that tab.
+        if (stack.isEmpty() || content == null || opening) {
             stack.add(e);
             render();
             return;
@@ -218,6 +220,19 @@ public class SettingsScreen extends Screen {
 
     /** Jumps straight to a page (used by the Setup soft keys). */
     public void open(int page) {
+        opening = true;
+        try {
+            openPage(page);
+        } finally {
+            opening = false;
+        }
+        jumped = stack.size() == 2;
+    }
+
+    /** True while open() builds the page stack (push adds without the swivel). */
+    private boolean opening;
+
+    private void openPage(int page) {
         while (stack.size() > 1) stack.remove(stack.size() - 1);
         if (stack.isEmpty()) stack.add(new Entry(title(), new Page() {
             public void build() { buildRoot(); }
@@ -252,7 +267,6 @@ public class SettingsScreen extends Screen {
         else if (page == PAGE_PICTURE_CAR) pick(com.thecarlauncher.util.CarImages.EXTERIOR);
         else if (page == PAGE_PICTURE_CABIN) pick(com.thecarlauncher.util.CarImages.INTERIOR);
         else render();
-        jumped = stack.size() == 2;
     }
 
     private void updateThumb() {
