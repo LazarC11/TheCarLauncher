@@ -30,8 +30,6 @@ public class SoundScreen extends Screen {
     @Override
     public boolean hasOwnBack() { return true; }
 
-    @Override
-    public boolean hasCornerBack() { return true; }
 
     @Override
     public String title() { return s("Duboki - Srednji - Visoki", "Bass - Mid - Treble"); }

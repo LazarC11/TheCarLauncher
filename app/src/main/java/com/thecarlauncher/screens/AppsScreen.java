@@ -125,7 +125,8 @@ public class AppsScreen extends Screen implements AppRepository.Listener {
                 act.show(LauncherActivity.MENU, true);
             }
         });
-        bar.gap(3);
+        addBackKey(bar);
+        bar.gap(2);
         bar.add("Setup", R.drawable.ui_key_setup, new View.OnClickListener() {
             @Override
             public void onClick(View v) {

@@ -285,6 +285,7 @@ public class NavScreen extends Screen implements LocationTracker.Listener, Guida
                 }
             }
         });
+        addBackKey(bar);
         bar.add("Setup", R.drawable.ui_key_setup, new View.OnClickListener() {
             @Override
             public void onClick(View v) {
