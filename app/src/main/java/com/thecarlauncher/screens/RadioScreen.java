@@ -35,6 +35,11 @@ public class RadioScreen extends Screen implements RadioController.Listener, com
     private RadioController radio;
     private TextView freq, unit, info, message, listTitle;
     private View presetsArea, manualArea, listArea, main;
+    private View countryArea;
+    private android.widget.ScrollView countryScroll;
+    private LinearLayout countryRows;
+    /** Countries with stations ({code, name, count}), loaded once. */
+    private static java.util.List<String[]> countryCache;
     private MibPager pager;
     private LinearLayout dots;
     private FmScaleView scale;
@@ -228,6 +233,31 @@ public class RadioScreen extends Screen implements RadioController.Listener, com
         content.addView(la, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT));
 
+        // ---- Country page (online stations): rows as Setup → Language, flags, sorted by name ----
+        LinearLayout ca = new LinearLayout(act);
+        ca.setOrientation(LinearLayout.VERTICAL);
+        ca.setPadding(Mib.px(act, 40), Mib.px(act, 10), Mib.px(act, 40), 0);
+        ca.setBackgroundColor(0xFF000000);
+        ca.setVisibility(View.GONE);
+        ca.setClickable(true);
+        countryArea = ca;
+        TextView ct = Mib.text(act, s("Zemlja", "Country"), 26, Mib.semibold(act), Mib.WHITE);
+        ct.setPadding(Mib.px(act, 6), 0, 0, Mib.px(act, 8));
+        ca.addView(ct);
+        View crule = new View(act);
+        crule.setBackgroundColor(Mib.BLUE);
+        ca.addView(crule, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(2, Mib.px(act, 2))));
+        android.widget.ScrollView csv = new android.widget.ScrollView(act);
+        csv.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        countryScroll = csv;
+        countryRows = new LinearLayout(act);
+        countryRows.setOrientation(LinearLayout.VERTICAL);
+        countryRows.setPadding(0, Mib.px(act, 12), 0, Mib.px(act, 12));
+        csv.addView(countryRows);
+        ca.addView(csv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        content.addView(ca, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT));
+
         // ---- Soft keys ----
         MibBar bar = new MibBar(act);
         listKey = bar.add(s("Lista stan.", "Stations"), R.drawable.ui_key_list, new View.OnClickListener() {
@@ -308,7 +338,24 @@ public class RadioScreen extends Screen implements RadioController.Listener, com
         }
     }
 
-    private void pickCountry() {
+    private void pickCountry() { showCountries(true); }
+
+    /** Opens / closes the country page (a menu inside the tab: it flips like Setup pages). */
+    private void showCountries(final boolean on) {
+        swivel(!on, new Runnable() {
+            @Override
+            public void run() {
+                countryArea.setVisibility(on ? View.VISIBLE : View.GONE);
+                if (on) {
+                    fillCountries();
+                    countryScroll.scrollTo(0, 0);
+                }
+            }
+        });
+        if (on && countryCache == null) loadCountries();
+    }
+
+    private void loadCountries() {
         new Thread(new Runnable() {
             @Override
             public void run() {
@@ -323,25 +370,107 @@ public class RadioScreen extends Screen implements RadioController.Listener, com
                     public void run() {
                         if (list == null || list.isEmpty()) {
                             Ui.toast(act, s("Lista nije dostupna (internet?)", "List not available (internet?)"));
+                            if (countryArea.getVisibility() == View.VISIBLE) showCountries(false);
                             return;
                         }
-                        final java.util.List<String[]> all = new java.util.ArrayList<>();
-                        all.add(new String[]{"", s("Sve zemlje", "All countries"), ""});
-                        all.addAll(list);
-                        String[] names = new String[all.size()];
-                        int checked = 0;
-                        for (int i = 0; i < all.size(); i++) {
-                            String[] e = all.get(i);
-                            names[i] = e[1] + (e[0].length() > 0 ? " (" + e[0] + ") · " + e[2] : "");
-                            if (e[0].equals(net().country())) checked = i;
-                        }
-                        Dialogs.choose(act, s("Zemlja", "Country"), names, checked, new Dialogs.Chosen() {
-                            public void onChosen(int index) { net().setCountry(all.get(index)[0]); }
-                        });
+                        countryCache = sortedCountries(list);
+                        if (countryArea.getVisibility() == View.VISIBLE) fillCountries();
                     }
                 });
             }
         }, "online-countries").start();
+    }
+
+    /** Country names in the launcher's language, sorted by name. */
+    private java.util.List<String[]> sortedCountries(java.util.List<String[]> list) {
+        final java.util.Locale loc = com.thecarlauncher.util.Lang.locale(act);
+        java.util.List<String[]> out = new java.util.ArrayList<>();
+        for (String[] e : list) {
+            String name = new java.util.Locale("", e[0]).getDisplayCountry(loc);
+            if (name == null || name.length() == 0 || name.equalsIgnoreCase(e[0])) name = e[1];
+            out.add(new String[]{e[0], name, e[2]});
+        }
+        final java.text.Collator col = java.text.Collator.getInstance(loc);
+        col.setStrength(java.text.Collator.PRIMARY);
+        java.util.Collections.sort(out, new java.util.Comparator<String[]>() {
+            @Override
+            public int compare(String[] a, String[] b) { return col.compare(a[1], b[1]); }
+        });
+        return out;
+    }
+
+    private void fillCountries() {
+        countryRows.removeAllViews();
+        String cur = net().country();
+        countryRow(null, s("Sve zemlje", "All countries"), cur.length() == 0);
+        if (countryCache == null) {
+            LinearLayout row = settingsRow(s("Učitavanje…", "Loading…"));
+            row.setEnabled(false);
+            return;
+        }
+        for (String[] e : countryCache) countryRow(e[0], e[1], e[0].equalsIgnoreCase(cur));
+    }
+
+    private void countryRow(final String code, String name, boolean selected) {
+        LinearLayout row = settingsRow(name);
+        ImageView box = Mib.icon(act, selected ? R.drawable.ui_ic_check_on : R.drawable.ui_ic_check_off, 0xFF1C1C22);
+        row.addView(box, new LinearLayout.LayoutParams(Mib.px(act, 46), Mib.px(act, 46)));
+        View flag = countryFlag(code);
+        LinearLayout.LayoutParams fl = new LinearLayout.LayoutParams(Mib.px(act, 44), Mib.px(act, 30));
+        fl.rightMargin = Mib.px(act, 18);
+        row.addView(flag, 0, fl);
+        row.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                net().setCountry(code == null ? "" : code);
+                showCountries(false);
+            }
+        });
+    }
+
+    /** A row as on the Setup pages (light bar, dark text). */
+    private LinearLayout settingsRow(String text) {
+        LinearLayout row = new LinearLayout(act);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setBackground(Mib.settingsBar(act));
+        row.setPadding(Mib.px(act, 26), 0, Mib.px(act, 22), 0);
+        TextView t = Mib.text(act, text, 30, Mib.regular(act), Mib.BAR_TEXT);
+        t.setSingleLine(true);
+        t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        row.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Mib.px(act, 78));
+        lp.bottomMargin = Mib.px(act, 8);
+        countryRows.addView(row, lp);
+        return row;
+    }
+
+    /** Country code → the launcher's flag (factory picture or drawn), keyed by language. */
+    private static final String[][] FLAG_OF = {
+            {"RS", "sr"}, {"GB", "en"}, {"DE", "de"}, {"FR", "fr"}, {"IT", "it"}, {"IE", "ga"},
+            {"RO", "ro"}, {"NL", "nl"}, {"HU", "hu"}, {"BG", "bg"}, {"LT", "lt"}, {"EE", "et"},
+            {"LV", "lv"}, {"ES", "es"}, {"PT", "pt"}, {"PL", "pl"}, {"TR", "tr"}, {"CZ", "cs"},
+            {"SK", "sk"}, {"SI", "sl"}, {"HR", "hr"}, {"GR", "el"}, {"DK", "da"}, {"SE", "sv"},
+            {"FI", "fi"}, {"MT", "mt"}};
+
+    /** The country's flag: the launcher's own where it has one, else the emoji flag if the unit's font has it. */
+    private View countryFlag(String code) {
+        if (code == null) return Mib.icon(act, R.drawable.ui_ic_radio, 0xFF1C1C22);
+        for (String[] f : FLAG_OF) if (f[0].equalsIgnoreCase(code)) return com.thecarlauncher.mib.FlagDrawable.view(act, f[1]);
+        String cc = code.toUpperCase(java.util.Locale.ROOT);
+        if (cc.length() == 2 && cc.charAt(0) >= 'A' && cc.charAt(0) <= 'Z' && cc.charAt(1) >= 'A' && cc.charAt(1) <= 'Z') {
+            String emoji = new String(Character.toChars(0x1F1E6 + cc.charAt(0) - 'A'))
+                    + new String(Character.toChars(0x1F1E6 + cc.charAt(1) - 'A'));
+            android.graphics.Paint p = new android.graphics.Paint();
+            if (android.os.Build.VERSION.SDK_INT >= 23 && p.hasGlyph(emoji)) {
+                TextView t = new TextView(act);
+                t.setText(emoji);
+                t.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, Mib.px(act, 26));
+                t.setGravity(Gravity.CENTER);
+                t.setIncludeFontPadding(false);
+                return t;
+            }
+        }
+        return new View(act);
     }
 
     @Override
@@ -374,6 +503,10 @@ public class RadioScreen extends Screen implements RadioController.Listener, com
 
     @Override
     public boolean onBack() {
+        if (countryArea != null && countryArea.getVisibility() == View.VISIBLE) {
+            showCountries(false);
+            return true;
+        }
         if (listArea.getVisibility() == View.VISIBLE) {
             showList(false);
             return true;
@@ -573,7 +706,10 @@ public class RadioScreen extends Screen implements RadioController.Listener, com
                     iv = Mib.icon(act, R.drawable.ui_ic_radio, Mib.WHITE);
                     String c = net().country();
                     t = Mib.text(act, s("Zemlja", "Country"), 28, Mib.regular(act), Mib.WHITE);
-                    f = Mib.text(act, c.length() > 0 ? c : s("Sve", "All"), 26, Mib.regular(act), Mib.GREY);
+                    String cn = c.length() > 0 ? new java.util.Locale("", c).getDisplayCountry(
+                            com.thecarlauncher.util.Lang.locale(act)) : "";
+                    f = Mib.text(act, c.length() > 0 ? (cn.length() > 0 ? cn : c) : s("Sve zemlje", "All countries"),
+                            26, Mib.regular(act), Mib.GREY);
                 } else if (pos == 1) {
                     iv = Mib.icon(act, R.drawable.ui_ic_refresh, Mib.WHITE);
                     t = Mib.text(act, s("Pretraga", "Search"), 28, Mib.regular(act), Mib.WHITE);

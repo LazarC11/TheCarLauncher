@@ -1,4 +1,6 @@
 [en]
 - A tab's own Setup key (Media, Radio, Navigation, Vehicle, …) opens just that tab's settings again: Back returns to the tab, not to the Setup main page.
+- Online radio: the country list is a page like Setup → Language: sorted by name, with flags and a tick on the chosen country.
 [sr]
 - Setup taster unutar kartice (Mediji, Radio, Navigacija, Vozilo, …) ponovo otvara samo podešavanja te kartice: Nazad se vraća u karticu, a ne na glavnu stranu Setup-a.
+- Internet radio: lista zemalja je stranica kao Setup → Jezik: po abecedi, sa zastavama i oznakom izabrane zemlje.
