@@ -1,6 +1,4 @@
 [en]
-- Menus inside a tab (Setup pages, Bluetooth → New device) now flip around a horizontal line across their middle, like the factory MIB, at the factory's slower pace.
-- Media, Radio, Vehicle, Navigation, App-Connect and Apps have a Back key in their own key bar at the bottom; the status bar no longer has one.
+- A tab's own Setup key (Media, Radio, Navigation, Vehicle, …) opens just that tab's settings again: Back returns to the tab, not to the Setup main page.
 [sr]
-- Meniji unutar kartice (stranice Setup-a, Bluetooth → Novi uređaj) se sada okreću oko horizontalne linije preko sredine, kao u fabričkom MIB-u, sporije kao u fabrici.
-- Mediji, Radio, Vozilo, Navigacija, App-Connect i Aplikacije imaju taster Nazad u svojoj donjoj traci tastera; statusna traka ga više nema.
+- Setup taster unutar kartice (Mediji, Radio, Navigacija, Vozilo, …) ponovo otvara samo podešavanja te kartice: Nazad se vraća u karticu, a ne na glavnu stranu Setup-a.
