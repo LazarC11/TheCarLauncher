@@ -556,32 +556,40 @@ public class LauncherActivity extends Activity implements LocationTracker.Listen
                     ViewGroup.LayoutParams.MATCH_PARENT));
         }
         v.setVisibility(View.VISIBLE);
-        if (animate) swivelIn(v, goingBack);
+        if (animate) slideIn(v, goingBack);
         s.onShow();
         Mib.keyFeedback(v);
     }
 
     /**
-     * Pages swivel in like the factory MIB: the new page turns in around a vertical edge (the left
-     * one going forward, the right one going back), fading in as it comes flat.
+     * Tabs open like the factory MIB: the new page fades in while moving in from the side (from
+     * the right going forward, from the left going back). The swivel is only for menus inside a
+     * tab (Screen.swivel). Driven frame by frame with its own clock, so it also runs on units with
+     * the system animations switched off.
      */
-    private void swivelIn(final View v, boolean back) {
+    private void slideIn(final View v, boolean back) {
         v.animate().cancel();
         float w = content.getWidth() > 0 ? content.getWidth() : getResources().getDisplayMetrics().widthPixels;
-        v.setCameraDistance(w * 6f);
-        v.setPivotY((content.getHeight() > 0 ? content.getHeight() : w / 2f) / 2f);
-        v.setPivotX(back ? w : 0f);
-        v.setRotationY(back ? -62f : 62f);
+        final float from = (back ? -1 : 1) * w * 0.18f;
+        final long t0 = android.os.SystemClock.uptimeMillis(), dur = 300;
+        v.setRotationY(0f);
+        v.setTranslationX(from);
         v.setAlpha(0f);
-        v.animate().rotationY(0f).alpha(1f).setDuration(340)
-                .setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f))
-                .withEndAction(new Runnable() {
-                    @Override
-                    public void run() {
-                        v.setRotationY(0f);
-                        v.setAlpha(1f);
-                    }
-                }).start();
+        v.postOnAnimation(new Runnable() {
+            @Override
+            public void run() {
+                float f = (android.os.SystemClock.uptimeMillis() - t0) / (float) dur;
+                if (f >= 1f || v.getVisibility() != View.VISIBLE) {
+                    v.setTranslationX(0f);
+                    v.setAlpha(1f);
+                    return;
+                }
+                float e = 1f - (float) Math.pow(1f - f, 3.2f);
+                v.setTranslationX(from * (1f - e));
+                v.setAlpha(e);
+                v.postOnAnimation(this);
+            }
+        });
     }
 
     public interface ImagePicked { void onPicked(android.net.Uri uri); }
