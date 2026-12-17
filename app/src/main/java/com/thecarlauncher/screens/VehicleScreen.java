@@ -364,43 +364,46 @@ public class VehicleScreen extends Screen implements LocationTracker.Listener {
         body.addView(sv, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         View rule = new View(act);
         rule.setBackgroundColor(Mib.BLUE);
-        col.addView(rule, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(2, Mib.px(act, 2))));
+        LinearLayout.LayoutParams rul = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(2, Mib.px(act, 2)));
+        rul.bottomMargin = Mib.px(act, 12);
+        col.addView(rule, rul);
         return col;
     }
 
+    /** A light bar as on the Setup pages (dark text, value on the right). */
     private TextView row(LinearLayout col, int icon, String label, String value, final Runnable click) {
         LinearLayout row = new LinearLayout(act);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(Mib.px(act, 10), 0, Mib.px(act, 10), 0);
-        row.setMinimumHeight(Mib.px(act, 70));
+        Mib.lightRow(row);
         if (click != null) {
-            row.setBackground(Mib.keyPressed(act));
             row.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
                     click.run();
                 }
             });
+        } else {
+            row.setClickable(false);
         }
-        if (icon != 0) row.addView(Mib.icon(act, icon, Mib.WHITE), new LinearLayout.LayoutParams(Mib.px(act, 34), Mib.px(act, 34)));
-        TextView t = Mib.text(act, label, 28, Mib.regular(act), Mib.WHITE);
+        if (icon != 0) row.addView(Mib.icon(act, icon, Mib.BAR_TEXT), new LinearLayout.LayoutParams(Mib.px(act, 34), Mib.px(act, 34)));
+        TextView t = Mib.text(act, label, 28, Mib.regular(act), Mib.BAR_TEXT);
         LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        tl.leftMargin = Mib.px(act, icon != 0 ? 18 : 0);
+        tl.leftMargin = Mib.px(act, icon != 0 ? 18 : 8);
         row.addView(t, tl);
-        TextView v = Mib.text(act, value == null ? "" : value, 26, Mib.regular(act), Mib.GREY);
+        TextView v = Mib.text(act, value == null ? "" : value, 26, Mib.regular(act), Mib.BAR_VALUE);
         row.addView(v);
-        col.addView(row);
-        View div = new View(act);
-        div.setBackgroundColor(0xFF55565F);
-        col.addView(div, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, Mib.px(act, 1))));
+        LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        rl.bottomMargin = Mib.px(act, 8);
+        col.addView(row, rl);
         return v;
     }
 
     private void checkRow(LinearLayout col, String label, boolean on, Runnable click) {
         TextView v = row(col, 0, label, null, click);
         LinearLayout row = (LinearLayout) v.getParent();
-        ImageView box = Mib.icon(act, on ? R.drawable.ui_ic_check_on : R.drawable.ui_ic_check_off, Mib.WHITE);
-        row.addView(box, new LinearLayout.LayoutParams(Mib.px(act, 42), Mib.px(act, 42)));
+        ImageView box = Mib.icon(act, on ? R.drawable.ui_ic_check_on : R.drawable.ui_ic_check_off, 0xFF1C1C22);
+        row.addView(box, new LinearLayout.LayoutParams(Mib.px(act, 46), Mib.px(act, 46)));
     }
 
     private String months(int m) {

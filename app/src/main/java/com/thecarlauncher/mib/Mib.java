@@ -188,6 +188,13 @@ public final class Mib {
         new Turn(v, back ? -90f : 90f, change).start();
     }
 
+    /** Finishes a turn still running on v at once (its change is made, v is flat). */
+    public static void finishSwivel(android.view.View v) {
+        if (v == null) return;
+        Object old = v.getTag(com.thecarlauncher.R.id.swivel_pending);
+        if (old instanceof Turn) ((Turn) old).finish();
+    }
+
     private static final class Turn implements Runnable {
         static final long OUT = 340, IN = 420;
         final android.view.View v;
