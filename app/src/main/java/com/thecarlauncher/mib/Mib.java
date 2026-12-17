@@ -189,7 +189,7 @@ public final class Mib {
     }
 
     private static final class Turn implements Runnable {
-        static final long OUT = 160, IN = 200;
+        static final long OUT = 340, IN = 420;
         final android.view.View v;
         final float turn;
         Runnable change;

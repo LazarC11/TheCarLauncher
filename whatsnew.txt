@@ -1,4 +1,4 @@
 [en]
-- Menus inside a tab (Setup pages, Bluetooth → New device) now flip around a horizontal line across their middle, like the factory MIB.
+- Menus inside a tab (Setup pages, Bluetooth → New device) now flip around a horizontal line across their middle, like the factory MIB, at the factory's slower pace.
 [sr]
-- Meniji unutar kartice (stranice Setup-a, Bluetooth → Novi uređaj) se sada okreću oko horizontalne linije preko sredine, kao u fabričkom MIB-u.
+- Meniji unutar kartice (stranice Setup-a, Bluetooth → Novi uređaj) se sada okreću oko horizontalne linije preko sredine, kao u fabričkom MIB-u, sporije kao u fabrici.
