@@ -64,6 +64,9 @@ public class SettingsScreen extends Screen {
     }
 
     @Override
+    public boolean hasCornerBack() { return true; }
+
+    @Override
     public String title() { return s("Podešavanje sistema", "System settings"); }
 
     private String s(String sr, String en) { return Mib.t(act, sr, en); }

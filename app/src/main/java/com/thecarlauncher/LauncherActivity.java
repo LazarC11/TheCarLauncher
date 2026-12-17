@@ -251,7 +251,23 @@ public class LauncherActivity extends Activity implements LocationTracker.Listen
         LinearLayout left = new LinearLayout(this);
         left.setGravity(Gravity.CENTER_VERTICAL);
         left.setBackground(Mib.keyPlain());
-        left.setPadding(pad, 0, Mib.px(this, 10), 0);
+        left.setPadding(Mib.px(this, 12), 0, Mib.px(this, 10), 0);
+        // Back key for pages without one of their own (Media, Radio, Vehicle, Navigation, …):
+        // the same as the Android back key (closes a list or sub-page first, then the tab).
+        sbBack = new FrameLayout(this);
+        sbBack.setBackground(Mib.box(this));
+        sbBack.addView(Mib.icon(this, R.drawable.ui_ic_back, Mib.WHITE),
+                new FrameLayout.LayoutParams(Mib.px(this, 26), Mib.px(this, 26), Gravity.CENTER));
+        sbBack.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                onBackPressed();
+            }
+        });
+        LinearLayout.LayoutParams sbl = new LinearLayout.LayoutParams(Mib.px(this, 56), Mib.px(this, 42));
+        sbl.rightMargin = Mib.px(this, 14);
+        left.addView(sbBack, sbl);
+        sbBack.setVisibility(View.GONE);
         left.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -481,10 +497,14 @@ public class LauncherActivity extends Activity implements LocationTracker.Listen
         }
     }
 
+    private FrameLayout sbBack;
+
     /** Shows the status-bar back arrow unless the page has its own back key. */
     public void updateBackArrow() {
-        // The factory has no back key in the status bar: pages show their own in the corner
-        // (settings pages, Sound, Ambient, lists) when there is somewhere to go back to.
+        if (sbBack == null) return;
+        boolean need = current >= 0 && current != MENU && screens[current] != null
+                && !screens[current].hasCornerBack();
+        sbBack.setVisibility(need ? View.VISIBLE : View.GONE);
     }
 
     /** Kept for screens that still ask for an accent colour. */

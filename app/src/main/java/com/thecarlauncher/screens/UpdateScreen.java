@@ -39,6 +39,9 @@ public class UpdateScreen extends Screen implements Updater.Progress {
     private String s(String sr, String en) { return Mib.t(act, sr, en); }
 
     @Override
+    public boolean hasCornerBack() { return true; }
+
+    @Override
     public String title() { return s("SW-ažuriranje", "SW download"); }
 
     @Override

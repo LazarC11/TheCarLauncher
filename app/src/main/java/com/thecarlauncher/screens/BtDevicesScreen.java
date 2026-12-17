@@ -45,6 +45,9 @@ public class BtDevicesScreen extends Screen implements BtDevices.Listener {
     private BtDevices bt() { return BtDevices.get(act); }
 
     @Override
+    public boolean hasCornerBack() { return true; }
+
+    @Override
     public String title() { return s("Bluetooth uređaji", "Bluetooth devices"); }
 
     @Override
