@@ -145,8 +145,19 @@ public class SettingsScreen extends Screen {
     // ---- Navigation between pages ------------------------------------------------------------
 
     private void push(String t, Page p) {
-        stack.add(new Entry(t, p));
-        render();
+        final Entry e = new Entry(t, p);
+        if (stack.isEmpty() || content == null) {
+            stack.add(e);
+            render();
+            return;
+        }
+        swivel(false, new Runnable() {
+            @Override
+            public void run() {
+                stack.add(e);
+                render();
+            }
+        });
     }
 
     private void render() {
@@ -159,11 +170,6 @@ public class SettingsScreen extends Screen {
         act.updateBackArrow();
         content.removeAllViews();
         e.page.build();
-        // Pages fade in like the rest of the launcher (not when only refreshing values).
-        if (!quietRender) {
-            content.setAlpha(0f);
-            content.animate().alpha(1f).setDuration(180).start();
-        }
         quietRender = false;
         scroll.scrollTo(0, 0);
         scroll.post(new Runnable() {
@@ -193,8 +199,13 @@ public class SettingsScreen extends Screen {
             render();
             return false;
         }
-        stack.remove(stack.size() - 1);
-        render();
+        swivel(true, new Runnable() {
+            @Override
+            public void run() {
+                if (stack.size() > 1) stack.remove(stack.size() - 1);
+                render();
+            }
+        });
         return true;
     }
 

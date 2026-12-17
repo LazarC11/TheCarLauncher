@@ -171,6 +171,82 @@ public final class Mib {
         return ColorStateList.valueOf(color);
     }
 
+    /**
+     * The factory swivel for menus inside a tab: the page turns around a vertical line down its
+     * middle until edge-on, changes to the new menu, and turns on flat again. Going back turns the
+     * other way. Driven frame by frame (not by the animator), so it also runs on head units with
+     * the system animations switched off.
+     */
+    public static void swivel(final android.view.View v, final boolean back, final Runnable change) {
+        if (v == null || v.getWidth() == 0 || !v.isShown()) {
+            change.run();
+            return;
+        }
+        // A turn still running (a quick second tap): finish it first.
+        Object old = v.getTag(com.thecarlauncher.R.id.swivel_pending);
+        if (old instanceof Turn) ((Turn) old).finish();
+        new Turn(v, back ? -90f : 90f, change).start();
+    }
+
+    private static final class Turn implements Runnable {
+        static final long OUT = 160, IN = 200;
+        final android.view.View v;
+        final float turn;
+        Runnable change;
+        long t0;
+        boolean done;
+
+        Turn(android.view.View v, float turn, Runnable change) {
+            this.v = v;
+            this.turn = turn;
+            this.change = change;
+        }
+
+        void start() {
+            v.setTag(com.thecarlauncher.R.id.swivel_pending, this);
+            v.setCameraDistance(Math.max(v.getWidth(), v.getHeight()) * 8f);
+            v.setPivotX(v.getWidth() / 2f);
+            v.setPivotY(v.getHeight() / 2f);
+            t0 = android.os.SystemClock.uptimeMillis();
+            v.postOnAnimation(this);
+        }
+
+        private void swap() {
+            if (change == null) return;
+            Runnable c = change;
+            change = null;
+            c.run();
+        }
+
+        void finish() {
+            if (done) return;
+            done = true;
+            v.removeCallbacks(this);
+            swap();
+            v.setRotationY(0f);
+            if (v.getTag(com.thecarlauncher.R.id.swivel_pending) == this)
+                v.setTag(com.thecarlauncher.R.id.swivel_pending, null);
+        }
+
+        @Override
+        public void run() {
+            if (done) return;
+            long t = android.os.SystemClock.uptimeMillis() - t0;
+            if (t < OUT) {
+                float f = t / (float) OUT;
+                v.setRotationY(turn * f * f);
+            } else if (t < OUT + IN) {
+                swap();
+                float f = 1f - (t - OUT) / (float) IN;
+                v.setRotationY(-turn * f * f);
+            } else {
+                finish();
+                return;
+            }
+            v.postOnAnimation(this);
+        }
+    }
+
     /** Text keys (framed boxes without an icon): the caption turns the ambient colour. */
     public static void pressText(TextView t) {
         t.setTextColor(pressTint(t.getCurrentTextColor()));

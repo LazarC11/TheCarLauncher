@@ -139,8 +139,13 @@ public class BtDevicesScreen extends Screen implements BtDevices.Listener {
     @Override
     public boolean onBack() {
         if (newDevice) {
-            newDevice = false;
-            render(true);
+            swivel(true, new Runnable() {
+                @Override
+                public void run() {
+                    newDevice = false;
+                    render(false);
+                }
+            });
             return true;
         }
         return false;
@@ -163,8 +168,13 @@ public class BtDevicesScreen extends Screen implements BtDevices.Listener {
     };
 
     private void openNewDevice() {
-        newDevice = true;
-        render(true);
+        swivel(false, new Runnable() {
+            @Override
+            public void run() {
+                newDevice = true;
+                render(false);
+            }
+        });
         if (!bt().isConnected()) bt().search();
     }
 
