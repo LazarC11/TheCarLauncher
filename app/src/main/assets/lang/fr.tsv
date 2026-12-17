@@ -625,3 +625,7 @@ The file cannot be opened	Le fichier ne peut pas être ouvert
 Play the video's sound	Lire le son de la vidéo
 Remove the picture or video	Retirer l’image ou la vidéo
 The picture or video shows when the launcher starts after the unit powers on: a picture stays for the chosen time, a video plays to its end, then it fades away (a touch removes it at once). The unit's own Android boot animation is not changed.	L’image ou la vidéo s’affiche quand le launcher démarre après la mise sous tension de l’appareil : une image reste le temps choisi, une vidéo est lue jusqu’à la fin, puis elle disparaît en fondu (un toucher la retire aussitôt). L’animation de démarrage Android de l’appareil n’est pas modifiée.
+Date	Date
+Month	Mois
+Year	Année
+Save	Enregistrer

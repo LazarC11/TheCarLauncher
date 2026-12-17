@@ -74,9 +74,7 @@ public class AppsScreen extends Screen implements AppRepository.Listener {
         rule.setBackgroundColor(Mib.BLUE);
         la.addView(rule, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(2, Mib.px(act, 2))));
         list = new ListView(act);
-        list.setDivider(new android.graphics.drawable.ColorDrawable(0xFF55565F));
-        list.setDividerHeight(Math.max(1, Mib.px(act, 1)));
-        list.setSelector(Mib.keyPressed(act));
+        Mib.lightList(list);
         list.setFastScrollEnabled(true);
         list.setAdapter(adapter);
         list.setOnItemClickListener(new AdapterView.OnItemClickListener() {
@@ -206,23 +204,22 @@ public class AppsScreen extends Screen implements AppRepository.Listener {
         public View getView(int p, View v, ViewGroup parent) {
             LinearLayout row = new LinearLayout(act);
             row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setPadding(Mib.px(act, 10), 0, Mib.px(act, 10), 0);
-            row.setMinimumHeight(Mib.px(act, 72));
+            Mib.lightRow(row);
             ImageView iv;
             TextView t, f;
             if (p == 0) {
-                iv = Mib.icon(act, R.drawable.ui_ic_search, Mib.WHITE);
-                t = Mib.text(act, s("Pretraga", "Search"), 28, Mib.regular(act), Mib.WHITE);
-                f = Mib.text(act, query.length() > 0 ? query : "", 26, Mib.regular(act), Mib.GREY);
+                iv = Mib.icon(act, R.drawable.ui_ic_search, Mib.BAR_TEXT);
+                t = Mib.text(act, s("Pretraga", "Search"), 28, Mib.regular(act), Mib.BAR_TEXT);
+                f = Mib.text(act, query.length() > 0 ? query : "", 26, Mib.regular(act), Mib.BAR_VALUE);
             } else {
                 AppRepository.App a = shown.get(p - 1);
                 iv = new ImageView(act);
                 iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
                 iv.setImageDrawable(a.icon);
-                t = Mib.text(act, a.label, 28, Mib.regular(act), Mib.WHITE);
+                t = Mib.text(act, a.label, 28, Mib.regular(act), Mib.BAR_TEXT);
                 t.setSingleLine(true);
                 t.setEllipsize(android.text.TextUtils.TruncateAt.END);
-                f = Mib.text(act, AppRepository.get(act).isFavourite(a) ? "MENU" : "", 22, Mib.regular(act), Mib.GREY);
+                f = Mib.text(act, AppRepository.get(act).isFavourite(a) ? "MENU" : "", 22, Mib.regular(act), Mib.BAR_VALUE);
             }
             row.addView(iv, new LinearLayout.LayoutParams(Mib.px(act, 44), Mib.px(act, 44)));
             LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);

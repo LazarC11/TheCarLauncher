@@ -261,9 +261,7 @@ public class MediaScreen extends Screen implements MediaHub.Listener {
         br.addView(rule, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(2, zpx(2))));
         FrameLayout lf = new FrameLayout(act);
         list = new ListView(act);
-        list.setDivider(new android.graphics.drawable.ColorDrawable(0xFF55565F));
-        list.setDividerHeight(Math.max(1, zpx(1)));
-        list.setSelector(Mib.keyPressed(act));
+        Mib.lightList(list);
         list.setFastScrollEnabled(true);
         list.setAdapter(adapter);
         list.setOnItemClickListener(new AdapterView.OnItemClickListener() {
@@ -757,22 +755,22 @@ public class MediaScreen extends Screen implements MediaHub.Listener {
             if (v == null) {
                 LinearLayout row = new LinearLayout(act);
                 row.setGravity(Gravity.CENTER_VERTICAL);
+                Mib.lightRow(row);
                 row.setMinimumHeight(zpx(82));
-                row.setPadding(zpx(8), 0, zpx(14), 0);
                 h = new Holder();
                 h.icon = new ImageView(act);
                 h.icon.setScaleType(ImageView.ScaleType.CENTER_CROP);
                 row.addView(h.icon, new LinearLayout.LayoutParams(zpx(58), zpx(58)));
                 LinearLayout texts = new LinearLayout(act);
                 texts.setOrientation(LinearLayout.VERTICAL);
-                h.title = ztext("", 28, Mib.semibold(act), Mib.WHITE);
-                h.sub = ztext("", 21, Mib.regular(act), Mib.GREY);
+                h.title = ztext("", 28, Mib.semibold(act), Mib.BAR_TEXT);
+                h.sub = ztext("", 21, Mib.regular(act), Mib.BAR_VALUE);
                 texts.addView(h.title);
                 texts.addView(h.sub);
                 LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
                 tl.leftMargin = zpx(18);
                 row.addView(texts, tl);
-                h.meta = ztext("", 23, Mib.regular(act), Mib.GREY);
+                h.meta = ztext("", 23, Mib.regular(act), Mib.BAR_VALUE);
                 row.addView(h.meta);
                 row.setTag(h);
                 v = row;
@@ -784,14 +782,14 @@ public class MediaScreen extends Screen implements MediaHub.Listener {
             if (o instanceof Track) {
                 Track t = (Track) o;
                 h.title.setText(t.title);
-                h.title.setTextColor(cur != null && cur.id == t.id ? Mib.BLUE : Mib.WHITE);
+                h.title.setTextColor(cur != null && cur.id == t.id ? Mib.BLUE : Mib.BAR_TEXT);
                 h.sub.setText(t.artist + "  ·  " + t.album);
                 h.meta.setText(Ui.time(t.duration));
                 ArtLoader.into(act, h.icon, t.albumId, R.drawable.ui_ic_note);
             } else {
                 MusicLibrary.Group g = (MusicLibrary.Group) o;
                 h.title.setText(g.title);
-                h.title.setTextColor(Mib.WHITE);
+                h.title.setTextColor(Mib.BAR_TEXT);
                 h.sub.setText(g.subtitle);
                 h.meta.setText(String.valueOf(g.count));
                 int fb = tab == 2 ? R.drawable.ui_ic_person : tab == 3 ? R.drawable.ui_ic_folder : R.drawable.ui_ic_cd;
@@ -803,7 +801,7 @@ public class MediaScreen extends Screen implements MediaHub.Listener {
                     h.icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
                     int pad = zpx(8);
                     h.icon.setPadding(pad, pad, pad, pad);
-                    h.icon.setImageTintList(android.content.res.ColorStateList.valueOf(Mib.GREY));
+                    h.icon.setImageTintList(android.content.res.ColorStateList.valueOf(Mib.BAR_VALUE));
                 }
             }
             return v;

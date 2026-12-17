@@ -438,17 +438,13 @@ public class NavScreen extends Screen implements LocationTracker.Listener, Guida
     }
 
     private void confirmPoint(final double lat, final double lon) {
-        new AlertDialog.Builder(act)
-                .setTitle(s("Navigacija do ove tačke?", "Navigate to this point?"))
-                .setMessage(String.format(Locale.US, "%.5f, %.5f", lat, lon))
-                .setPositiveButton(s("Start", "Start"), new DialogInterface.OnClickListener() {
+        Dialogs.message(act, s("Navigacija do ove tačke?", "Navigate to this point?"),
+                String.format(Locale.US, "%.5f, %.5f", lat, lon), s("Start", "Start"), new Runnable() {
                     @Override
-                    public void onClick(DialogInterface d, int w) {
+                    public void run() {
                         go(new OsmApi.Place(s("Tačka na mapi", "Point on map"), "", lat, lon));
                     }
-                })
-                .setNegativeButton(s("Otkaži", "Cancel"), null)
-                .show();
+                });
     }
 
     // ---- My destinations ----------------------------------------------------------------------
@@ -583,7 +579,7 @@ public class NavScreen extends Screen implements LocationTracker.Listener, Guida
             }
         });
         if (dist != null) {
-            TextView d = Mib.text(act, dist, 25, Mib.regular(act), Mib.GREY);
+            TextView d = Mib.text(act, dist, 25, Mib.regular(act), Mib.BAR_VALUE);
             ((LinearLayout) v).addView(d);
         }
     }
@@ -591,10 +587,9 @@ public class NavScreen extends Screen implements LocationTracker.Listener, Guida
     private View row(int icon, String title, String sub, final Runnable click) {
         LinearLayout row = new LinearLayout(act);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(Mib.px(act, 10), Mib.px(act, 8), Mib.px(act, 10), Mib.px(act, 8));
-        row.setMinimumHeight(Mib.px(act, 76));
+        Mib.lightRow(row);
+        row.setPadding(row.getPaddingLeft(), Mib.px(act, 8), row.getPaddingRight(), Mib.px(act, 8));
         if (click != null) {
-            row.setBackground(Mib.keyPressed(act));
             row.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -602,17 +597,17 @@ public class NavScreen extends Screen implements LocationTracker.Listener, Guida
                 }
             });
         }
-        row.addView(Mib.icon(act, icon, Mib.WHITE), new LinearLayout.LayoutParams(Mib.px(act, 34), Mib.px(act, 34)));
+        row.addView(Mib.icon(act, icon, Mib.BAR_TEXT), new LinearLayout.LayoutParams(Mib.px(act, 34), Mib.px(act, 34)));
         LinearLayout col = new LinearLayout(act);
         col.setOrientation(LinearLayout.VERTICAL);
         col.setPadding(Mib.px(act, 18), 0, Mib.px(act, 12), 0);
-        col.addView(Mib.text(act, title, 28, Mib.regular(act), Mib.WHITE));
-        if (sub != null && sub.length() > 0) col.addView(Mib.text(act, sub, 22, Mib.regular(act), Mib.GREY));
+        col.addView(Mib.text(act, title, 28, Mib.regular(act), Mib.BAR_TEXT));
+        if (sub != null && sub.length() > 0) col.addView(Mib.text(act, sub, 22, Mib.regular(act), Mib.BAR_VALUE));
         row.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        listRows.addView(row);
-        View div = new View(act);
-        div.setBackgroundColor(0xFF55565F);
-        listRows.addView(div, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, Mib.px(act, 1))));
+        LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        rl.bottomMargin = Mib.px(act, 8);
+        listRows.addView(row, rl);
         return row;
     }
 

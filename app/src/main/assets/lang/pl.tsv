@@ -671,3 +671,7 @@ The file cannot be opened	Nie można otworzyć pliku
 Play the video's sound	Odtwarzaj dźwięk wideo
 Remove the picture or video	Usuń obraz lub wideo
 The picture or video shows when the launcher starts after the unit powers on: a picture stays for the chosen time, a video plays to its end, then it fades away (a touch removes it at once). The unit's own Android boot animation is not changed.	Obraz lub wideo pojawia się, gdy launcher uruchamia się po włączeniu urządzenia: obraz pozostaje przez wybrany czas, wideo odtwarza się do końca, potem znika (dotknięcie usuwa je od razu). Własna animacja startowa Androida urządzenia nie jest zmieniana.
+Date	Data
+Month	Miesiąc
+Year	Rok
+Save	Zapisz

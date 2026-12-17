@@ -625,3 +625,7 @@ The file cannot be opened	Faili ei saa avada
 Play the video's sound	Esita video heli
 Remove the picture or video	Eemalda pilt või video
 The picture or video shows when the launcher starts after the unit powers on: a picture stays for the chosen time, a video plays to its end, then it fades away (a touch removes it at once). The unit's own Android boot animation is not changed.	Pilt või video kuvatakse, kui launcher käivitub pärast seadme sisselülitamist: pilt püsib valitud aja, video mängib lõpuni, seejärel see hajub (puudutus eemaldab selle kohe). Seadme enda Androidi käivitusanimatsiooni ei muudeta.
+Date	Kuupäev
+Month	Kuu
+Year	Aasta
+Save	Salvesta

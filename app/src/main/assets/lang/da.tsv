@@ -625,3 +625,7 @@ The file cannot be opened	Filen kan ikke åbnes
 Play the video's sound	Afspil videoens lyd
 Remove the picture or video	Fjern billedet eller videoen
 The picture or video shows when the launcher starts after the unit powers on: a picture stays for the chosen time, a video plays to its end, then it fades away (a touch removes it at once). The unit's own Android boot animation is not changed.	Billedet eller videoen vises, når launcheren starter efter enheden tændes: et billede bliver vist i den valgte tid, en video afspilles til ende, derefter toner det ud (et tryk fjerner det med det samme). Enhedens egen Android-opstartsanimation ændres ikke.
+Date	Dato
+Month	Måned
+Year	År
+Save	Gem

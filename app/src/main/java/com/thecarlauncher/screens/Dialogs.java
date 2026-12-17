@@ -18,6 +18,8 @@ import android.widget.TextView;
 import com.thecarlauncher.LauncherActivity;
 import com.thecarlauncher.R;
 import com.thecarlauncher.apps.AppRepository;
+import com.thecarlauncher.mib.Mib;
+import com.thecarlauncher.mib.MibSheet;
 import com.thecarlauncher.util.Theme;
 import com.thecarlauncher.util.Ui;
 
@@ -33,6 +35,15 @@ public final class Dialogs {
 
     private Dialogs() {}
 
+    /** A message page with one or two keys (replaces Android's alert pop-up). */
+    public static void message(LauncherActivity act, String title, String text, String okLabel, final Runnable ok) {
+        MibSheet sh = MibSheet.create(act, title);
+        sh.note(text);
+        if (ok != null) sh.key(Mib.t(act, "Otkaži", "Cancel"), true, null);
+        sh.key(okLabel != null ? okLabel : "OK", true, ok);
+        sh.show();
+    }
+
     /** Lets the user pick an installed app. {@code noneLabel} adds a "no app" first row. */
     public static void pickApp(final LauncherActivity act, String title, final String noneLabel, final AppPicked cb) {
         List<AppRepository.App> apps = AppRepository.get(act).all();
@@ -43,6 +54,41 @@ public final class Dialogs {
 
     public static void pickPackage(final LauncherActivity act, String title, final String noneLabel,
                                    final List<String> pkgs, final AppPicked cb) {
+        if (act != null) {
+            MibSheet sh = MibSheet.create(act, title);
+            final AppRepository repo0 = AppRepository.get(act);
+            if (noneLabel != null) {
+                LinearLayout r = sh.item(noneLabel, null, new Runnable() {
+                    public void run() { cb.onPicked(null); }
+                });
+                sh.lead(r, com.thecarlauncher.mib.Mib.icon(act, R.drawable.ic_close, com.thecarlauncher.mib.Mib.BAR_VALUE), 40, 40);
+            }
+            for (final String pkg : pkgs) {
+                AppRepository.App a = repo0.findPackage(pkg);
+                Drawable d = null;
+                String label = pkg;
+                if (a != null) {
+                    d = a.icon;
+                    label = a.label;
+                } else {
+                    try {
+                        d = act.getPackageManager().getApplicationIcon(pkg);
+                        label = act.getPackageManager().getApplicationLabel(
+                                act.getPackageManager().getApplicationInfo(pkg, 0)).toString();
+                    } catch (Exception ignored) {
+                    }
+                }
+                LinearLayout r = sh.item(label, null, new Runnable() {
+                    public void run() { cb.onPicked(pkg); }
+                });
+                ImageView iv = new ImageView(act);
+                iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                iv.setImageDrawable(d);
+                sh.lead(r, iv, 44, 44);
+            }
+            sh.show();
+            return;
+        }
         final List<String> rows = new ArrayList<>();
         if (noneLabel != null) rows.add(null);
         rows.addAll(pkgs);
@@ -95,6 +141,19 @@ public final class Dialogs {
     }
 
     public static void text(Context c, String title, String hint, String value, final TextEntered cb) {
+        if (c instanceof LauncherActivity) {
+            final LauncherActivity act = (LauncherActivity) c;
+            MibSheet sh = MibSheet.create(act, title);
+            final EditText f = sh.field(null, hint, value, false);
+            Runnable save = new Runnable() {
+                public void run() { cb.onText(f.getText().toString().trim()); }
+            };
+            sh.onDone(f, save);
+            sh.key(Mib.t(act, "Otkaži", "Cancel"), true, null);
+            sh.key(Mib.t(act, "Sačuvaj", "Save"), true, save);
+            sh.show();
+            return;
+        }
         final EditText field = new EditText(c);
         field.setSingleLine(true);
         field.setHint(hint);
@@ -146,6 +205,22 @@ public final class Dialogs {
     }
 
     public static void number(Context c, String title, String hint, String value, final NumberEntered cb) {
+        if (c instanceof LauncherActivity) {
+            final LauncherActivity act = (LauncherActivity) c;
+            MibSheet sh = MibSheet.create(act, title);
+            final EditText f = sh.field(null, hint, value, true);
+            Runnable ok = new Runnable() {
+                public void run() {
+                    double v = parse(f);
+                    if (v >= 0) cb.onNumber(v);
+                }
+            };
+            sh.onDone(f, ok);
+            sh.key(Mib.t(act, "Otkaži", "Cancel"), true, null);
+            sh.key("OK", true, ok);
+            sh.show();
+            return;
+        }
         final EditText field = numberField(c, hint, value);
         LinearLayout wrap = new LinearLayout(c);
         int p = Ui.dp(c, 20);
@@ -167,6 +242,39 @@ public final class Dialogs {
     }
 
     public static void date(Context c, long initial, final DatePicked cb) {
+        if (c instanceof LauncherActivity) {
+            final LauncherActivity act = (LauncherActivity) c;
+            final java.util.Calendar cal0 = java.util.Calendar.getInstance();
+            if (initial > 0) cal0.setTimeInMillis(initial);
+            cal0.set(java.util.Calendar.HOUR_OF_DAY, 12);
+            MibSheet sh = MibSheet.create(act, Mib.t(act, "Datum", "Date"));
+            final TextView[] v = new TextView[3];
+            final int[] fields = {java.util.Calendar.DAY_OF_MONTH, java.util.Calendar.MONTH, java.util.Calendar.YEAR};
+            final String[] names = {Mib.t(act, "Dan", "Day"), Mib.t(act, "Mesec", "Month"), Mib.t(act, "Godina", "Year")};
+            final Runnable update = new Runnable() {
+                public void run() {
+                    v[0].setText(String.valueOf(cal0.get(java.util.Calendar.DAY_OF_MONTH)));
+                    v[1].setText(cal0.getDisplayName(java.util.Calendar.MONTH, java.util.Calendar.LONG,
+                            com.thecarlauncher.util.Lang.locale(act)));
+                    v[2].setText(String.valueOf(cal0.get(java.util.Calendar.YEAR)));
+                }
+            };
+            for (int i = 0; i < 3; i++) {
+                final int field = fields[i];
+                v[i] = sh.stepper(names[i], "", new Runnable() {
+                    public void run() { cal0.add(field, -1); update.run(); }
+                }, new Runnable() {
+                    public void run() { cal0.add(field, 1); update.run(); }
+                });
+            }
+            update.run();
+            sh.key(Mib.t(act, "Otkaži", "Cancel"), true, null);
+            sh.key("OK", true, new Runnable() {
+                public void run() { cb.onDate(cal0.getTimeInMillis()); }
+            });
+            sh.show();
+            return;
+        }
         java.util.Calendar cal = java.util.Calendar.getInstance();
         if (initial > 0) cal.setTimeInMillis(initial);
         new android.app.DatePickerDialog(c, new android.app.DatePickerDialog.OnDateSetListener() {
@@ -183,6 +291,23 @@ public final class Dialogs {
     /** Fill-up entry: litres, price per litre, and whether the tank was filled to the brim. */
     public static void refuel(Context c, String title, String litresHint, String priceHint, String fullLabel,
                               String lastPrice, final RefuelEntered cb) {
+        if (c instanceof LauncherActivity) {
+            final LauncherActivity act = (LauncherActivity) c;
+            MibSheet sh = MibSheet.create(act, title);
+            final EditText litres = sh.field(litresHint, litresHint, null, true);
+            final EditText price = sh.field(priceHint, priceHint, lastPrice, true);
+            final LinearLayout full = sh.check(fullLabel, true);
+            Runnable ok = new Runnable() {
+                public void run() {
+                    double l = parse(litres);
+                    if (l > 0) cb.onRefuel(l, Math.max(0, parse(price)), MibSheet.isChecked(full));
+                }
+            };
+            sh.key(Mib.t(act, "Otkaži", "Cancel"), true, null);
+            sh.key("OK", true, ok);
+            sh.show();
+            return;
+        }
         final EditText litres = numberField(c, litresHint, null);
         final EditText price = numberField(c, priceHint, lastPrice);
         final android.widget.CheckBox full = new android.widget.CheckBox(c);
@@ -211,6 +336,17 @@ public final class Dialogs {
     }
 
     public static void choose(Context c, String title, String[] options, int checked, final Chosen cb) {
+        if (c instanceof LauncherActivity) {
+            MibSheet sh = MibSheet.create((LauncherActivity) c, title);
+            for (int i = 0; i < options.length; i++) {
+                final int idx = i;
+                sh.choice(options[i], i == checked, new Runnable() {
+                    public void run() { cb.onChosen(idx); }
+                });
+            }
+            sh.show();
+            return;
+        }
         new AlertDialog.Builder(c)
                 .setTitle(title)
                 .setSingleChoiceItems(options, checked, new DialogInterface.OnClickListener() {

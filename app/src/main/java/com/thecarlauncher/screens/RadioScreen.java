@@ -197,9 +197,7 @@ public class RadioScreen extends Screen implements RadioController.Listener, com
         rule.setBackgroundColor(Mib.BLUE);
         la.addView(rule, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(2, Mib.px(act, 2))));
         list = new ListView(act);
-        list.setDivider(new android.graphics.drawable.ColorDrawable(0xFF55565F));
-        list.setDividerHeight(Math.max(1, Mib.px(act, 1)));
-        list.setSelector(Mib.keyPressed(act));
+        Mib.lightList(list);
         list.setAdapter(adapter);
         list.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
@@ -697,24 +695,23 @@ public class RadioScreen extends Screen implements RadioController.Listener, com
         public View getView(int pos, View convert, ViewGroup parent) {
             LinearLayout row = new LinearLayout(act);
             row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setPadding(Mib.px(act, 10), 0, Mib.px(act, 10), 0);
-            row.setMinimumHeight(Mib.px(act, 72));
+            Mib.lightRow(row);
             ImageView iv;
             TextView t, f;
             if (radio.online()) {
                 if (pos == 0) {
-                    iv = Mib.icon(act, R.drawable.ui_ic_radio, Mib.WHITE);
+                    iv = Mib.icon(act, R.drawable.ui_ic_radio, Mib.BAR_TEXT);
                     String c = net().country();
-                    t = Mib.text(act, s("Zemlja", "Country"), 28, Mib.regular(act), Mib.WHITE);
+                    t = Mib.text(act, s("Zemlja", "Country"), 28, Mib.regular(act), Mib.BAR_TEXT);
                     String cn = c.length() > 0 ? new java.util.Locale("", c).getDisplayCountry(
                             com.thecarlauncher.util.Lang.locale(act)) : "";
                     f = Mib.text(act, c.length() > 0 ? (cn.length() > 0 ? cn : c) : s("Sve zemlje", "All countries"),
-                            26, Mib.regular(act), Mib.GREY);
+                            26, Mib.regular(act), Mib.BAR_VALUE);
                 } else if (pos == 1) {
-                    iv = Mib.icon(act, R.drawable.ui_ic_refresh, Mib.WHITE);
-                    t = Mib.text(act, s("Pretraga", "Search"), 28, Mib.regular(act), Mib.WHITE);
+                    iv = Mib.icon(act, R.drawable.ui_ic_refresh, Mib.BAR_TEXT);
+                    t = Mib.text(act, s("Pretraga", "Search"), 28, Mib.regular(act), Mib.BAR_TEXT);
                     f = Mib.text(act, net().query().length() > 0 ? net().query()
-                            : net().searching() ? s("Pretraga…", "Searching…") : net().results().size() + "", 26, Mib.regular(act), Mib.GREY);
+                            : net().searching() ? s("Pretraga…", "Searching…") : net().results().size() + "", 26, Mib.regular(act), Mib.BAR_VALUE);
                 } else {
                     OnlineRadio.Station st = net().results().get(pos - 2);
                     boolean cur = net().current() != null && net().current().id.equals(st.id);
@@ -724,18 +721,18 @@ public class RadioScreen extends Screen implements RadioController.Listener, com
                         iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
                         iv.setImageBitmap(lb);
                     } else {
-                        iv = Mib.icon(act, R.drawable.ui_ic_radio, cur ? Mib.BLUE : Mib.WHITE);
+                        iv = Mib.icon(act, R.drawable.ui_ic_radio, cur ? Mib.BLUE : Mib.BAR_TEXT);
                     }
-                    t = Mib.text(act, st.name, 28, Mib.regular(act), cur ? Mib.BLUE : Mib.WHITE);
+                    t = Mib.text(act, st.name, 28, Mib.regular(act), cur ? Mib.BLUE : Mib.BAR_TEXT);
                     t.setSingleLine(true);
                     t.setEllipsize(android.text.TextUtils.TruncateAt.END);
-                    f = Mib.text(act, st.info, 22, Mib.regular(act), cur ? Mib.BLUE : Mib.GREY);
+                    f = Mib.text(act, st.info, 22, Mib.regular(act), cur ? Mib.BLUE : Mib.BAR_VALUE);
                 }
             } else if (pos == 0) {
-                iv = Mib.icon(act, R.drawable.ui_ic_refresh, Mib.WHITE);
+                iv = Mib.icon(act, R.drawable.ui_ic_refresh, Mib.BAR_TEXT);
                 t = Mib.text(act, radio.scanning() ? s("Zaustavi pretragu", "Stop scan")
-                        : s("Ažuriraj listu stanica", "Update station list"), 28, Mib.regular(act), Mib.WHITE);
-                f = Mib.text(act, "", 26, Mib.regular(act), Mib.GREY);
+                        : s("Ažuriraj listu stanica", "Update station list"), 28, Mib.regular(act), Mib.BAR_TEXT);
+                f = Mib.text(act, "", 26, Mib.regular(act), Mib.BAR_VALUE);
             } else {
                 RadioController.Station st = radio.stations().get(pos - 1);
                 boolean cur = st.freq == radio.freq();
@@ -745,10 +742,10 @@ public class RadioScreen extends Screen implements RadioController.Listener, com
                     iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
                     iv.setImageBitmap(lb);
                 } else {
-                    iv = Mib.icon(act, R.drawable.ui_ic_radio, cur ? Mib.BLUE : Mib.WHITE);
+                    iv = Mib.icon(act, R.drawable.ui_ic_radio, cur ? Mib.BLUE : Mib.BAR_TEXT);
                 }
-                t = Mib.text(act, st.name.length() > 0 ? st.name : "FM", 28, Mib.regular(act), cur ? Mib.BLUE : Mib.WHITE);
-                f = Mib.text(act, RadioController.format(st.freq) + " MHz", 26, Mib.regular(act), cur ? Mib.BLUE : Mib.GREY);
+                t = Mib.text(act, st.name.length() > 0 ? st.name : "FM", 28, Mib.regular(act), cur ? Mib.BLUE : Mib.BAR_TEXT);
+                f = Mib.text(act, RadioController.format(st.freq) + " MHz", 26, Mib.regular(act), cur ? Mib.BLUE : Mib.BAR_VALUE);
             }
             row.addView(iv, new LinearLayout.LayoutParams(Mib.px(act, 44), Mib.px(act, 44)));
             LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
