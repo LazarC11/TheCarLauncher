@@ -152,7 +152,8 @@ public class AppConnectScreen extends Screen {
                 showInfo();
             }
         });
-        bar.gap(5);
+        addBackKey(bar);
+        bar.gap(4);
         bar.add("Setup", R.drawable.ui_key_setup, new View.OnClickListener() {
             @Override
             public void onClick(View v) {

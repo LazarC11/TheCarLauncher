@@ -23,8 +23,6 @@ public class IntroScreen extends Screen {
 
     private String s(String sr, String en) { return Mib.t(act, sr, en); }
 
-    @Override
-    public boolean hasCornerBack() { return true; }
 
     @Override
     public String title() { return s("Dobro došli", "Welcome"); }

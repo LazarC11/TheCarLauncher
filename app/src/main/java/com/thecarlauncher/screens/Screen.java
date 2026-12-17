@@ -24,11 +24,22 @@ public abstract class Screen {
     public final boolean isCreated() { return view != null; }
 
     /**
-     * A menu inside this tab opens or closes: the page turns around a vertical line down its
+     * A menu inside this tab opens or closes: the page flips around a horizontal line across its
      * middle, changing to the new menu while edge-on (the factory swivel).
      */
     protected void swivel(boolean back, Runnable change) {
         com.thecarlauncher.mib.Mib.swivel(view, back, change);
+    }
+
+    /** The tab's own back key in its soft-key bar (closes a list or sub-page first, then the tab). */
+    protected void addBackKey(com.thecarlauncher.mib.MibBar bar) {
+        bar.add(com.thecarlauncher.mib.Mib.t(act, "Nazad", "Back"), com.thecarlauncher.R.drawable.ui_ic_back,
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        if (!onBack()) act.goBack();
+                    }
+                });
     }
 
     protected abstract View create(ViewGroup parent);
@@ -43,12 +54,6 @@ public abstract class Screen {
 
     /** True when the page draws its own back key (then the status bar shows none). */
     public boolean hasOwnBack() { return false; }
-
-    /**
-     * The page shows its own back key in its corner (Setup, Sound, …). Pages without one get the
-     * back key at the left end of the status bar.
-     */
-    public boolean hasCornerBack() { return false; }
 
     /** Return true if the back press was handled inside the screen. */
     public boolean onBack() { return false; }

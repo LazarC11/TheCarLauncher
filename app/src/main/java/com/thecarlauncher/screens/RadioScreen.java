@@ -243,7 +243,8 @@ public class RadioScreen extends Screen implements RadioController.Listener, com
                 setManual(!manual);
             }
         });
-        bar.gap(4);
+        addBackKey(bar);
+        bar.gap(3);
         bar.add("Setup", R.drawable.ui_key_setup, new View.OnClickListener() {
             @Override
             public void onClick(View v) {

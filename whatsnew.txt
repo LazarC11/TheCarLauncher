@@ -1,12 +1,6 @@
 [en]
-- Music: the dots of the progress line stay in place; the played bar and the knob move over them.
-- Boot screen: choose a picture or a video (Setup → Screen → Boot screen). A video plays to its end, muted unless "Play the video's sound" is on; a touch skips it.
-- Every page without its own back key (Media, Radio, Vehicle, Navigation, App-Connect, Apps) now has one at the left of the status bar.
-- Tabs opened from the home screen fade in while sliding in from the side.
-- Menus inside a tab (Setup pages, Bluetooth → New device) turn around their middle like the factory MIB, also on units with the system animations switched off.
+- Menus inside a tab (Setup pages, Bluetooth → New device) now flip around a horizontal line across their middle, like the factory MIB, at the factory's slower pace.
+- Media, Radio, Vehicle, Navigation, App-Connect and Apps have a Back key in their own key bar at the bottom; the status bar no longer has one.
 [sr]
-- Muzika: tačkice linije napretka stoje u mestu; odsvirani deo i klizač prelaze preko njih.
-- Početni ekran: izaberite sliku ili video (Setup → Ekran → Početni ekran pri pokretanju). Video se pušta do kraja, bez zvuka osim ako je uključeno „Pusti zvuk videa”; dodir ga preskače.
-- Svaka stranica bez sopstvenog tastera za nazad (Mediji, Radio, Vozilo, Navigacija, App-Connect, Aplikacije) sada ga ima levo u statusnoj traci.
-- Kartice otvorene sa početnog ekrana ulaze sa strane uz pretapanje.
-- Meniji unutar kartice (stranice Setup-a, Bluetooth → Novi uređaj) se okreću oko sredine kao u fabričkom MIB-u, i na uređajima sa isključenim sistemskim animacijama.
+- Meniji unutar kartice (stranice Setup-a, Bluetooth → Novi uređaj) se sada okreću oko horizontalne linije preko sredine, kao u fabričkom MIB-u, sporije kao u fabrici.
+- Mediji, Radio, Vozilo, Navigacija, App-Connect i Aplikacije imaju taster Nazad u svojoj donjoj traci tastera; statusna traka ga više nema.
