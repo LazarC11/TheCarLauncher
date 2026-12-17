@@ -615,3 +615,13 @@ Oil change interval (km)	Interval zamjene ulja (km)
 Service interval (months)	Servisni interval (mjeseci)
  month	 mjesec
  months	 mjeseci
+Show a picture or video at start	Prikaži sliku ili video pri pokretanju
+Choose a picture or video first	Prvo odaberite sliku ili video
+Choose a picture or video	Odaberi sliku ili video
+video	video
+picture	slika
+Saving…	Spremanje…
+The file cannot be opened	Datoteka se ne može otvoriti
+Play the video's sound	Pusti zvuk videa
+Remove the picture or video	Ukloni sliku ili video
+The picture or video shows when the launcher starts after the unit powers on: a picture stays for the chosen time, a video plays to its end, then it fades away (a touch removes it at once). The unit's own Android boot animation is not changed.	Slika ili video prikazuje se kada se launcher pokrene nakon uključivanja uređaja: slika ostaje odabrano vrijeme, video se reproducira do kraja, zatim nestaje (dodir ga odmah uklanja). Tvornička Android animacija pri pokretanju se ne mijenja.

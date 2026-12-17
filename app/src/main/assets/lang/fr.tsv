@@ -615,3 +615,13 @@ Oil change interval (km)	Intervalle de vidange (km)
 Service interval (months)	Intervalle d’entretien (mois)
  month	 mois
  months	 mois
+Show a picture or video at start	Afficher une image ou une vidéo au démarrage
+Choose a picture or video first	Choisissez d’abord une image ou une vidéo
+Choose a picture or video	Choisir une image ou une vidéo
+video	vidéo
+picture	image
+Saving…	Enregistrement…
+The file cannot be opened	Le fichier ne peut pas être ouvert
+Play the video's sound	Lire le son de la vidéo
+Remove the picture or video	Retirer l’image ou la vidéo
+The picture or video shows when the launcher starts after the unit powers on: a picture stays for the chosen time, a video plays to its end, then it fades away (a touch removes it at once). The unit's own Android boot animation is not changed.	L’image ou la vidéo s’affiche quand le launcher démarre après la mise sous tension de l’appareil : une image reste le temps choisi, une vidéo est lue jusqu’à la fin, puis elle disparaît en fondu (un toucher la retire aussitôt). L’animation de démarrage Android de l’appareil n’est pas modifiée.

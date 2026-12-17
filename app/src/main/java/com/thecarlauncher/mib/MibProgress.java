@@ -66,9 +66,10 @@ public class MibProgress extends View {
         float end = k + (getWidth() - 2 * k) * fraction;
         fill.setColor(fillColor != 0 ? fillColor : Mib.BLUE);
         c.drawRect(0, top, end, top + h, fill);
-        // Unplayed part: dots of the line's thickness, one dot-width apart.
+        // Unplayed part: dots of the line's thickness, one dot-width apart, at fixed places along
+        // the line (counted from its right end): the bar and the knob move over them, they stay.
         float r = h * 0.42f, step = h * 2f;
-        for (float x = end + k + step / 2f; x <= getWidth() - r; x += step) c.drawCircle(x, mid, r, track);
+        for (float x = getWidth() - r; x - r >= end; x -= step) c.drawCircle(x, mid, r, track);
         if (!showKnob) return;
         c.drawCircle(end, mid + h * 0.25f, k + 1, knobShade);
         c.drawCircle(end, mid, k, knob);

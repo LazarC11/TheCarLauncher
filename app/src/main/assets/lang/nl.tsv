@@ -615,3 +615,13 @@ Oil change interval (km)	Olieverversingsinterval (km)
 Service interval (months)	Onderhoudsinterval (maanden)
  month	 maand
  months	 maanden
+Show a picture or video at start	Bij het starten een afbeelding of video tonen
+Choose a picture or video first	Kies eerst een afbeelding of video
+Choose a picture or video	Afbeelding of video kiezen
+video	video
+picture	afbeelding
+Saving…	Opslaan…
+The file cannot be opened	Het bestand kan niet worden geopend
+Play the video's sound	Geluid van de video afspelen
+Remove the picture or video	Afbeelding of video verwijderen
+The picture or video shows when the launcher starts after the unit powers on: a picture stays for the chosen time, a video plays to its end, then it fades away (a touch removes it at once). The unit's own Android boot animation is not changed.	De afbeelding of video verschijnt wanneer de launcher start nadat het apparaat is ingeschakeld: een afbeelding blijft de gekozen tijd staan, een video speelt tot het einde, daarna vervaagt het (een aanraking haalt het meteen weg). De eigen Android-opstartanimatie van het apparaat wordt niet gewijzigd.

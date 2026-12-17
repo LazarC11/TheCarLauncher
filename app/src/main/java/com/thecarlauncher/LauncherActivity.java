@@ -572,15 +572,26 @@ public class LauncherActivity extends Activity implements LocationTracker.Listen
 
     /** Lets the owner choose a picture from the unit's storage. */
     public void pickImage(int which, ImagePicked cb) {
+        pickImage(which, false, cb);
+    }
+
+    /** Lets the owner choose a picture (or, with videoToo, a picture or a video). */
+    public void pickImage(int which, boolean videoToo, ImagePicked cb) {
         imagePicked = cb;
         // Remembered too: if the launcher is rebuilt while the picker is open, the result still applies.
         Prefs.put(this, "pending_picture", which);
-        Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*");
+        String type = videoToo ? "*/*" : "image/*";
+        Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(type);
+        if (videoToo && android.os.Build.VERSION.SDK_INT >= 19) {
+            i.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"image/*", "video/*"});
+        }
         try {
             startActivityForResult(i, REQ_IMAGE);
         } catch (Exception e) {
             try {
-                startActivityForResult(new Intent(Intent.ACTION_GET_CONTENT).setType("image/*"), REQ_IMAGE);
+                Intent g = new Intent(Intent.ACTION_GET_CONTENT).setType(type);
+                if (videoToo) g.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"image/*", "video/*"});
+                startActivityForResult(g, REQ_IMAGE);
             } catch (Exception e2) {
                 Ui.toast(this, Mib.t(this, "Nema aplikacije za izbor slike", "No app to choose a picture"));
             }
@@ -596,7 +607,7 @@ public class LauncherActivity extends Activity implements LocationTracker.Listen
             } else {
                 int which = Prefs.integer(this, "pending_picture", -1);
                 if (which == PICK_BOOT_SCREEN) {
-                    if (com.thecarlauncher.util.BootScreen.set(this, data.getData())) Prefs.put(this, com.thecarlauncher.util.BootScreen.P_ON, true);
+                    com.thecarlauncher.util.BootScreen.set(this, data.getData(), null);
                 } else if (which >= 0 && com.thecarlauncher.util.CarImages.set(this, which, data.getData())) carPicturesChanged();
             }
         }
