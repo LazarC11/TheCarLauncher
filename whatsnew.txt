@@ -1,10 +1,10 @@
 [en]
 - New: TopWay units (TS9 / TS10 / TS18, com.tw.* firmware) get their own build, TheCarLauncher_tw.apk. The built-in radio drives the unit's tuner (tune, seek, station name and radio text, local); Bluetooth music plays through the com.tw.bt app. Software update installs it on these units. Needs testing.
 - Device reports now say how they were sent (by the setup assistant or by hand from Setup) and whether the unit is recognised.
-- After a device report is sent, the launcher asks once whether it may also send the unit's factory apps (radio, Bluetooth, MCU) to the developer, so new units can be supported without asking the owner for them. Change it in Setup → Software → Device report.
-- On the first start after this update, units that weren't asked yet get the question once: send the device report and the factory apps.
+- A device report now brings the unit's factory apps (radio, Bluetooth, MCU) along, so new units can be supported without asking the owner for them. Phone names, hardware addresses and serial numbers are taken out of the report.
+- On the first start after this update, the launcher asks once whether to send the device report.
 [sr]
 - Novo: TopWay uređaji (TS9 / TS10 / TS18, com.tw.* firmver) dobijaju svoju verziju, TheCarLauncher_tw.apk. Ugrađeni radio upravlja tjunerom uređaja (podešavanje, pretraga, ime stanice i radio tekst, lokalno); Bluetooth muzika ide preko aplikacije com.tw.bt. Ažuriranje softvera je instalira na ovim uređajima. Potrebno testiranje.
 - Izveštaji o uređaju sada navode kako su poslati (asistent za podešavanje ili ručno iz Setup-a) i da li je uređaj prepoznat.
-- Posle slanja izveštaja o uređaju launcher jednom pita da li sme da pošalje i fabričke aplikacije uređaja (radio, Bluetooth, MCU) programeru, da bi se novi uređaji podržali bez traženja od vlasnika. Menja se u Setup → Softver → Izveštaj o uređaju.
-- Pri prvom pokretanju posle ovog ažuriranja, uređaji koji još nisu pitani dobijaju to pitanje jednom: slanje izveštaja o uređaju i fabričkih aplikacija.
+- Izveštaj o uređaju sada nosi i fabričke aplikacije uređaja (radio, Bluetooth, MCU), da bi se novi uređaji podržali bez traženja od vlasnika. Imena telefona, hardverske adrese i serijski brojevi se uklanjaju iz izveštaja.
+- Pri prvom pokretanju posle ovog ažuriranja launcher jednom pita da li da pošalje izveštaj o uređaju.

@@ -117,7 +117,8 @@ public final class DeviceReport {
             android.bluetooth.BluetoothAdapter a = android.bluetooth.BluetoothAdapter.getDefaultAdapter();
             r.append("  adapter=").append(a != null).append(a != null ? " enabled=" + a.isEnabled() : "").append('\n');
             if (a != null && a.getBondedDevices() != null) {
-                for (android.bluetooth.BluetoothDevice d : a.getBondedDevices()) r.append("  bonded: ").append(d.getName()).append('\n');
+                // Only how many: the names are the owners' phones.
+                r.append("  bonded devices: ").append(a.getBondedDevices().size()).append('\n');
             }
         } catch (Throwable e) {
             r.append("  (").append(e.getClass().getSimpleName()).append(")\n");
@@ -155,7 +156,27 @@ public final class DeviceReport {
         }
         String crashes = CrashLog.read(c);
         r.append("\n== Launcher crashes ==\n").append(crashes == null ? "  none\n" : crashes);
-        return r.toString();
+        return scrub(r.toString());
+    }
+
+    private static final Pattern MAC = Pattern.compile("(?i)\\b([0-9a-f]{2}[:-]){5}[0-9a-f]{2}\\b");
+    /** Properties whose value identifies the unit or its owner. */
+    private static final Pattern PRIVATE_PROP = Pattern.compile(
+            "(?im)^(\\s*\\[[^\\]]*(serial|imei|meid|iccid|imsi|addr|mac|ssid|psk|passw|account|email|phone|msisdn|"
+                    + "\\.name|devicename|friendly|uuid|android_id|boot\\.id|cid)[^\\]]*\\]: )\\[[^\\]]*\\]");
+    /** name=… / number=… values from the unit services (connected phone, caller, contacts). */
+    private static final Pattern PRIVATE_VALUE = Pattern.compile(
+            "(?i)\\b(bt ?name|device ?name|phone ?name|local ?name|remote ?name|phone ?number|number|contact|caller|address)(\\s*[=:]\\s*)[^\\s,;)]+");
+
+    /**
+     * Takes out what identifies the unit or its owner before the report leaves the unit: hardware
+     * addresses, serial numbers, network names, phone names and numbers. The report is public.
+     */
+    static String scrub(String s) {
+        s = MAC.matcher(s).replaceAll("xx:xx:xx:xx:xx:xx");
+        s = PRIVATE_PROP.matcher(s).replaceAll("$1[hidden]");
+        s = PRIVATE_VALUE.matcher(s).replaceAll("$1$2[hidden]");
+        return s;
     }
 
     /** Factory apps worth studying for a unit build (radio, Bluetooth, MCU / car services). */

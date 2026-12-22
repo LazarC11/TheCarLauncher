@@ -12,6 +12,13 @@ android {
         targetSdk 34
         versionCode 108
         versionName '4.20.0'
+        // Per-build random key that unlocks the encrypted service keys in assets (set by CI; empty
+        // in local builds, which then have no keys).
+        buildConfigField 'String', 'K', '"' + (System.getenv('MIBDROID_K') ?: '') + '"'
+    }
+
+    buildFeatures {
+        buildConfig true
     }
 
     // One build per head-unit family (same app id, so a unit can switch between them).

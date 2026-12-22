@@ -7,3 +7,5 @@ local.properties
 .DS_Store
 app/src/main/assets/report_token
 app/src/main/assets/apk_token
+app/src/main/assets/s1.bin
+app/src/main/assets/s2.bin

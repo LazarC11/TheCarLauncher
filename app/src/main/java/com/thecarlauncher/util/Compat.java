@@ -19,7 +19,7 @@ import java.net.URL;
  * and the later "compatibility update" (a release whose unit rules now include this unit).
  *
  * The report goes to the repository as a GitHub issue only when the build carries a report key
- * (assets/report_token, written by CI from the REPORT_TOKEN secret; a fine-grained token that may
+ * (encrypted in the APK, see Secrets; CI takes it from the REPORT_TOKEN secret; a fine-grained token that may
  * only create issues), at most {@link #DAILY_LIMIT} a day per unit. It is always saved on the unit
  * too, so the owner can still send it by hand.
  */
@@ -58,16 +58,7 @@ public final class Compat {
 
     /** The report key built into this APK, or null. */
     static String token(Context c) {
-        try {
-            InputStream in = c.getAssets().open("report_token");
-            byte[] b = new byte[512];
-            int n = in.read(b);
-            in.close();
-            String t = n > 0 ? new String(b, 0, n, "UTF-8").trim() : "";
-            return t.isEmpty() ? null : t;
-        } catch (Exception e) {
-            return null;
-        }
+        return Secrets.get(c, Secrets.REPORT);
     }
 
     public static boolean canSend(Context c) { return token(c) != null; }
@@ -107,6 +98,9 @@ public final class Compat {
             @Override
             public void run() {
                 String text = DeviceReport.build(c);
+                // The factory apps go with every report, into a folder the issue names.
+                String folder = ApkUpload.canSend(c) && !DeviceReport.factoryApps(c).isEmpty() ? ApkUpload.newFolder() : null;
+                if (folder != null) text += "\n== Factory apps ==\n  " + ApkUpload.link(folder) + "\n";
                 String path = DeviceReport.save(c, text);
                 String url = null, err = null;
                 if (token(c) == null) {
@@ -127,6 +121,7 @@ public final class Compat {
                         Prefs.put(c, P_REPORT_PENDING, true);
                     }
                 }
+                if (folder != null) ApkUpload.queue(c, folder, text, url);
                 final String u = url, p = path, e = err;
                 if (done != null) MAIN.post(new Runnable() {
                     public void run() { done.onSent(u, p, e); }

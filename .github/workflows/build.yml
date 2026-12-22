@@ -37,24 +37,27 @@ jobs:
             echo "RELEASE_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
           fi
 
-      # Optional report key: a fine-grained GitHub token for this repository only, with Issues
-      # read/write, saved as the REPORT_TOKEN secret. With it, units the launcher does not know yet
-      # can send their device report as an issue (at most 3 a day per unit). Without the secret the
-      # report is only saved on the unit.
-      - name: Report key
+      # Optional service keys, kept in repository secrets:
+      #  REPORT_TOKEN: fine-grained GitHub token for this repository only, Issues read/write. Units the
+      #   launcher does not know yet send their device report as an issue (at most 3 a day per unit).
+      #  APK_TOKEN: fine-grained GitHub token for LazarC11/mibdroid-unit-apks only, Contents read/write.
+      #   A unit whose owner agreed sends its factory car apps there. It can write nowhere else.
+      # They are not put into the APK as text: each build makes a random key, encrypts them with it
+      # (AES-256) into assets/s1.bin and s2.bin, and the key goes into the code (BuildConfig.K).
+      - name: Service keys
         env:
           REPORT_TOKEN: ${{ secrets.REPORT_TOKEN }}
-        run: |
-          if [ -n "$REPORT_TOKEN" ]; then printf '%s' "$REPORT_TOKEN" > app/src/main/assets/report_token; fi
-
-      # Optional upload key: a fine-grained GitHub token for LazarC11/mibdroid-unit-apks only, with
-      # Contents read/write, saved as the APK_TOKEN secret. With it, a unit whose owner agreed sends
-      # its factory car apps there (Setup → Software → Device report). It can write nowhere else.
-      - name: Factory app upload key
-        env:
           APK_TOKEN: ${{ secrets.APK_TOKEN }}
         run: |
-          if [ -n "$APK_TOKEN" ]; then printf '%s' "$APK_TOKEN" > app/src/main/assets/apk_token; fi
+          K=$(openssl rand -hex 32)
+          echo "::add-mask::$K"
+          echo "MIBDROID_K=$K" >> "$GITHUB_ENV"
+          enc() {
+            IV=$(openssl rand -hex 16)
+            { printf "$(printf '%s' "$IV" | sed 's/../\\x&/g')"; printf '%s' "$1" | openssl enc -aes-256-cbc -K "$K" -iv "$IV"; } > "app/src/main/assets/$2"
+          }
+          if [ -n "$REPORT_TOKEN" ]; then enc "$REPORT_TOKEN" s1.bin; fi
+          if [ -n "$APK_TOKEN" ]; then enc "$APK_TOKEN" s2.bin; fi
 
       - name: Build release APK
         env:

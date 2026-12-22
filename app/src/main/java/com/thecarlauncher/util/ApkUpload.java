@@ -25,20 +25,20 @@ import java.util.zip.ZipOutputStream;
 
 /**
  * Sends the unit's factory car apps (radio, Bluetooth, MCU / car services: DeviceReport's list)
- * to the developer's private repository, so a build for the unit can be made without asking the
- * owner for them. Only after the owner agreed once. Each app goes as one zip to
- * apks/&lt;package&gt;/&lt;versionCode&gt;-&lt;hash&gt;.zip (an app already there is skipped, so units
- * with the same firmware send it once), plus a list of the unit's apps in units/.
- * The upload key (assets/apk_token) can only write to that repository.
+ * with every device report, to the developer's private repository, so a build for the unit can be
+ * made without asking the owner for them. Layout there:
+ *   reports/&lt;date&gt;_&lt;maker&gt;_&lt;model&gt;_&lt;id&gt;/report.txt  the report as sent
+ *   reports/&lt;same&gt;/index.txt   the unit, the GitHub issue of the report, and its apps (paths below)
+ *   apks/&lt;package&gt;/&lt;versionCode&gt;-&lt;hash&gt;.zip   one app; an app already there is not sent again
+ * The issue names the report folder, and index.txt names the issue, so each finds the other.
+ * The upload key (encrypted, see Secrets) can only write to that repository.
  */
 public final class ApkUpload {
     static final String REPO = "LazarC11/mibdroid-unit-apks";
-    /** -1 not asked yet, 0 no, 1 yes. */
-    private static final String P_CONSENT = "apk_upload_consent";
-    /** Firmware fingerprint whose apps were all sent. */
-    private static final String P_DONE = "apk_upload_done";
     private static final long MAX_ZIP = 45L * 1024 * 1024, MAX_TOTAL = 300L * 1024 * 1024;
-    /** The question after an update was shown (it is shown once). */
+    /** The report folder still to send (no internet or an error before), and its issue. */
+    private static final String P_FOLDER = "apk_upload_folder", P_ISSUE = "apk_upload_issue";
+    /** The question after an update was answered (it is asked once). */
     private static final String P_OFFERED = "apk_upload_offered";
     private static volatile boolean running, offering;
 
@@ -46,62 +46,45 @@ public final class ApkUpload {
 
     /** The upload key built into this APK, or null. */
     private static String token(Context c) {
-        try {
-            InputStream in = c.getAssets().open("apk_token");
-            byte[] b = new byte[512];
-            int n = in.read(b);
-            in.close();
-            String t = n > 0 ? new String(b, 0, n, "UTF-8").trim() : "";
-            return t.isEmpty() ? null : t;
-        } catch (Exception e) {
-            return null;
-        }
+        return Secrets.get(c, Secrets.APK_UPLOAD);
     }
 
     public static boolean canSend(Context c) { return token(c) != null; }
 
-    public static int consent(Context c) { return Prefs.integer(c, P_CONSENT, -1); }
-
-    public static void setConsent(Context c, boolean yes) {
-        Prefs.put(c, P_CONSENT, yes ? 1 : 0);
-        if (yes) resume(c);
+    /** A new report folder, e.g. reports/2026-12-22_2141_TopWay_TS10_3fa2. */
+    static String newFolder() {
+        String when = new java.text.SimpleDateFormat("yyyy-MM-dd_HHmm", java.util.Locale.US).format(new java.util.Date());
+        return "reports/" + when + "_" + clean(Build.MANUFACTURER + "_" + Build.MODEL) + "_"
+                + Integer.toHexString(0x1000 + new java.util.Random().nextInt(0xefff));
     }
 
-    private static boolean done(Context c) { return Build.FINGERPRINT.equals(Prefs.str(c, P_DONE, "")); }
+    /** Where the report's apps are, for the issue text. */
+    static String link(String folder) { return "https://github.com/" + REPO + "/tree/main/" + folder; }
 
     /**
-     * Asks the owner once (after a device report went out) whether the factory apps may be sent
-     * too. Nothing happens when asked before, without an upload key or without such apps.
+     * After a report was made (sent as an issue or not): sends the report and the factory apps into
+     * its folder, now or as soon as the unit is online. A newer report replaces one still waiting.
      */
-    public static void askOnce(LauncherActivity act) { askOnce(act, null); }
-
-    /** As askOnce; after runs once the owner answered (to show the new choice). */
-    public static void askOnce(final LauncherActivity act, final Runnable after) {
-        if (consent(act) >= 0 || !canSend(act) || done(act)) return;
-        new Thread(new Runnable() {
-            @Override
-            public void run() {
-                final List<PackageInfo> apps = DeviceReport.factoryApps(act);
-                if (apps.isEmpty()) return;
-                long mb = 0;
-                for (PackageInfo p : apps) mb += new File(p.applicationInfo.sourceDir).length();
-                final long size = Math.max(1, mb / (1024 * 1024));
-                act.runOnUiThread(new Runnable() {
-                    @Override
-                    public void run() { showAsk(act, apps.size(), size, after); }
-                });
-            }
-        }, "apk-ask").start();
+    static void queue(Context c, String folder, String report, String issueUrl) {
+        try {
+            FileOutputStream o = new FileOutputStream(new File(c.getFilesDir(), "apk-report.txt"));
+            o.write(report.getBytes("UTF-8"));
+            o.close();
+        } catch (Exception e) {
+            return;
+        }
+        Prefs.put(c, P_FOLDER, folder);
+        Prefs.put(c, P_ISSUE, issueUrl == null ? "" : issueUrl);
+        resume(c);
     }
 
     /**
-     * The first start after the update that brought this: asks once whether the device report and
-     * the factory apps may be sent, and sends them on yes. Units that already answered skip it.
+     * The first start after the update that brought this: asks once whether the device report (and
+     * with it the factory apps) may be sent, and sends it on yes.
      */
     public static void offerAfterUpdate(final LauncherActivity act) {
-        if (offering || Prefs.bool(act, P_OFFERED, false)) return;
-        final boolean apps = canSend(act) && consent(act) < 0, report = Compat.canSend(act);
-        if (!apps && !report) return;
+        if (offering || Prefs.bool(act, P_OFFERED, false) || !Compat.canSend(act)) return;
+        final boolean apps = canSend(act);
         offering = true;
         new Thread(new Runnable() {
             @Override
@@ -115,26 +98,20 @@ public final class ApkUpload {
                     public void run() {
                         offering = false;
                         if (act.isFinishing() || Prefs.bool(act, P_OFFERED, false)) return;
-                        showOffer(act, apps && !list.isEmpty(), report, list.size(), mb);
+                        showOffer(act, !list.isEmpty(), list.size(), mb);
                     }
                 });
             }
         }, "apk-offer").start();
     }
 
-    private static void showOffer(final LauncherActivity act, final boolean apps, final boolean report, int count, long mb) {
-        if (!apps && !report) {
-            Prefs.put(act, P_OFFERED, true);
-            return;
-        }
+    private static void showOffer(final LauncherActivity act, boolean apps, int count, long mb) {
         MibSheet sh = MibSheet.create(act, Mib.t(act, "Pomozi podršku za ovaj uređaj", "Help support this unit"));
         sh.note(apps
                 ? Mib.t(act, "Da li da pošaljem programeru izveštaj o uređaju i fabričke aplikacije ovog uređaja (radio, Bluetooth, MCU)? "
-                        + "Tako radio, Bluetooth i ostalo mogu bolje da rade na ovom uređaju. Ništa lično se ne šalje. "
-                        + "Možeš to promeniti u Setup → Softver → Izveštaj o uređaju.",
+                        + "Tako radio, Bluetooth i ostalo mogu bolje da rade na ovom uređaju. Ništa lično se ne šalje.",
                 "Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? "
-                        + "That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. "
-                        + "You can change this in Setup → Software → Device report.")
+                        + "That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.")
                         + "\n\n" + count + " APK · ~" + mb + " MB"
                 : Mib.t(act, "Da li da pošaljem izveštaj o uređaju programeru? Tako radio, Bluetooth i ostalo mogu bolje da rade "
                         + "na ovom uređaju. Ništa lično se ne šalje.",
@@ -142,73 +119,32 @@ public final class ApkUpload {
                         + "on this unit. Nothing personal is sent."));
         sh.key(Mib.t(act, "Ne", "No"), true, new Runnable() {
             @Override
-            public void run() {
-                Prefs.put(act, P_OFFERED, true);
-                if (apps) setConsent(act, false);
-            }
+            public void run() { Prefs.put(act, P_OFFERED, true); }
         });
         sh.key(Mib.t(act, "Pošalji", "Send"), true, new Runnable() {
             @Override
             public void run() {
                 Prefs.put(act, P_OFFERED, true);
-                if (report) {
-                    LoadingBanner.start("report-send", Mib.t(act, "Slanje izveštaja o uređaju…", "Sending the device report…"));
-                    Compat.sendReportAfterUpdate(act, new Compat.Sent() {
-                        @Override
-                        public void onSent(String url, String savedPath, String error) {
-                            LoadingBanner.stop("report-send");
-                            if (url != null) LoadingBanner.flash("report-sent", Mib.t(act, "Izveštaj o uređaju je poslat programeru.",
-                                    "The device report was sent to the developer."), 4000);
-                            else if ("offline".equals(error)) LoadingBanner.flash("report-sent", Mib.t(act,
-                                    "Izveštaj o uređaju biće poslat čim uređaj dobije internet. Sačuvan je i ovde: ",
-                                    "The device report will be sent as soon as the unit is online. It is also saved here: ") + savedPath, 6000);
-                            if (apps) setConsent(act, true);
-                        }
-                    });
-                } else if (apps) {
-                    setConsent(act, true);
-                }
+                LoadingBanner.start("report-send", Mib.t(act, "Slanje izveštaja o uređaju…", "Sending the device report…"));
+                Compat.sendReportAfterUpdate(act, new Compat.Sent() {
+                    @Override
+                    public void onSent(String url, String savedPath, String error) {
+                        LoadingBanner.stop("report-send");
+                        if (url != null) LoadingBanner.flash("report-sent", Mib.t(act, "Izveštaj o uređaju je poslat programeru.",
+                                "The device report was sent to the developer."), 4000);
+                        else if ("offline".equals(error)) LoadingBanner.flash("report-sent", Mib.t(act,
+                                "Izveštaj o uređaju biće poslat čim uređaj dobije internet. Sačuvan je i ovde: ",
+                                "The device report will be sent as soon as the unit is online. It is also saved here: ") + savedPath, 6000);
+                    }
+                });
             }
         });
         sh.show();
     }
 
-    /** From Setup → Device report: the question again (the answer can be changed). */
-    public static void askAgain(LauncherActivity act, Runnable after) {
-        Prefs.put(act, P_CONSENT, -1);
-        Prefs.put(act, P_DONE, "");
-        askOnce(act, after);
-    }
-
-    /** The question as a page inside the tab; from Setup → device report it can be asked again. */
-    public static void showAsk(final LauncherActivity act, int count, long mb, final Runnable after) {
-        MibSheet sh = MibSheet.create(act, Mib.t(act, "Fabričke aplikacije", "Factory apps"));
-        sh.note(Mib.t(act, "Da li da pošaljem i fabričke aplikacije ovog uređaja (radio, Bluetooth, MCU) programeru? "
-                        + "One pomažu da se napravi verzija za ovaj uređaj. Šalju se samo te aplikacije, ništa lično. "
-                        + "Možeš to promeniti u Setup → Softver → Izveštaj o uređaju.",
-                "Also send this unit's factory apps (radio, Bluetooth, MCU) to the developer? They help to make a version "
-                        + "for this unit. Only those apps are sent, nothing personal. You can change this in Setup → Software → Device report.")
-                + "\n\n" + count + " APK · ~" + mb + " MB");
-        sh.key(Mib.t(act, "Ne", "No"), true, new Runnable() {
-            @Override
-            public void run() {
-                setConsent(act, false);
-                if (after != null) after.run();
-            }
-        });
-        sh.key(Mib.t(act, "Pošalji", "Send"), true, new Runnable() {
-            @Override
-            public void run() {
-                setConsent(act, true);
-                if (after != null) after.run();
-            }
-        });
-        sh.show();
-    }
-
-    /** Sends what is still missing (agreed, online, not done for this firmware). */
+    /** Sends a report folder still waiting (online, with an upload key). */
     public static void resume(final Context c) {
-        if (running || consent(c) != 1 || done(c) || !canSend(c) || !Compat.online(c)) return;
+        if (running || Prefs.str(c, P_FOLDER, "").isEmpty() || !canSend(c) || !Compat.online(c)) return;
         running = true;
         new Thread(new Runnable() {
             @Override
@@ -224,13 +160,19 @@ public final class ApkUpload {
 
     private static void upload(Context c) {
         String tok = token(c);
+        String folder = Prefs.str(c, P_FOLDER, "");
+        String issue = Prefs.str(c, P_ISSUE, "");
+        File report = new File(c.getFilesDir(), "apk-report.txt");
+        if (folder.isEmpty() || !report.isFile()) return;
         List<PackageInfo> apps = DeviceReport.factoryApps(c);
         StringBuilder index = new StringBuilder();
         index.append("unit: ").append(Build.MANUFACTURER).append(' ').append(Build.MODEL)
                 .append(" (").append(Build.HARDWARE).append(", Android ").append(Build.VERSION.RELEASE).append(")\n")
                 .append("fingerprint: ").append(Build.FINGERPRINT).append('\n')
                 .append("launcher: ").append(Updater.installedName(c)).append('\n')
-                .append("detected build: ").append(UnitKind.detect(c)).append("\n\napps:\n");
+                .append("detected build: ").append(UnitKind.detect(c)).append('\n')
+                .append("report issue: ").append(issue.isEmpty() ? "not sent as an issue (see report.txt)" : issue)
+                .append("\n\napps:\n");
         int sent = 0, failed = 0, i = 0;
         long total = 0;
         File tmp = new File(c.getCacheDir(), "apk-upload.zip");
@@ -260,18 +202,22 @@ public final class ApkUpload {
         tmp.delete();
         boolean ok = failed == 0;
         try {
-            String unit = "units/" + clean(Build.MANUFACTURER + "_" + Build.MODEL) + "_"
-                    + Integer.toHexString(Build.FINGERPRINT.hashCode()) + ".txt";
+            String what = Build.MANUFACTURER + " " + Build.MODEL;
+            put(tok, folder + "/report.txt", "Report " + what, report, existing(tok, folder + "/report.txt"));
             File idx = new File(c.getCacheDir(), "apk-index.txt");
             FileOutputStream o = new FileOutputStream(idx);
             o.write(index.toString().getBytes("UTF-8"));
             o.close();
-            put(tok, unit, "Unit " + Build.MANUFACTURER + " " + Build.MODEL, idx, existing(tok, unit));
+            put(tok, folder + "/index.txt", "Apps of " + what, idx, existing(tok, folder + "/index.txt"));
             idx.delete();
         } catch (Exception e) {
             ok = false;
         }
-        if (ok) Prefs.put(c, P_DONE, Build.FINGERPRINT);
+        // Only a folder still the latest is cleared (a newer report may have come meanwhile).
+        if (ok && folder.equals(Prefs.str(c, P_FOLDER, ""))) {
+            Prefs.put(c, P_FOLDER, "");
+            report.delete();
+        }
         LoadingBanner.stop("apk-upload");
         LoadingBanner.flash("apk-upload-done", ok
                 ? Mib.t(c, "Fabričke aplikacije su poslate programeru.", "The factory apps were sent to the developer.") + " (" + sent + ")"
