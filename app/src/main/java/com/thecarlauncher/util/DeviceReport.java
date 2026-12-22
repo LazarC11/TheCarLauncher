@@ -117,19 +117,23 @@ public final class DeviceReport {
             android.bluetooth.BluetoothAdapter a = android.bluetooth.BluetoothAdapter.getDefaultAdapter();
             r.append("  adapter=").append(a != null).append(a != null ? " enabled=" + a.isEnabled() : "").append('\n');
             if (a != null && a.getBondedDevices() != null) {
-                for (android.bluetooth.BluetoothDevice d : a.getBondedDevices()) r.append("  bonded: ").append(d.getName()).append('\n');
+                // Only how many: the names are the owners' phones.
+                r.append("  bonded devices: ").append(a.getBondedDevices().size()).append('\n');
             }
         } catch (Throwable e) {
             r.append("  (").append(e.getClass().getSimpleName()).append(")\n");
         }
 
-        r.append("\n== Unit service (android.car / SYU) ==\n");
+        r.append("\n== Unit service (android.car / SYU / TopWay) ==\n");
         try {
             // Both probed on every build, so a report from an unknown unit shows which one it has.
             r.append(" android.car:\n").append(com.thecarlauncher.media.CarService.get(c).describe());
             r.append(" SYU MainServer:\n").append(com.thecarlauncher.media.SyuService.get(c).describe());
             r.append(" hzbhd services:\n").append(com.thecarlauncher.media.HzbhdService.get(c).describe());
             r.append(" hcn services:\n").append(com.thecarlauncher.media.HcnService.get(c).describe());
+            // TopWay: only opened where the firmware has TWUtil (opening it talks to the MCU).
+            r.append(" TopWay TWUtil:\n").append(com.thecarlauncher.media.TwService.present()
+                    ? com.thecarlauncher.media.TwService.get(c).describe() : "  not available (no android.tw.john.TWUtil)\n");
         } catch (Throwable e) {
             r.append("  (").append(e.getClass().getSimpleName()).append(")\n");
         }
@@ -152,7 +156,27 @@ public final class DeviceReport {
         }
         String crashes = CrashLog.read(c);
         r.append("\n== Launcher crashes ==\n").append(crashes == null ? "  none\n" : crashes);
-        return r.toString();
+        return scrub(r.toString());
+    }
+
+    private static final Pattern MAC = Pattern.compile("(?i)\\b([0-9a-f]{2}[:-]){5}[0-9a-f]{2}\\b");
+    /** Properties whose value identifies the unit or its owner. */
+    private static final Pattern PRIVATE_PROP = Pattern.compile(
+            "(?im)^(\\s*\\[[^\\]]*(serial|imei|meid|iccid|imsi|addr|mac|ssid|psk|passw|account|email|phone|msisdn|"
+                    + "\\.name|devicename|friendly|uuid|android_id|boot\\.id|cid)[^\\]]*\\]: )\\[[^\\]]*\\]");
+    /** name=… / number=… values from the unit services (connected phone, caller, contacts). */
+    private static final Pattern PRIVATE_VALUE = Pattern.compile(
+            "(?i)\\b(bt ?name|device ?name|phone ?name|local ?name|remote ?name|phone ?number|number|contact|caller|address)(\\s*[=:]\\s*)[^\\s,;)]+");
+
+    /**
+     * Takes out what identifies the unit or its owner before the report leaves the unit: hardware
+     * addresses, serial numbers, network names, phone names and numbers. The report is public.
+     */
+    static String scrub(String s) {
+        s = MAC.matcher(s).replaceAll("xx:xx:xx:xx:xx:xx");
+        s = PRIVATE_PROP.matcher(s).replaceAll("$1[hidden]");
+        s = PRIVATE_VALUE.matcher(s).replaceAll("$1$2[hidden]");
+        return s;
     }
 
     /** Factory apps worth studying for a unit build (radio, Bluetooth, MCU / car services). */
@@ -164,6 +188,23 @@ public final class DeviceReport {
      * Download/TheCarLauncher-apks/, so they can be studied for a build made for this unit.
      * Returns the folder and how many were copied. Blocking.
      */
+    /** The unit's factory radio / Bluetooth / MCU apps (system apps whose APK can be read). */
+    public static java.util.List<PackageInfo> factoryApps(Context c) {
+        java.util.List<PackageInfo> out = new java.util.ArrayList<>();
+        try {
+            for (PackageInfo p : c.getPackageManager().getInstalledPackages(0)) {
+                ApplicationInfo ai = p.applicationInfo;
+                if (ai == null || (ai.flags & ApplicationInfo.FLAG_SYSTEM) == 0 || ai.sourceDir == null) continue;
+                if (!FACTORY.matcher(p.packageName).matches()) continue;
+                if (p.packageName.startsWith("com.android.") && !p.packageName.equals("com.android.bluetooth")) continue;
+                if (!new File(ai.sourceDir).canRead()) continue;
+                out.add(p);
+            }
+        } catch (Exception ignored) {
+        }
+        return out;
+    }
+
     public static String exportApks(Context c) {
         File dir = new File(new File(android.os.Environment.getExternalStorageDirectory(), "Download"), "MibDroid-apks");
         if (!dir.mkdirs() && !dir.isDirectory()) {
@@ -174,11 +215,8 @@ public final class DeviceReport {
         int n = 0;
         long total = 0;
         try {
-            for (PackageInfo p : c.getPackageManager().getInstalledPackages(0)) {
+            for (PackageInfo p : factoryApps(c)) {
                 ApplicationInfo ai = p.applicationInfo;
-                if (ai == null || (ai.flags & ApplicationInfo.FLAG_SYSTEM) == 0 || ai.sourceDir == null) continue;
-                if (!FACTORY.matcher(p.packageName).matches()) continue;
-                if (p.packageName.startsWith("com.android.") && !p.packageName.equals("com.android.bluetooth")) continue;
                 File src = new File(ai.sourceDir);
                 if (!src.canRead() || src.length() > 60L * 1024 * 1024 || total + src.length() > 400L * 1024 * 1024) continue;
                 java.io.FileInputStream in = new java.io.FileInputStream(src);

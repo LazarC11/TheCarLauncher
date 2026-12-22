@@ -629,3 +629,15 @@ Date	Datum
 Month	Mjesec
 Year	Godina
 Save	Spremi
+Also send this unit's factory apps (radio, Bluetooth, MCU) to the developer? They help to make a version for this unit. Only those apps are sent, nothing personal. You can change this in Setup → Software → Device report.	Poslati razvojnom programeru i tvorničke aplikacije ovog uređaja (radio, Bluetooth, MCU)? Pomažu u izradi verzije za ovaj uređaj. Šalju se samo te aplikacije, ništa osobno. Promijenite u Setup → Softver → Izvješće o uređaju.
+Factory apps	Tvorničke aplikacije
+Send	Pošalji
+Send the factory apps to the developer	Šalji tvorničke aplikacije programeru
+Sending the factory apps…	Slanje tvorničkih aplikacija…
+Some factory apps were not sent; it will try again later.	Neke tvorničke aplikacije nisu poslane; pokušat će se ponovno kasnije.
+The factory apps were sent to the developer.	Tvorničke aplikacije poslane su programeru.
+not chosen	nije odabrano
+Help support this unit	Pomozi podršku za ovaj uređaj
+Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	Poslati programeru izvješće o uređaju i tvorničke aplikacije ovog uređaja (radio, Bluetooth, MCU)? Tako radio, Bluetooth i ostalo mogu bolje raditi na ovom uređaju. Ništa osobno se ne šalje. Promijenite u Setup → Softver → Izvješće o uređaju.
+Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Poslati programeru izvješće o uređaju? Tako radio, Bluetooth i ostalo mogu bolje raditi na ovom uređaju. Ništa osobno se ne šalje.
+Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Poslati programeru izvješće o uređaju i tvorničke aplikacije ovog uređaja (radio, Bluetooth, MCU)? Tako radio, Bluetooth i ostalo mogu bolje raditi na ovom uređaju. Ništa osobno se ne šalje.

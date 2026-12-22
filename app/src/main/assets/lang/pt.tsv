@@ -629,3 +629,15 @@ Date	Data
 Month	Mês
 Year	Ano
 Save	Guardar
+Also send this unit's factory apps (radio, Bluetooth, MCU) to the developer? They help to make a version for this unit. Only those apps are sent, nothing personal. You can change this in Setup → Software → Device report.	Enviar também as apps de fábrica desta unidade (rádio, Bluetooth, MCU) ao programador? Ajudam a criar uma versão para esta unidade. Só essas apps são enviadas, nada pessoal. Pode alterar em Setup → Software → Relatório do dispositivo.
+Factory apps	Apps de fábrica
+Send	Enviar
+Send the factory apps to the developer	Enviar as apps de fábrica ao programador
+Sending the factory apps…	A enviar as apps de fábrica…
+Some factory apps were not sent; it will try again later.	Algumas apps de fábrica não foram enviadas; tentará novamente mais tarde.
+The factory apps were sent to the developer.	As apps de fábrica foram enviadas ao programador.
+not chosen	não escolhido
+Help support this unit	Ajude o suporte a esta unidade
+Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	Enviar o relatório do dispositivo e as apps de fábrica desta unidade (rádio, Bluetooth, MCU) ao programador? Assim o rádio, o Bluetooth e o resto podem funcionar melhor nesta unidade. Nada pessoal é enviado. Pode alterar em Setup → Software → Relatório do dispositivo.
+Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Enviar o relatório do dispositivo ao programador? Assim o rádio, o Bluetooth e o resto podem funcionar melhor nesta unidade. Nada pessoal é enviado.
+Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Enviar o relatório do dispositivo e as apps de fábrica desta unidade (rádio, Bluetooth, MCU) ao programador? Assim o rádio, o Bluetooth e o resto podem funcionar melhor nesta unidade. Nada pessoal é enviado.

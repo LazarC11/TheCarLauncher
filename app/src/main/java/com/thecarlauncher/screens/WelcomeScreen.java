@@ -296,7 +296,7 @@ public class WelcomeScreen extends Screen implements RadioController.Listener, M
         if (reportBusy) return;
         reportBusy = true;
         reportResult = null;
-        Compat.sendReport(act, new Compat.Sent() {
+        Compat.sendReport(act, true, new Compat.Sent() {
             @Override
             public void onSent(String url, String savedPath, String error) {
                 reportBusy = false;

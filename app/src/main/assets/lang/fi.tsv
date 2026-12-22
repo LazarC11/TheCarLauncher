@@ -629,3 +629,15 @@ Date	Päivämäärä
 Month	Kuukausi
 Year	Vuosi
 Save	Tallenna
+Also send this unit's factory apps (radio, Bluetooth, MCU) to the developer? They help to make a version for this unit. Only those apps are sent, nothing personal. You can change this in Setup → Software → Device report.	Lähetetäänkö myös laitteen tehdassovellukset (radio, Bluetooth, MCU) kehittäjälle? Ne auttavat tekemään version tälle laitteelle. Vain ne lähetetään, ei mitään henkilökohtaista. Muuta kohdassa Setup → Ohjelmisto → Laiteraportti.
+Factory apps	Tehdassovellukset
+Send	Lähetä
+Send the factory apps to the developer	Lähetä tehdassovellukset kehittäjälle
+Sending the factory apps…	Lähetetään tehdassovelluksia…
+Some factory apps were not sent; it will try again later.	Kaikkia tehdassovelluksia ei lähetetty; yritetään myöhemmin uudelleen.
+The factory apps were sent to the developer.	Tehdassovellukset lähetettiin kehittäjälle.
+not chosen	ei valittu
+Help support this unit	Auta tämän laitteen tuessa
+Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	Lähetetäänkö laiteraportti ja laitteen tehdassovellukset (radio, Bluetooth, MCU) kehittäjälle? Näin radio, Bluetooth ja muu voivat toimia paremmin tässä laitteessa. Mitään henkilökohtaista ei lähetetä. Muuta kohdassa Setup → Ohjelmisto → Laiteraportti.
+Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Lähetetäänkö laiteraportti kehittäjälle? Näin radio, Bluetooth ja muu voivat toimia paremmin tässä laitteessa. Mitään henkilökohtaista ei lähetetä.
+Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Lähetetäänkö laiteraportti ja laitteen tehdassovellukset (radio, Bluetooth, MCU) kehittäjälle? Näin radio, Bluetooth ja muu voivat toimia paremmin tässä laitteessa. Mitään henkilökohtaista ei lähetetä.

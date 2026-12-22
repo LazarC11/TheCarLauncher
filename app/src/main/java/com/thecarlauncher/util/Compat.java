@@ -19,7 +19,7 @@ import java.net.URL;
  * and the later "compatibility update" (a release whose unit rules now include this unit).
  *
  * The report goes to the repository as a GitHub issue only when the build carries a report key
- * (assets/report_token, written by CI from the REPORT_TOKEN secret; a fine-grained token that may
+ * (encrypted in the APK, see Secrets; CI takes it from the REPORT_TOKEN secret; a fine-grained token that may
  * only create issues), at most {@link #DAILY_LIMIT} a day per unit. It is always saved on the unit
  * too, so the owner can still send it by hand.
  */
@@ -27,6 +27,9 @@ public final class Compat {
     public static final String P_UNSUPPORTED = "compat_unsupported";
     public static final String P_REPORT_PENDING = "compat_report_pending";
     public static final String P_REPORT_SENT = "compat_report_sent";
+    /** The waiting report was sent by the setup assistant (true) or by hand from Setup (false). */
+    private static final String P_REPORT_AUTO = "compat_report_auto";
+    static final String P_REPORT_UPDATE = "report_after_update";
     private static final String P_LAST_CHECK = "compat_last_check";
     /** Reports sent today: "yyyy-MM-dd count". */
     private static final String P_SENT_TODAY = "compat_reports_today";
@@ -55,16 +58,7 @@ public final class Compat {
 
     /** The report key built into this APK, or null. */
     static String token(Context c) {
-        try {
-            InputStream in = c.getAssets().open("report_token");
-            byte[] b = new byte[512];
-            int n = in.read(b);
-            in.close();
-            String t = n > 0 ? new String(b, 0, n, "UTF-8").trim() : "";
-            return t.isEmpty() ? null : t;
-        } catch (Exception e) {
-            return null;
-        }
+        return Secrets.get(c, Secrets.REPORT);
     }
 
     public static boolean canSend(Context c) { return token(c) != null; }
@@ -90,11 +84,23 @@ public final class Compat {
      * Builds the report, saves it on the unit and, with a report key and internet, opens a GitHub
      * issue with it. Without internet it is sent later ({@link #retryPending}). Answer on the main thread.
      */
-    public static void sendReport(final Context c, final Sent done) {
+    public static void sendReport(final Context c, final Sent done) { sendReport(c, false, done); }
+
+    /** automatic: sent by the setup assistant because the unit is not recognised (the issue says so). */
+    public static void sendReport(final Context c, final boolean automatic, final Sent done) {
+        send(c, automatic, false, done);
+    }
+
+    private static void send(final Context c, final boolean automatic, boolean afterUpdate, final Sent done) {
+        Prefs.put(c, P_REPORT_AUTO, automatic);
+        Prefs.put(c, P_REPORT_UPDATE, afterUpdate);
         new Thread(new Runnable() {
             @Override
             public void run() {
                 String text = DeviceReport.build(c);
+                // The factory apps go with every report, into a folder the issue names.
+                String folder = ApkUpload.canSend(c) && !DeviceReport.factoryApps(c).isEmpty() ? ApkUpload.newFolder() : null;
+                if (folder != null) text += "\n== Factory apps ==\n  " + ApkUpload.link(folder) + "\n";
                 String path = DeviceReport.save(c, text);
                 String url = null, err = null;
                 if (token(c) == null) {
@@ -115,6 +121,7 @@ public final class Compat {
                         Prefs.put(c, P_REPORT_PENDING, true);
                     }
                 }
+                if (folder != null) ApkUpload.queue(c, folder, text, url);
                 final String u = url, p = path, e = err;
                 if (done != null) MAIN.post(new Runnable() {
                     public void run() { done.onSent(u, p, e); }
@@ -123,10 +130,34 @@ public final class Compat {
         }, "report-send").start();
     }
 
+    /** Sent once after an update, because the owner said yes to the question (the issue says so). */
+    public static void sendReportAfterUpdate(final Context c, final Sent done) {
+        send(c, false, true, done);
+    }
+
     /** A report that could not go out earlier (no internet) is sent now. */
     public static void retryPending(Context c) {
         if (!Prefs.bool(c, P_REPORT_PENDING, false) || !online(c) || token(c) == null || sentToday(c) >= DAILY_LIMIT) return;
-        sendReport(c, null);
+        send(c, Prefs.bool(c, P_REPORT_AUTO, false), Prefs.bool(c, P_REPORT_UPDATE, false), null);
+    }
+
+    /** First line of the issue: how the report was sent and whether the unit is recognised. */
+    static String reportHeader(Context c) {
+        boolean auto = Prefs.bool(c, P_REPORT_AUTO, false);
+        boolean known = recognisedSafe(c);
+        String how = Prefs.bool(c, P_REPORT_UPDATE, false) ? "Sent after an update, with the owner's yes"
+                : auto ? "Sent automatically by the setup assistant" : "Sent by hand from Setup";
+        String unit = known ? "unit recognised (build for it: " + UnitKind.detect(c) + ", running: "
+                + com.thecarlauncher.unit.Unit.ID + ")" : "unit not recognised yet";
+        return how + ": " + unit + ".";
+    }
+
+    private static boolean recognisedSafe(Context c) {
+        try {
+            return UnitKind.recognised(c);
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     static String unitTitle() {
@@ -138,8 +169,7 @@ public final class Compat {
         String body = report.length() > 60000 ? report.substring(0, 60000) + "\n…(cut)" : report;
         JSONObject o = new JSONObject();
         o.put("title", unitTitle());
-        o.put("body", "Sent automatically by the launcher's first-start check: this unit is not supported yet.\n\n```\n"
-                + body + "\n```");
+        o.put("body", reportHeader(c) + "\n\n```\n" + body + "\n```");
         HttpURLConnection h = (HttpURLConnection) new URL("https://api.github.com/repos/" + Updater.REPO + "/issues").openConnection();
         h.setRequestMethod("POST");
         h.setConnectTimeout(15000);

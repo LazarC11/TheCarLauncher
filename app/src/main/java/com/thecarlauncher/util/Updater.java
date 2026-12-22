@@ -169,7 +169,18 @@ public final class Updater {
 
     /** Newer, or the build for this unit while another unit's build is installed (same version is fine). */
     public static boolean isNewer(Context c, Release r) {
-        return r != null && (r.versionCode > installedCode(c) || (switching(c) && r.versionCode >= installedCode(c)));
+        return r != null && (r.versionCode > installedCode(c) || (otherBuild(c, r) && r.versionCode >= installedCode(c)));
+    }
+
+    /**
+     * The release holds another build than the installed one: the build for this unit over another
+     * unit's, or the default (QF) build over the universal setup app on a unit not known yet. The
+     * same version is fine then.
+     */
+    static boolean otherBuild(Context c, Release r) {
+        if (switching(c)) return true;
+        String own = UnitKind.assetName(c, com.thecarlauncher.unit.Unit.ID);
+        return r.apkUrl != null && !r.apkUrl.endsWith("/" + own);
     }
 
     /** The installed build is not the one made for this unit (e.g. the QF build on an hzbhd unit). */
@@ -342,7 +353,7 @@ public final class Updater {
                     step(0, 100);
                     at = 1;
                     step(1, 0);
-                    verify(app, f);
+                    verify(app, f, r);
                     step(1, 100);
                     at = 2;
                     step(2, 10);
@@ -393,12 +404,12 @@ public final class Updater {
     }
 
     /** The download must be this launcher, newer than the installed one. */
-    private static void verify(Context c, File apk) throws Exception {
+    private static void verify(Context c, File apk, Release r) throws Exception {
         PackageInfo pi = c.getPackageManager().getPackageArchiveInfo(apk.getPath(), 0);
         if (pi == null) throw new java.io.IOException(LoadingBanner.t("Preuzeti fajl nije ispravan", "The download is not a valid APK"));
         if (!c.getPackageName().equals(pi.packageName)) throw new java.io.IOException(LoadingBanner.t("Pogrešan paket", "Wrong package"));
         long code = Build.VERSION.SDK_INT >= 28 ? pi.getLongVersionCode() : pi.versionCode;
-        boolean ok = code > installedCode(c) || (switching(c) && code >= installedCode(c));
+        boolean ok = code > installedCode(c) || (otherBuild(c, r) && code >= installedCode(c));
         if (!ok) throw new java.io.IOException(LoadingBanner.t("Verzija nije novija", "Not a newer version"));
     }
 

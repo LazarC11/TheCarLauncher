@@ -629,3 +629,15 @@ Date	Date
 Month	Mois
 Year	Année
 Save	Enregistrer
+Also send this unit's factory apps (radio, Bluetooth, MCU) to the developer? They help to make a version for this unit. Only those apps are sent, nothing personal. You can change this in Setup → Software → Device report.	Envoyer aussi les applications d'usine de cet appareil (radio, Bluetooth, MCU) au développeur ? Elles aident à créer une version pour cet appareil. Seules ces applications sont envoyées, rien de personnel. Modifiable dans Setup → Logiciel → Rapport de l'appareil.
+Factory apps	Applications d'usine
+Send	Envoyer
+Send the factory apps to the developer	Envoyer les applications d'usine au développeur
+Sending the factory apps…	Envoi des applications d'usine…
+Some factory apps were not sent; it will try again later.	Certaines applications d'usine n'ont pas été envoyées ; nouvel essai plus tard.
+The factory apps were sent to the developer.	Les applications d'usine ont été envoyées au développeur.
+not chosen	non choisi
+Help support this unit	Aider la prise en charge de cet appareil
+Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	Envoyer le rapport de l'appareil et ses applications d'usine (radio, Bluetooth, MCU) au développeur ? Ainsi la radio, le Bluetooth et le reste peuvent mieux fonctionner sur cet appareil. Rien de personnel n'est envoyé. Modifiable dans Setup → Logiciel → Rapport de l'appareil.
+Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Envoyer le rapport de l'appareil au développeur ? Ainsi la radio, le Bluetooth et le reste peuvent mieux fonctionner sur cet appareil. Rien de personnel n'est envoyé.
+Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Envoyer le rapport de l'appareil et ses applications d'usine (radio, Bluetooth, MCU) au développeur ? Ainsi la radio, le Bluetooth et le reste peuvent mieux fonctionner sur cet appareil. Rien de personnel n'est envoyé.

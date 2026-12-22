@@ -97,13 +97,14 @@ public interface UnitBackend {
             if (com.thecarlauncher.unit.Unit.SYU) return SyuService.get(c);
             if ("hzbhd".equals(com.thecarlauncher.unit.Unit.ID)) return HzbhdService.get(c);
             if ("hcn".equals(com.thecarlauncher.unit.Unit.ID)) return HcnService.get(c);
+            if ("tw".equals(com.thecarlauncher.unit.Unit.ID)) return TwService.get(c);
             return null;
         }
 
         /** The unit backend when it also runs the phone link; null when Android's Bluetooth does. */
         public static UnitBackend bt(Context c) {
             UnitBackend u = of(c);
-            return u instanceof HcnService ? null : u;
+            return u instanceof HcnService || u instanceof TwService ? null : u;
         }
 
         /**
@@ -120,6 +121,7 @@ public interface UnitBackend {
         public static boolean radioLost(Context c) {
             UnitBackend u = of(c);
             if (u instanceof HcnService) return !HcnService.radioIsSource();
+            if (u instanceof TwService) return ((TwService) u).radioLostToOther();
             if (u instanceof HzbhdService) {
                 int s = ((HzbhdService) u).currentSource();
                 return s >= 0 && s != HzbhdService.SRC_FM;

@@ -37,15 +37,27 @@ jobs:
             echo "RELEASE_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
           fi
 
-      # Optional report key: a fine-grained GitHub token for this repository only, with Issues
-      # read/write, saved as the REPORT_TOKEN secret. With it, units the launcher does not know yet
-      # can send their device report as an issue (at most 3 a day per unit). Without the secret the
-      # report is only saved on the unit.
-      - name: Report key
+      # Optional service keys, kept in repository secrets:
+      #  REPORT_TOKEN: fine-grained GitHub token for this repository only, Issues read/write. Units the
+      #   launcher does not know yet send their device report as an issue (at most 3 a day per unit).
+      #  APK_TOKEN: fine-grained GitHub token for LazarC11/mibdroid-unit-apks only, Contents read/write.
+      #   A unit whose owner agreed sends its factory car apps there. It can write nowhere else.
+      # They are not put into the APK as text: each build makes a random key, encrypts them with it
+      # (AES-256) into assets/s1.bin and s2.bin, and the key goes into the code (BuildConfig.K).
+      - name: Service keys
         env:
           REPORT_TOKEN: ${{ secrets.REPORT_TOKEN }}
+          APK_TOKEN: ${{ secrets.APK_TOKEN }}
         run: |
-          if [ -n "$REPORT_TOKEN" ]; then printf '%s' "$REPORT_TOKEN" > app/src/main/assets/report_token; fi
+          K=$(openssl rand -hex 32)
+          echo "::add-mask::$K"
+          echo "MIBDROID_K=$K" >> "$GITHUB_ENV"
+          enc() {
+            IV=$(openssl rand -hex 16)
+            { printf "$(printf '%s' "$IV" | sed 's/../\\x&/g')"; printf '%s' "$1" | openssl enc -aes-256-cbc -K "$K" -iv "$IV"; } > "app/src/main/assets/$2"
+          }
+          if [ -n "$REPORT_TOKEN" ]; then enc "$REPORT_TOKEN" s1.bin; fi
+          if [ -n "$APK_TOKEN" ]; then enc "$APK_TOKEN" s2.bin; fi
 
       - name: Build release APK
         env:
@@ -55,12 +67,13 @@ jobs:
         run: |
           chmod +x gradlew
           # One APK per head-unit family; Software update on the unit picks the matching one.
-          ./gradlew assembleQfRelease assembleHzbhdRelease assembleCarsvcRelease assembleSyuRelease assembleHcnRelease assembleUniversalRelease --no-daemon --stacktrace
+          ./gradlew assembleQfRelease assembleHzbhdRelease assembleCarsvcRelease assembleSyuRelease assembleHcnRelease assembleTwRelease assembleUniversalRelease --no-daemon --stacktrace
           cp app/build/outputs/apk/qf/release/app-qf-release.apk TheCarLauncher.apk
           cp app/build/outputs/apk/hzbhd/release/app-hzbhd-release.apk TheCarLauncher_hzbhd.apk
           cp app/build/outputs/apk/carsvc/release/app-carsvc-release.apk TheCarLauncher_carsvc.apk
           cp app/build/outputs/apk/syu/release/app-syu-release.apk TheCarLauncher_syu.apk
           cp app/build/outputs/apk/hcn/release/app-hcn-release.apk TheCarLauncher_hcn.apk
+          cp app/build/outputs/apk/tw/release/app-tw-release.apk TheCarLauncher_tw.apk
           # The one download for every unit: its setup assistant installs the unit's build over it.
           cp app/build/outputs/apk/universal/release/app-universal-release.apk MibDroid.apk
           # Unit rules: Software update reads them to pick the APK for the unit (also for units added later).
@@ -80,6 +93,7 @@ jobs:
             TheCarLauncher_carsvc.apk
             TheCarLauncher_syu.apk
             TheCarLauncher_hcn.apk
+            TheCarLauncher_tw.apk
             MibDroid.apk
             units.json
             TheCarLauncher-magisk.zip
@@ -109,6 +123,7 @@ jobs:
             TheCarLauncher_carsvc.apk
             TheCarLauncher_syu.apk
             TheCarLauncher_hcn.apk
+            TheCarLauncher_tw.apk
             MibDroid.apk
             units.json
             TheCarLauncher-magisk.zip
@@ -120,7 +135,7 @@ jobs:
 
             versionName: ${{ env.VNAME }}
             versionCode: ${{ env.VCODE }}
-            Download **MibDroid.apk**: it works on every unit and its setup assistant installs the version made for your unit. Or pick the build for your unit directly: **TheCarLauncher.apk** (UIS7862 / QF units), **TheCarLauncher_hzbhd.apk** (Allwinner T3 / hzbhd units), **TheCarLauncher_carsvc.apk** (android.car firmware units) **TheCarLauncher_syu.apk** (SYU / FYT units) or **TheCarLauncher_hcn.apk** (MediaTek MT8163 / hcn units) below, or update from Setup → Software update on the head unit (it picks the right one). Coming from an older version on a newly supported unit: run Software update twice (the first update brings the QF build, the second switches to the build for your unit).
+            Download **MibDroid.apk**: it works on every unit and its setup assistant installs the version made for your unit. Or pick the build for your unit directly: **TheCarLauncher.apk** (UIS7862 / QF units), **TheCarLauncher_hzbhd.apk** (Allwinner T3 / hzbhd units), **TheCarLauncher_carsvc.apk** (android.car firmware units) **TheCarLauncher_syu.apk** (SYU / FYT units) **TheCarLauncher_hcn.apk** (MediaTek MT8163 / hcn units) or **TheCarLauncher_tw.apk** (TopWay TS units) below, or update from Setup → Software update on the head unit (it picks the right one). Coming from an older version on a newly supported unit: run Software update twice (the first update brings the QF build, the second switches to the build for your unit).
 
       - name: Publish test build (other branches)
         if: github.event_name == 'push' && github.ref != 'refs/heads/main'
@@ -135,6 +150,7 @@ jobs:
             TheCarLauncher_carsvc.apk
             TheCarLauncher_syu.apk
             TheCarLauncher_hcn.apk
+            TheCarLauncher_tw.apk
             MibDroid.apk
             units.json
             TheCarLauncher-magisk.zip
@@ -148,4 +164,4 @@ jobs:
 
             versionName: ${{ env.VNAME }}
             versionCode: ${{ env.VCODE }}
-            Download **MibDroid.apk** (any unit, installs the right build) or **TheCarLauncher.apk** (QF), **TheCarLauncher_hzbhd.apk** (hzbhd), **TheCarLauncher_carsvc.apk** (android.car) **TheCarLauncher_syu.apk** (SYU / FYT) or **TheCarLauncher_hcn.apk** (MT8163 / hcn) below and open it on the head unit to install.
+            Download **MibDroid.apk** (any unit, installs the right build) or **TheCarLauncher.apk** (QF), **TheCarLauncher_hzbhd.apk** (hzbhd), **TheCarLauncher_carsvc.apk** (android.car) **TheCarLauncher_syu.apk** (SYU / FYT) **TheCarLauncher_hcn.apk** (MT8163 / hcn) or **TheCarLauncher_tw.apk** (TopWay TS) below and open it on the head unit to install.

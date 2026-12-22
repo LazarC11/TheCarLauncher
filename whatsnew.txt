@@ -1,6 +1,12 @@
 [en]
-- Vehicle: the Fuel and Service lists use the Setup design too: light rows with dark text and tick boxes.
-- Opening Setup (or another tab) from a tab flips the page around its middle; only tabs opened from the home screen slide in from the side.
+- New: TopWay units (TS9 / TS10 / TS18, com.tw.* firmware) get their own build, TheCarLauncher_tw.apk. The built-in radio drives the unit's tuner (tune, seek, station name and radio text, local); Bluetooth music plays through the com.tw.bt app. Software update installs it on these units. Needs testing.
+- Device reports now say how they were sent (by the setup assistant or by hand from Setup) and whether the unit is recognised.
+- A device report now brings the unit's factory apps (radio, Bluetooth, MCU) along, so new units can be supported without asking the owner for them. Phone names, hardware addresses and serial numbers are taken out of the report.
+- On the first start after this update, the launcher asks once whether to send the device report.
+- Fixed: on a unit not known yet, MibDroid.apk's setup assistant failed to install the default (QF) build ("not a newer version").
 [sr]
-- Vozilo: liste Gorivo i Servis takođe imaju dizajn Setup-a: svetli redovi sa tamnim tekstom i kvadratićima.
-- Otvaranje Setup-a (ili druge kartice) iz kartice okreće stranu oko sredine; samo kartice otvorene sa početnog ekrana ulaze sa strane.
+- Novo: TopWay uređaji (TS9 / TS10 / TS18, com.tw.* firmver) dobijaju svoju verziju, TheCarLauncher_tw.apk. Ugrađeni radio upravlja tjunerom uređaja (podešavanje, pretraga, ime stanice i radio tekst, lokalno); Bluetooth muzika ide preko aplikacije com.tw.bt. Ažuriranje softvera je instalira na ovim uređajima. Potrebno testiranje.
+- Izveštaji o uređaju sada navode kako su poslati (asistent za podešavanje ili ručno iz Setup-a) i da li je uređaj prepoznat.
+- Izveštaj o uređaju sada nosi i fabričke aplikacije uređaja (radio, Bluetooth, MCU), da bi se novi uređaji podržali bez traženja od vlasnika. Imena telefona, hardverske adrese i serijski brojevi se uklanjaju iz izveštaja.
+- Pri prvom pokretanju posle ovog ažuriranja launcher jednom pita da li da pošalje izveštaj o uređaju.
+- Ispravljeno: na uređaju koji još nije poznat, asistent za podešavanje u MibDroid.apk nije uspevao da instalira osnovnu (QF) verziju („verzija nije novija”).

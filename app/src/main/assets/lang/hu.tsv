@@ -629,3 +629,15 @@ Date	Dátum
 Month	Hónap
 Year	Év
 Save	Mentés
+Also send this unit's factory apps (radio, Bluetooth, MCU) to the developer? They help to make a version for this unit. Only those apps are sent, nothing personal. You can change this in Setup → Software → Device report.	Elküldjük a fejlesztőnek az egység gyári alkalmazásait is (rádió, Bluetooth, MCU)? Segítenek elkészíteni az egységhez való verziót. Csak ezek az alkalmazások mennek el, semmi személyes. Módosítás: Setup → Szoftver → Eszközjelentés.
+Factory apps	Gyári alkalmazások
+Send	Küldés
+Send the factory apps to the developer	Gyári alkalmazások küldése a fejlesztőnek
+Sending the factory apps…	Gyári alkalmazások küldése…
+Some factory apps were not sent; it will try again later.	Néhány gyári alkalmazás nem ment el; később újra próbálkozik.
+The factory apps were sent to the developer.	A gyári alkalmazások elküldve a fejlesztőnek.
+not chosen	nincs kiválasztva
+Help support this unit	Segítsen az egység támogatásában
+Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	Elküldjük a fejlesztőnek az eszközjelentést és az egység gyári alkalmazásait (rádió, Bluetooth, MCU)? Így a rádió, a Bluetooth és a többi jobban működhet ezen az egységen. Semmi személyes nem megy el. Módosítás: Setup → Szoftver → Eszközjelentés.
+Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Elküldjük az eszközjelentést a fejlesztőnek? Így a rádió, a Bluetooth és a többi jobban működhet ezen az egységen. Semmi személyes nem megy el.
+Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Elküldjük a fejlesztőnek az eszközjelentést és az egység gyári alkalmazásait (rádió, Bluetooth, MCU)? Így a rádió, a Bluetooth és a többi jobban működhet ezen az egységen. Semmi személyes nem megy el.

@@ -629,3 +629,15 @@ Date	Datum
 Month	Měsíc
 Year	Rok
 Save	Uložit
+Also send this unit's factory apps (radio, Bluetooth, MCU) to the developer? They help to make a version for this unit. Only those apps are sent, nothing personal. You can change this in Setup → Software → Device report.	Poslat vývojáři také tovární aplikace této jednotky (rádio, Bluetooth, MCU)? Pomáhají vytvořit verzi pro tuto jednotku. Posílají se jen tyto aplikace, nic osobního. Změnit lze v Setup → Software → Zpráva o zařízení.
+Factory apps	Tovární aplikace
+Send	Odeslat
+Send the factory apps to the developer	Posílat tovární aplikace vývojáři
+Sending the factory apps…	Odesílání továrních aplikací…
+Some factory apps were not sent; it will try again later.	Některé tovární aplikace nebyly odeslány; zkusí se to později znovu.
+The factory apps were sent to the developer.	Tovární aplikace byly odeslány vývojáři.
+not chosen	nevybráno
+Help support this unit	Pomozte s podporou této jednotky
+Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	Poslat vývojáři zprávu o zařízení a tovární aplikace této jednotky (rádio, Bluetooth, MCU)? Rádio, Bluetooth a ostatní pak mohou na této jednotce fungovat lépe. Nic osobního se neposílá. Změnit lze v Setup → Software → Zpráva o zařízení.
+Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Poslat vývojáři zprávu o zařízení? Rádio, Bluetooth a ostatní pak mohou na této jednotce fungovat lépe. Nic osobního se neposílá.
+Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Poslat vývojáři zprávu o zařízení a tovární aplikace této jednotky (rádio, Bluetooth, MCU)? Rádio, Bluetooth a ostatní pak mohou na této jednotce fungovat lépe. Nic osobního se neposílá.
