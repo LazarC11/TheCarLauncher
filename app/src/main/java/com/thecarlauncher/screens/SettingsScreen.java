@@ -1264,7 +1264,11 @@ public class SettingsScreen extends Screen {
                                     action(s("Šalji fabričke aplikacije programeru", "Send the factory apps to the developer"),
                                             cs == 1 ? s("Da", "Yes") : cs == 0 ? s("Ne", "No") : s("nije izabrano", "not chosen"),
                                             new Runnable() {
-                                                public void run() { com.thecarlauncher.util.ApkUpload.askAgain(act); }
+                                                public void run() {
+                                                    com.thecarlauncher.util.ApkUpload.askAgain(act, new Runnable() {
+                                                        public void run() { refreshKeep(); }
+                                                    });
+                                                }
                                             });
                                 }
                                 TextView t = Mib.text(act, reportText, 18, Mib.regular(act), Mib.WHITE);

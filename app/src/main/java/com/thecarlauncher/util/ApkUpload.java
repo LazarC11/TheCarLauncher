@@ -71,7 +71,10 @@ public final class ApkUpload {
      * Asks the owner once (after a device report went out) whether the factory apps may be sent
      * too. Nothing happens when asked before, without an upload key or without such apps.
      */
-    public static void askOnce(final LauncherActivity act) {
+    public static void askOnce(LauncherActivity act) { askOnce(act, null); }
+
+    /** As askOnce; after runs once the owner answered (to show the new choice). */
+    public static void askOnce(final LauncherActivity act, final Runnable after) {
         if (consent(act) >= 0 || !canSend(act) || done(act)) return;
         new Thread(new Runnable() {
             @Override
@@ -83,21 +86,21 @@ public final class ApkUpload {
                 final long size = Math.max(1, mb / (1024 * 1024));
                 act.runOnUiThread(new Runnable() {
                     @Override
-                    public void run() { showAsk(act, apps.size(), size); }
+                    public void run() { showAsk(act, apps.size(), size, after); }
                 });
             }
         }, "apk-ask").start();
     }
 
     /** From Setup → Device report: the question again (the answer can be changed). */
-    public static void askAgain(LauncherActivity act) {
+    public static void askAgain(LauncherActivity act, Runnable after) {
         Prefs.put(act, P_CONSENT, -1);
         Prefs.put(act, P_DONE, "");
-        askOnce(act);
+        askOnce(act, after);
     }
 
     /** The question as a page inside the tab; from Setup → device report it can be asked again. */
-    public static void showAsk(final LauncherActivity act, int count, long mb) {
+    public static void showAsk(final LauncherActivity act, int count, long mb, final Runnable after) {
         MibSheet sh = MibSheet.create(act, Mib.t(act, "Fabričke aplikacije", "Factory apps"));
         sh.note(Mib.t(act, "Da li da pošaljem i fabričke aplikacije ovog uređaja (radio, Bluetooth, MCU) programeru? "
                         + "One pomažu da se napravi verzija za ovaj uređaj. Šalju se samo te aplikacije, ništa lično. "
@@ -107,11 +110,17 @@ public final class ApkUpload {
                 + "\n\n" + count + " APK · ~" + mb + " MB");
         sh.key(Mib.t(act, "Ne", "No"), true, new Runnable() {
             @Override
-            public void run() { setConsent(act, false); }
+            public void run() {
+                setConsent(act, false);
+                if (after != null) after.run();
+            }
         });
         sh.key(Mib.t(act, "Pošalji", "Send"), true, new Runnable() {
             @Override
-            public void run() { setConsent(act, true); }
+            public void run() {
+                setConsent(act, true);
+                if (after != null) after.run();
+            }
         });
         sh.show();
     }
