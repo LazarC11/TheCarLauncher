@@ -27,6 +27,8 @@ public final class Compat {
     public static final String P_UNSUPPORTED = "compat_unsupported";
     public static final String P_REPORT_PENDING = "compat_report_pending";
     public static final String P_REPORT_SENT = "compat_report_sent";
+    /** The waiting report was sent by the setup assistant (true) or by hand from Setup (false). */
+    private static final String P_REPORT_AUTO = "compat_report_auto";
     private static final String P_LAST_CHECK = "compat_last_check";
     /** Reports sent today: "yyyy-MM-dd count". */
     private static final String P_SENT_TODAY = "compat_reports_today";
@@ -90,7 +92,11 @@ public final class Compat {
      * Builds the report, saves it on the unit and, with a report key and internet, opens a GitHub
      * issue with it. Without internet it is sent later ({@link #retryPending}). Answer on the main thread.
      */
-    public static void sendReport(final Context c, final Sent done) {
+    public static void sendReport(final Context c, final Sent done) { sendReport(c, false, done); }
+
+    /** automatic: sent by the setup assistant because the unit is not recognised (the issue says so). */
+    public static void sendReport(final Context c, final boolean automatic, final Sent done) {
+        Prefs.put(c, P_REPORT_AUTO, automatic);
         new Thread(new Runnable() {
             @Override
             public void run() {
@@ -126,7 +132,25 @@ public final class Compat {
     /** A report that could not go out earlier (no internet) is sent now. */
     public static void retryPending(Context c) {
         if (!Prefs.bool(c, P_REPORT_PENDING, false) || !online(c) || token(c) == null || sentToday(c) >= DAILY_LIMIT) return;
-        sendReport(c, null);
+        sendReport(c, Prefs.bool(c, P_REPORT_AUTO, false), null);
+    }
+
+    /** First line of the issue: how the report was sent and whether the unit is recognised. */
+    static String reportHeader(Context c) {
+        boolean auto = Prefs.bool(c, P_REPORT_AUTO, false);
+        boolean known = recognisedSafe(c);
+        String how = auto ? "Sent automatically by the setup assistant" : "Sent by hand from Setup";
+        String unit = known ? "unit recognised (build for it: " + UnitKind.detect(c) + ", running: "
+                + com.thecarlauncher.unit.Unit.ID + ")" : "unit not recognised yet";
+        return how + ": " + unit + ".";
+    }
+
+    private static boolean recognisedSafe(Context c) {
+        try {
+            return UnitKind.recognised(c);
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     static String unitTitle() {
@@ -138,8 +162,7 @@ public final class Compat {
         String body = report.length() > 60000 ? report.substring(0, 60000) + "\n…(cut)" : report;
         JSONObject o = new JSONObject();
         o.put("title", unitTitle());
-        o.put("body", "Sent automatically by the launcher's first-start check: this unit is not supported yet.\n\n```\n"
-                + body + "\n```");
+        o.put("body", reportHeader(c) + "\n\n```\n" + body + "\n```");
         HttpURLConnection h = (HttpURLConnection) new URL("https://api.github.com/repos/" + Updater.REPO + "/issues").openConnection();
         h.setRequestMethod("POST");
         h.setConnectTimeout(15000);

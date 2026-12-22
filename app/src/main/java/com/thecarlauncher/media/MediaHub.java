@@ -106,6 +106,8 @@ public final class MediaHub {
         UnitBackend u = car();
         if (u == null || !btSelected) return false;
         if (u instanceof HcnService) return ((HcnService) u).btAvailable();
+        // TopWay: Bluetooth music is the com.tw.bt app's media session, not the MCU.
+        if (u instanceof TwService) return false;
         return u instanceof HzbhdService ? ((HzbhdService) u).btAvailable() : u.available();
     }
 

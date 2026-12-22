@@ -123,13 +123,16 @@ public final class DeviceReport {
             r.append("  (").append(e.getClass().getSimpleName()).append(")\n");
         }
 
-        r.append("\n== Unit service (android.car / SYU) ==\n");
+        r.append("\n== Unit service (android.car / SYU / TopWay) ==\n");
         try {
             // Both probed on every build, so a report from an unknown unit shows which one it has.
             r.append(" android.car:\n").append(com.thecarlauncher.media.CarService.get(c).describe());
             r.append(" SYU MainServer:\n").append(com.thecarlauncher.media.SyuService.get(c).describe());
             r.append(" hzbhd services:\n").append(com.thecarlauncher.media.HzbhdService.get(c).describe());
             r.append(" hcn services:\n").append(com.thecarlauncher.media.HcnService.get(c).describe());
+            // TopWay: only opened where the firmware has TWUtil (opening it talks to the MCU).
+            r.append(" TopWay TWUtil:\n").append(com.thecarlauncher.media.TwService.present()
+                    ? com.thecarlauncher.media.TwService.get(c).describe() : "  not available (no android.tw.john.TWUtil)\n");
         } catch (Throwable e) {
             r.append("  (").append(e.getClass().getSimpleName()).append(")\n");
         }

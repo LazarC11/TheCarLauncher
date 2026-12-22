@@ -1,6 +1,6 @@
 {
   "comment": "Which APK fits which head unit. Software update downloads this file from the release and checks the unit against it, top to bottom; the first unit with a matching entry wins. An entry matches when all of its conditions hold: package (installed app), service (system service name), prop (system property set; with equals / startsWith), file (exists), hardware / manufacturer / model (contains, any case). Unknown conditions never match. The launcher also carries a copy (used offline and when this file is older).",
-  "rulesVersion": 3,
+  "rulesVersion": 4,
   "default": "qf",
   "units": [
     {
@@ -8,9 +8,15 @@
       "name": "Allwinner T3 / hzbhd",
       "asset": "TheCarLauncher_hzbhd.apk",
       "match": [
-        {"package": "com.hzbhd.midware.service"},
-        {"package": "com.hzbhd.radio"},
-        {"package": "com.hzbhd.bluetooth"}
+        {
+          "package": "com.hzbhd.midware.service"
+        },
+        {
+          "package": "com.hzbhd.radio"
+        },
+        {
+          "package": "com.hzbhd.bluetooth"
+        }
       ]
     },
     {
@@ -18,9 +24,15 @@
       "name": "android.car firmware",
       "asset": "TheCarLauncher_carsvc.apk",
       "match": [
-        {"package": "android.car.service.bt"},
-        {"package": "android.car.app.radio"},
-        {"package": "android.car.app.bt"}
+        {
+          "package": "android.car.service.bt"
+        },
+        {
+          "package": "android.car.app.radio"
+        },
+        {
+          "package": "android.car.app.bt"
+        }
       ]
     },
     {
@@ -28,7 +40,9 @@
       "name": "SYU / FYT",
       "asset": "TheCarLauncher_syu.apk",
       "match": [
-        {"package": "com.syu.ms"}
+        {
+          "package": "com.syu.ms"
+        }
       ]
     },
     {
@@ -36,8 +50,25 @@
       "name": "MediaTek MT8163 / hcn",
       "asset": "TheCarLauncher_hcn.apk",
       "match": [
-        {"package": "com.hcn.autoradio"},
-        {"package": "com.hcn.bluetoothservice"}
+        {
+          "package": "com.hcn.autoradio"
+        },
+        {
+          "package": "com.hcn.bluetoothservice"
+        }
+      ]
+    },
+    {
+      "id": "tw",
+      "name": "TopWay / TS",
+      "asset": "TheCarLauncher_tw.apk",
+      "match": [
+        {
+          "package": "com.tw.service"
+        },
+        {
+          "package": "com.tw.core"
+        }
       ]
     },
     {
@@ -45,8 +76,12 @@
       "name": "UIS7862 / QF",
       "asset": "TheCarLauncher.apk",
       "match": [
-        {"package": "com.qf.bluetooth"},
-        {"file": "/dev/goc_serial"}
+        {
+          "package": "com.qf.bluetooth"
+        },
+        {
+          "file": "/dev/goc_serial"
+        }
       ]
     }
   ]
