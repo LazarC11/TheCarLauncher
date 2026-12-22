@@ -629,3 +629,11 @@ Date	Datum
 Month	Měsíc
 Year	Rok
 Save	Uložit
+Also send this unit's factory apps (radio, Bluetooth, MCU) to the developer? They help to make a version for this unit. Only those apps are sent, nothing personal. You can change this in Setup → Software → Device report.	Poslat vývojáři také tovární aplikace této jednotky (rádio, Bluetooth, MCU)? Pomáhají vytvořit verzi pro tuto jednotku. Posílají se jen tyto aplikace, nic osobního. Změnit lze v Setup → Software → Zpráva o zařízení.
+Factory apps	Tovární aplikace
+Send	Odeslat
+Send the factory apps to the developer	Posílat tovární aplikace vývojáři
+Sending the factory apps…	Odesílání továrních aplikací…
+Some factory apps were not sent; it will try again later.	Některé tovární aplikace nebyly odeslány; zkusí se to později znovu.
+The factory apps were sent to the developer.	Tovární aplikace byly odeslány vývojáři.
+not chosen	nevybráno

@@ -1259,6 +1259,14 @@ public class SettingsScreen extends Screen {
                                         public void run() { sendReport(); }
                                     });
                                 }
+                                if (com.thecarlauncher.util.ApkUpload.canSend(act)) {
+                                    int cs = com.thecarlauncher.util.ApkUpload.consent(act);
+                                    action(s("Šalji fabričke aplikacije programeru", "Send the factory apps to the developer"),
+                                            cs == 1 ? s("Da", "Yes") : cs == 0 ? s("Ne", "No") : s("nije izabrano", "not chosen"),
+                                            new Runnable() {
+                                                public void run() { com.thecarlauncher.util.ApkUpload.askAgain(act); }
+                                            });
+                                }
                                 TextView t = Mib.text(act, reportText, 18, Mib.regular(act), Mib.WHITE);
                                 t.setSingleLine(false);
                                 t.setMaxLines(Integer.MAX_VALUE);
@@ -1286,6 +1294,7 @@ public class SettingsScreen extends Screen {
                         : "offline".equals(error) ? s("Izveštaj o uređaju biće poslat čim uređaj dobije internet. Sačuvan je i ovde: ", "The device report will be sent as soon as the unit is online. It is also saved here: ") + savedPath
                         : s("Izveštaj o uređaju je sačuvan; pošalji ga programeru: ", "The device report was saved; send it to the developer: ") + savedPath;
                 com.thecarlauncher.mib.LoadingBanner.flash("report-sent", msg, 6000);
+                if (url != null) com.thecarlauncher.util.ApkUpload.askOnce(act);
                 refreshKeep();
             }
         });

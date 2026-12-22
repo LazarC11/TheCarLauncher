@@ -629,3 +629,11 @@ Date	Dáta
 Month	Mí
 Year	Bliain
 Save	Sábháil
+Also send this unit's factory apps (radio, Bluetooth, MCU) to the developer? They help to make a version for this unit. Only those apps are sent, nothing personal. You can change this in Setup → Software → Device report.	An seolfar aipeanna monarchan an aonaid seo (raidió, Bluetooth, MCU) chuig an bhforbróir freisin? Cabhraíonn siad le leagan a dhéanamh don aonad seo. Ní sheoltar ach na haipeanna sin, faic phearsanta. Athraigh é i Setup → Bogearraí → Tuairisc gléis.
+Factory apps	Aipeanna monarchan
+Send	Seol
+Send the factory apps to the developer	Seol aipeanna monarchan chuig an bhforbróir
+Sending the factory apps…	Aipeanna monarchan á seoladh…
+Some factory apps were not sent; it will try again later.	Níor seoladh roinnt aipeanna monarchan; déanfar iarracht arís ar ball.
+The factory apps were sent to the developer.	Seoladh na haipeanna monarchan chuig an bhforbróir.
+not chosen	gan roghnú

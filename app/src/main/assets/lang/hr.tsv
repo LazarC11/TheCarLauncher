@@ -629,3 +629,11 @@ Date	Datum
 Month	Mjesec
 Year	Godina
 Save	Spremi
+Also send this unit's factory apps (radio, Bluetooth, MCU) to the developer? They help to make a version for this unit. Only those apps are sent, nothing personal. You can change this in Setup → Software → Device report.	Poslati razvojnom programeru i tvorničke aplikacije ovog uređaja (radio, Bluetooth, MCU)? Pomažu u izradi verzije za ovaj uređaj. Šalju se samo te aplikacije, ništa osobno. Promijenite u Setup → Softver → Izvješće o uređaju.
+Factory apps	Tvorničke aplikacije
+Send	Pošalji
+Send the factory apps to the developer	Šalji tvorničke aplikacije programeru
+Sending the factory apps…	Slanje tvorničkih aplikacija…
+Some factory apps were not sent; it will try again later.	Neke tvorničke aplikacije nisu poslane; pokušat će se ponovno kasnije.
+The factory apps were sent to the developer.	Tvorničke aplikacije poslane su programeru.
+not chosen	nije odabrano

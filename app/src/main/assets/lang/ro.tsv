@@ -629,3 +629,11 @@ Date	Data
 Month	Luna
 Year	Anul
 Save	Salvează
+Also send this unit's factory apps (radio, Bluetooth, MCU) to the developer? They help to make a version for this unit. Only those apps are sent, nothing personal. You can change this in Setup → Software → Device report.	Trimiteți dezvoltatorului și aplicațiile de fabrică ale acestei unități (radio, Bluetooth, MCU)? Ajută la crearea unei versiuni pentru această unitate. Se trimit doar aceste aplicații, nimic personal. Puteți schimba în Setup → Software → Raport dispozitiv.
+Factory apps	Aplicații de fabrică
+Send	Trimite
+Send the factory apps to the developer	Trimite aplicațiile de fabrică dezvoltatorului
+Sending the factory apps…	Se trimit aplicațiile de fabrică…
+Some factory apps were not sent; it will try again later.	Unele aplicații de fabrică nu au fost trimise; se va reîncerca mai târziu.
+The factory apps were sent to the developer.	Aplicațiile de fabrică au fost trimise dezvoltatorului.
+not chosen	neales

@@ -629,3 +629,11 @@ Date	Datums
 Month	Mēnesis
 Year	Gads
 Save	Saglabāt
+Also send this unit's factory apps (radio, Bluetooth, MCU) to the developer? They help to make a version for this unit. Only those apps are sent, nothing personal. You can change this in Setup → Software → Device report.	Vai nosūtīt izstrādātājam arī šīs ierīces rūpnīcas lietotnes (radio, Bluetooth, MCU)? Tās palīdz izveidot versiju šai ierīcei. Tiek sūtītas tikai šīs lietotnes, nekas personisks. Mainīt: Setup → Programmatūra → Ierīces atskaite.
+Factory apps	Rūpnīcas lietotnes
+Send	Sūtīt
+Send the factory apps to the developer	Sūtīt rūpnīcas lietotnes izstrādātājam
+Sending the factory apps…	Sūta rūpnīcas lietotnes…
+Some factory apps were not sent; it will try again later.	Dažas rūpnīcas lietotnes netika nosūtītas; vēlāk mēģinās vēlreiz.
+The factory apps were sent to the developer.	Rūpnīcas lietotnes nosūtītas izstrādātājam.
+not chosen	nav izvēlēts

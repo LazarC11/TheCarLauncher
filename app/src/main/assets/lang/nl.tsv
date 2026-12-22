@@ -629,3 +629,11 @@ Date	Datum
 Month	Maand
 Year	Jaar
 Save	Opslaan
+Also send this unit's factory apps (radio, Bluetooth, MCU) to the developer? They help to make a version for this unit. Only those apps are sent, nothing personal. You can change this in Setup → Software → Device report.	Ook de fabrieksapps van dit apparaat (radio, Bluetooth, MCU) naar de ontwikkelaar sturen? Ze helpen een versie voor dit apparaat te maken. Alleen die apps worden verzonden, niets persoonlijks. Wijzigen in Setup → Software → Apparaatrapport.
+Factory apps	Fabrieksapps
+Send	Verzenden
+Send the factory apps to the developer	Fabrieksapps naar de ontwikkelaar sturen
+Sending the factory apps…	Fabrieksapps verzenden…
+Some factory apps were not sent; it will try again later.	Sommige fabrieksapps zijn niet verzonden; later wordt het opnieuw geprobeerd.
+The factory apps were sent to the developer.	De fabrieksapps zijn naar de ontwikkelaar gestuurd.
+not chosen	niet gekozen

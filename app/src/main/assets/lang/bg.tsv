@@ -629,3 +629,11 @@ Date	Дата
 Month	Месец
 Year	Година
 Save	Запази
+Also send this unit's factory apps (radio, Bluetooth, MCU) to the developer? They help to make a version for this unit. Only those apps are sent, nothing personal. You can change this in Setup → Software → Device report.	Да се изпратят ли на разработчика и фабричните приложения на това устройство (радио, Bluetooth, MCU)? Те помагат да се направи версия за него. Изпращат се само тези приложения, нищо лично. Може да се промени в Setup → Софтуер → Отчет за устройството.
+Factory apps	Фабрични приложения
+Send	Изпрати
+Send the factory apps to the developer	Изпращай фабричните приложения на разработчика
+Sending the factory apps…	Изпращане на фабричните приложения…
+Some factory apps were not sent; it will try again later.	Някои фабрични приложения не бяха изпратени; ще се опита отново по-късно.
+The factory apps were sent to the developer.	Фабричните приложения бяха изпратени на разработчика.
+not chosen	не е избрано

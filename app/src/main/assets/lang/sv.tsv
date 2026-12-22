@@ -629,3 +629,11 @@ Date	Datum
 Month	Månad
 Year	År
 Save	Spara
+Also send this unit's factory apps (radio, Bluetooth, MCU) to the developer? They help to make a version for this unit. Only those apps are sent, nothing personal. You can change this in Setup → Software → Device report.	Skicka även enhetens fabriksappar (radio, Bluetooth, MCU) till utvecklaren? De hjälper till att göra en version för enheten. Bara de apparna skickas, inget personligt. Ändra i Setup → Programvara → Enhetsrapport.
+Factory apps	Fabriksappar
+Send	Skicka
+Send the factory apps to the developer	Skicka fabriksapparna till utvecklaren
+Sending the factory apps…	Skickar fabriksapparna…
+Some factory apps were not sent; it will try again later.	Vissa fabriksappar skickades inte; nytt försök senare.
+The factory apps were sent to the developer.	Fabriksapparna har skickats till utvecklaren.
+not chosen	inte valt

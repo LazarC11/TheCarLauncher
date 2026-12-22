@@ -629,3 +629,11 @@ Date	Data
 Month	Mese
 Year	Anno
 Save	Salva
+Also send this unit's factory apps (radio, Bluetooth, MCU) to the developer? They help to make a version for this unit. Only those apps are sent, nothing personal. You can change this in Setup → Software → Device report.	Inviare anche le app di fabbrica di questa unità (radio, Bluetooth, MCU) allo sviluppatore? Aiutano a creare una versione per questa unità. Vengono inviate solo queste app, niente di personale. Modificabile in Setup → Software → Rapporto dispositivo.
+Factory apps	App di fabbrica
+Send	Invia
+Send the factory apps to the developer	Invia le app di fabbrica allo sviluppatore
+Sending the factory apps…	Invio delle app di fabbrica…
+Some factory apps were not sent; it will try again later.	Alcune app di fabbrica non sono state inviate; si riproverà più tardi.
+The factory apps were sent to the developer.	Le app di fabbrica sono state inviate allo sviluppatore.
+not chosen	non scelto

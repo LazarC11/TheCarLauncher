@@ -167,6 +167,23 @@ public final class DeviceReport {
      * Download/TheCarLauncher-apks/, so they can be studied for a build made for this unit.
      * Returns the folder and how many were copied. Blocking.
      */
+    /** The unit's factory radio / Bluetooth / MCU apps (system apps whose APK can be read). */
+    public static java.util.List<PackageInfo> factoryApps(Context c) {
+        java.util.List<PackageInfo> out = new java.util.ArrayList<>();
+        try {
+            for (PackageInfo p : c.getPackageManager().getInstalledPackages(0)) {
+                ApplicationInfo ai = p.applicationInfo;
+                if (ai == null || (ai.flags & ApplicationInfo.FLAG_SYSTEM) == 0 || ai.sourceDir == null) continue;
+                if (!FACTORY.matcher(p.packageName).matches()) continue;
+                if (p.packageName.startsWith("com.android.") && !p.packageName.equals("com.android.bluetooth")) continue;
+                if (!new File(ai.sourceDir).canRead()) continue;
+                out.add(p);
+            }
+        } catch (Exception ignored) {
+        }
+        return out;
+    }
+
     public static String exportApks(Context c) {
         File dir = new File(new File(android.os.Environment.getExternalStorageDirectory(), "Download"), "MibDroid-apks");
         if (!dir.mkdirs() && !dir.isDirectory()) {
@@ -177,11 +194,8 @@ public final class DeviceReport {
         int n = 0;
         long total = 0;
         try {
-            for (PackageInfo p : c.getPackageManager().getInstalledPackages(0)) {
+            for (PackageInfo p : factoryApps(c)) {
                 ApplicationInfo ai = p.applicationInfo;
-                if (ai == null || (ai.flags & ApplicationInfo.FLAG_SYSTEM) == 0 || ai.sourceDir == null) continue;
-                if (!FACTORY.matcher(p.packageName).matches()) continue;
-                if (p.packageName.startsWith("com.android.") && !p.packageName.equals("com.android.bluetooth")) continue;
                 File src = new File(ai.sourceDir);
                 if (!src.canRead() || src.length() > 60L * 1024 * 1024 || total + src.length() > 400L * 1024 * 1024) continue;
                 java.io.FileInputStream in = new java.io.FileInputStream(src);

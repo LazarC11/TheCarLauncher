@@ -105,6 +105,8 @@ public class LauncherActivity extends Activity implements LocationTracker.Listen
      * down from the top; a tap opens Software update with the build for this unit.
      */
     private void checkCompatibility() {
+        // Factory apps the owner agreed to send and that did not go out yet (no internet before).
+        com.thecarlauncher.util.ApkUpload.resume(this);
         com.thecarlauncher.util.Compat.checkLater(this, new com.thecarlauncher.util.Compat.Found() {
             @Override
             public void onCompatibilityUpdate(com.thecarlauncher.util.Updater.Release r) {

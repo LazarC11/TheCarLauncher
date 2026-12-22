@@ -629,3 +629,11 @@ Date	Datum
 Month	Monat
 Year	Jahr
 Save	Speichern
+Also send this unit's factory apps (radio, Bluetooth, MCU) to the developer? They help to make a version for this unit. Only those apps are sent, nothing personal. You can change this in Setup → Software → Device report.	Auch die Werks-Apps dieses Geräts (Radio, Bluetooth, MCU) an den Entwickler senden? Sie helfen, eine Version für dieses Gerät zu erstellen. Nur diese Apps werden gesendet, nichts Persönliches. Ändern unter Setup → Software → Gerätebericht.
+Factory apps	Werks-Apps
+Send	Senden
+Send the factory apps to the developer	Werks-Apps an den Entwickler senden
+Sending the factory apps…	Werks-Apps werden gesendet…
+Some factory apps were not sent; it will try again later.	Einige Werks-Apps wurden nicht gesendet; später wird es erneut versucht.
+The factory apps were sent to the developer.	Die Werks-Apps wurden an den Entwickler gesendet.
+not chosen	nicht gewählt

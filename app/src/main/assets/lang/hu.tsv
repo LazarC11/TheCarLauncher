@@ -629,3 +629,11 @@ Date	Dátum
 Month	Hónap
 Year	Év
 Save	Mentés
+Also send this unit's factory apps (radio, Bluetooth, MCU) to the developer? They help to make a version for this unit. Only those apps are sent, nothing personal. You can change this in Setup → Software → Device report.	Elküldjük a fejlesztőnek az egység gyári alkalmazásait is (rádió, Bluetooth, MCU)? Segítenek elkészíteni az egységhez való verziót. Csak ezek az alkalmazások mennek el, semmi személyes. Módosítás: Setup → Szoftver → Eszközjelentés.
+Factory apps	Gyári alkalmazások
+Send	Küldés
+Send the factory apps to the developer	Gyári alkalmazások küldése a fejlesztőnek
+Sending the factory apps…	Gyári alkalmazások küldése…
+Some factory apps were not sent; it will try again later.	Néhány gyári alkalmazás nem ment el; később újra próbálkozik.
+The factory apps were sent to the developer.	A gyári alkalmazások elküldve a fejlesztőnek.
+not chosen	nincs kiválasztva

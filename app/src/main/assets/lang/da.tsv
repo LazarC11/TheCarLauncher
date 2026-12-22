@@ -629,3 +629,11 @@ Date	Dato
 Month	Måned
 Year	År
 Save	Gem
+Also send this unit's factory apps (radio, Bluetooth, MCU) to the developer? They help to make a version for this unit. Only those apps are sent, nothing personal. You can change this in Setup → Software → Device report.	Send også enhedens fabriksapps (radio, Bluetooth, MCU) til udvikleren? De hjælper med at lave en version til enheden. Kun de apps sendes, intet personligt. Kan ændres i Setup → Software → Enhedsrapport.
+Factory apps	Fabriksapps
+Send	Send
+Send the factory apps to the developer	Send fabriksapps til udvikleren
+Sending the factory apps…	Sender fabriksapps…
+Some factory apps were not sent; it will try again later.	Nogle fabriksapps blev ikke sendt; der prøves igen senere.
+The factory apps were sent to the developer.	Fabriksapps blev sendt til udvikleren.
+not chosen	ikke valgt

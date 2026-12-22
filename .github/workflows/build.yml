@@ -47,6 +47,15 @@ jobs:
         run: |
           if [ -n "$REPORT_TOKEN" ]; then printf '%s' "$REPORT_TOKEN" > app/src/main/assets/report_token; fi
 
+      # Optional upload key: a fine-grained GitHub token for LazarC11/mibdroid-unit-apks only, with
+      # Contents read/write, saved as the APK_TOKEN secret. With it, a unit whose owner agreed sends
+      # its factory car apps there (Setup → Software → Device report). It can write nowhere else.
+      - name: Factory app upload key
+        env:
+          APK_TOKEN: ${{ secrets.APK_TOKEN }}
+        run: |
+          if [ -n "$APK_TOKEN" ]; then printf '%s' "$APK_TOKEN" > app/src/main/assets/apk_token; fi
+
       - name: Build release APK
         env:
           RELEASE_STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}

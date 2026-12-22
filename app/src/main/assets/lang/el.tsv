@@ -629,3 +629,11 @@ Date	Ημερομηνία
 Month	Μήνας
 Year	Έτος
 Save	Αποθήκευση
+Also send this unit's factory apps (radio, Bluetooth, MCU) to the developer? They help to make a version for this unit. Only those apps are sent, nothing personal. You can change this in Setup → Software → Device report.	Να σταλούν και οι εργοστασιακές εφαρμογές αυτής της μονάδας (ραδιόφωνο, Bluetooth, MCU) στον προγραμματιστή; Βοηθούν να φτιαχτεί έκδοση για αυτή τη μονάδα. Στέλνονται μόνο αυτές, τίποτα προσωπικό. Αλλαγή στο Setup → Λογισμικό → Αναφορά συσκευής.
+Factory apps	Εργοστασιακές εφαρμογές
+Send	Αποστολή
+Send the factory apps to the developer	Αποστολή εργοστασιακών εφαρμογών στον προγραμματιστή
+Sending the factory apps…	Αποστολή εργοστασιακών εφαρμογών…
+Some factory apps were not sent; it will try again later.	Ορισμένες εργοστασιακές εφαρμογές δεν στάλθηκαν· θα ξαναδοκιμάσει αργότερα.
+The factory apps were sent to the developer.	Οι εργοστασιακές εφαρμογές στάλθηκαν στον προγραμματιστή.
+not chosen	δεν επιλέχθηκε

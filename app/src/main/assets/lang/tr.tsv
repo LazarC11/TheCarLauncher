@@ -675,3 +675,11 @@ Date	Tarih
 Month	Ay
 Year	Yıl
 Save	Kaydet
+Also send this unit's factory apps (radio, Bluetooth, MCU) to the developer? They help to make a version for this unit. Only those apps are sent, nothing personal. You can change this in Setup → Software → Device report.	Bu ünitenin fabrika uygulamaları da (radyo, Bluetooth, MCU) geliştiriciye gönderilsin mi? Bu ünite için bir sürüm yapılmasına yardımcı olurlar. Yalnızca bu uygulamalar gönderilir, kişisel hiçbir şey gönderilmez. Setup → Yazılım → Cihaz raporu'ndan değiştirebilirsiniz.
+Factory apps	Fabrika uygulamaları
+Send	Gönder
+Send the factory apps to the developer	Fabrika uygulamalarını geliştiriciye gönder
+Sending the factory apps…	Fabrika uygulamaları gönderiliyor…
+Some factory apps were not sent; it will try again later.	Bazı fabrika uygulamaları gönderilemedi; daha sonra yeniden denenecek.
+The factory apps were sent to the developer.	Fabrika uygulamaları geliştiriciye gönderildi.
+not chosen	seçilmedi

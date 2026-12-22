@@ -629,3 +629,11 @@ Date	Data
 Month	Xahar
 Year	Sena
 Save	Issejvja
+Also send this unit's factory apps (radio, Bluetooth, MCU) to the developer? They help to make a version for this unit. Only those apps are sent, nothing personal. You can change this in Setup → Software → Device report.	Nibagħtu wkoll l-apps tal-fabbrika ta' din l-unità (radju, Bluetooth, MCU) lill-iżviluppatur? Jgħinu biex issir verżjoni għal din l-unità. Jintbagħtu biss dawk l-apps, xejn personali. Tista' tibdel dan f'Setup → Softwer → Rapport tal-apparat.
+Factory apps	Apps tal-fabbrika
+Send	Ibgħat
+Send the factory apps to the developer	Ibgħat l-apps tal-fabbrika lill-iżviluppatur
+Sending the factory apps…	Qed jintbagħtu l-apps tal-fabbrika…
+Some factory apps were not sent; it will try again later.	Xi apps tal-fabbrika ma ntbagħtux; se jerġa' jipprova aktar tard.
+The factory apps were sent to the developer.	L-apps tal-fabbrika ntbagħtu lill-iżviluppatur.
+not chosen	mhux magħżul

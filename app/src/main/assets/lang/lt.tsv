@@ -629,3 +629,11 @@ Date	Data
 Month	Mėnuo
 Year	Metai
 Save	Išsaugoti
+Also send this unit's factory apps (radio, Bluetooth, MCU) to the developer? They help to make a version for this unit. Only those apps are sent, nothing personal. You can change this in Setup → Software → Device report.	Ar siųsti kūrėjui ir šio įrenginio gamyklines programas (radijas, Bluetooth, MCU)? Jos padeda sukurti versiją šiam įrenginiui. Siunčiamos tik šios programos, nieko asmeniško. Pakeisti: Setup → Programinė įranga → Įrenginio ataskaita.
+Factory apps	Gamyklinės programos
+Send	Siųsti
+Send the factory apps to the developer	Siųsti gamyklines programas kūrėjui
+Sending the factory apps…	Siunčiamos gamyklinės programos…
+Some factory apps were not sent; it will try again later.	Kai kurios gamyklinės programos neišsiųstos; vėliau bus bandoma dar kartą.
+The factory apps were sent to the developer.	Gamyklinės programos išsiųstos kūrėjui.
+not chosen	nepasirinkta
