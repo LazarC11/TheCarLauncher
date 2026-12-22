@@ -165,3 +165,25 @@ jobs:
             versionName: ${{ env.VNAME }}
             versionCode: ${{ env.VCODE }}
             Download **MibDroid.apk** (any unit, installs the right build) or **TheCarLauncher.apk** (QF), **TheCarLauncher_hzbhd.apk** (hzbhd), **TheCarLauncher_carsvc.apk** (android.car) **TheCarLauncher_syu.apk** (SYU / FYT) **TheCarLauncher_hcn.apk** (MT8163 / hcn) or **TheCarLauncher_tw.apk** (TopWay TS) below and open it on the head unit to install.
+
+      # Keeps the releases page short: the newest 3 versions and the newest test build stay (the
+      # launcher only updates from the newest release, and "Test builds" from the newest test
+      # build); older releases and their tags are deleted. The release marked latest is never touched.
+      - name: Tidy up the releases page
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R: ${{ github.repository }}
+        run: |
+          latest=$(gh api "repos/$R/releases/latest" --jq .id || echo none)
+          gh api "repos/$R/releases?per_page=100" --paginate \
+            --jq '.[]|select(.draft==false)|[.created_at,(.id|tostring),.tag_name,(.prerelease|tostring)]|@tsv' \
+            | sort -r > releases.tsv
+          { awk -F'\t' '$4=="false"' releases.tsv | tail -n +4
+            awk -F'\t' '$4=="true"' releases.tsv | tail -n +2; } > old.tsv
+          echo "Deleting $(wc -l < old.tsv) old releases"
+          while IFS=$'\t' read -r at id tag pre; do
+            [ "$id" = "$latest" ] && continue
+            gh api -X DELETE "repos/$R/releases/$id" && echo "deleted $tag" || echo "could not delete $tag"
+            gh api -X DELETE "repos/$R/git/refs/tags/$tag" > /dev/null 2>&1 || true
+          done < old.tsv
