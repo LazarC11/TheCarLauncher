@@ -637,3 +637,6 @@ Sending the factory apps…	Se trimit aplicațiile de fabrică…
 Some factory apps were not sent; it will try again later.	Unele aplicații de fabrică nu au fost trimise; se va reîncerca mai târziu.
 The factory apps were sent to the developer.	Aplicațiile de fabrică au fost trimise dezvoltatorului.
 not chosen	neales
+Help support this unit	Ajutați suportul pentru această unitate
+Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	Trimiteți dezvoltatorului raportul dispozitivului și aplicațiile de fabrică ale acestei unități (radio, Bluetooth, MCU)? Astfel radioul, Bluetooth-ul și restul pot funcționa mai bine pe această unitate. Nu se trimite nimic personal. Puteți schimba în Setup → Software → Raport dispozitiv.
+Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Trimiteți raportul dispozitivului dezvoltatorului? Astfel radioul, Bluetooth-ul și restul pot funcționa mai bine pe această unitate. Nu se trimite nimic personal.

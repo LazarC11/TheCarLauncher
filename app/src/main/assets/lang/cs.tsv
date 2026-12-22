@@ -637,3 +637,6 @@ Sending the factory apps…	Odesílání továrních aplikací…
 Some factory apps were not sent; it will try again later.	Některé tovární aplikace nebyly odeslány; zkusí se to později znovu.
 The factory apps were sent to the developer.	Tovární aplikace byly odeslány vývojáři.
 not chosen	nevybráno
+Help support this unit	Pomozte s podporou této jednotky
+Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	Poslat vývojáři zprávu o zařízení a tovární aplikace této jednotky (rádio, Bluetooth, MCU)? Rádio, Bluetooth a ostatní pak mohou na této jednotce fungovat lépe. Nic osobního se neposílá. Změnit lze v Setup → Software → Zpráva o zařízení.
+Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Poslat vývojáři zprávu o zařízení? Rádio, Bluetooth a ostatní pak mohou na této jednotce fungovat lépe. Nic osobního se neposílá.

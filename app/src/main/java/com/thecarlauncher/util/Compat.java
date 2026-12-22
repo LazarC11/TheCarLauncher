@@ -29,6 +29,7 @@ public final class Compat {
     public static final String P_REPORT_SENT = "compat_report_sent";
     /** The waiting report was sent by the setup assistant (true) or by hand from Setup (false). */
     private static final String P_REPORT_AUTO = "compat_report_auto";
+    static final String P_REPORT_UPDATE = "report_after_update";
     private static final String P_LAST_CHECK = "compat_last_check";
     /** Reports sent today: "yyyy-MM-dd count". */
     private static final String P_SENT_TODAY = "compat_reports_today";
@@ -96,7 +97,12 @@ public final class Compat {
 
     /** automatic: sent by the setup assistant because the unit is not recognised (the issue says so). */
     public static void sendReport(final Context c, final boolean automatic, final Sent done) {
+        send(c, automatic, false, done);
+    }
+
+    private static void send(final Context c, final boolean automatic, boolean afterUpdate, final Sent done) {
         Prefs.put(c, P_REPORT_AUTO, automatic);
+        Prefs.put(c, P_REPORT_UPDATE, afterUpdate);
         new Thread(new Runnable() {
             @Override
             public void run() {
@@ -129,17 +135,23 @@ public final class Compat {
         }, "report-send").start();
     }
 
+    /** Sent once after an update, because the owner said yes to the question (the issue says so). */
+    public static void sendReportAfterUpdate(final Context c, final Sent done) {
+        send(c, false, true, done);
+    }
+
     /** A report that could not go out earlier (no internet) is sent now. */
     public static void retryPending(Context c) {
         if (!Prefs.bool(c, P_REPORT_PENDING, false) || !online(c) || token(c) == null || sentToday(c) >= DAILY_LIMIT) return;
-        sendReport(c, Prefs.bool(c, P_REPORT_AUTO, false), null);
+        send(c, Prefs.bool(c, P_REPORT_AUTO, false), Prefs.bool(c, P_REPORT_UPDATE, false), null);
     }
 
     /** First line of the issue: how the report was sent and whether the unit is recognised. */
     static String reportHeader(Context c) {
         boolean auto = Prefs.bool(c, P_REPORT_AUTO, false);
         boolean known = recognisedSafe(c);
-        String how = auto ? "Sent automatically by the setup assistant" : "Sent by hand from Setup";
+        String how = Prefs.bool(c, P_REPORT_UPDATE, false) ? "Sent after an update, with the owner's yes"
+                : auto ? "Sent automatically by the setup assistant" : "Sent by hand from Setup";
         String unit = known ? "unit recognised (build for it: " + UnitKind.detect(c) + ", running: "
                 + com.thecarlauncher.unit.Unit.ID + ")" : "unit not recognised yet";
         return how + ": " + unit + ".";

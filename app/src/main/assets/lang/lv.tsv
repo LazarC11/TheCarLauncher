@@ -637,3 +637,6 @@ Sending the factory apps…	Sūta rūpnīcas lietotnes…
 Some factory apps were not sent; it will try again later.	Dažas rūpnīcas lietotnes netika nosūtītas; vēlāk mēģinās vēlreiz.
 The factory apps were sent to the developer.	Rūpnīcas lietotnes nosūtītas izstrādātājam.
 not chosen	nav izvēlēts
+Help support this unit	Palīdziet atbalstīt šo ierīci
+Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	Vai nosūtīt izstrādātājam ierīces atskaiti un šīs ierīces rūpnīcas lietotnes (radio, Bluetooth, MCU)? Tā radio, Bluetooth un pārējais var labāk darboties šajā ierīcē. Nekas personisks netiek sūtīts. Mainīt: Setup → Programmatūra → Ierīces atskaite.
+Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Vai nosūtīt ierīces atskaiti izstrādātājam? Tā radio, Bluetooth un pārējais var labāk darboties šajā ierīcē. Nekas personisks netiek sūtīts.

@@ -637,3 +637,6 @@ Sending the factory apps…	Pošiljanje tovarniških aplikacij…
 Some factory apps were not sent; it will try again later.	Nekatere tovarniške aplikacije niso bile poslane; poskusilo se bo pozneje.
 The factory apps were sent to the developer.	Tovarniške aplikacije so bile poslane razvijalcu.
 not chosen	ni izbrano
+Help support this unit	Pomagajte pri podpori te enote
+Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	Razvijalcu poslati poročilo o napravi in tovarniške aplikacije te enote (radio, Bluetooth, MCU)? Tako lahko radio, Bluetooth in ostalo na tej enoti delujejo bolje. Nič osebnega se ne pošlje. Spremenite v Setup → Programska oprema → Poročilo o napravi.
+Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Razvijalcu poslati poročilo o napravi? Tako lahko radio, Bluetooth in ostalo na tej enoti delujejo bolje. Nič osebnega se ne pošlje.

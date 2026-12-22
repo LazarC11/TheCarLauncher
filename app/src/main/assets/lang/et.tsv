@@ -637,3 +637,6 @@ Sending the factory apps…	Tehaserakenduste saatmine…
 Some factory apps were not sent; it will try again later.	Mõnda tehaserakendust ei saadetud; proovitakse hiljem uuesti.
 The factory apps were sent to the developer.	Tehaserakendused saadeti arendajale.
 not chosen	valimata
+Help support this unit	Aita selle seadme toega
+Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	Kas saata arendajale seadme aruanne ja seadme tehaserakendused (raadio, Bluetooth, MCU)? Nii võivad raadio, Bluetooth ja muu sel seadmel paremini töötada. Midagi isiklikku ei saadeta. Muuda: Setup → Tarkvara → Seadme aruanne.
+Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Kas saata seadme aruanne arendajale? Nii võivad raadio, Bluetooth ja muu sel seadmel paremini töötada. Midagi isiklikku ei saadeta.

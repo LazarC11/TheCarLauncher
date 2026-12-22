@@ -637,3 +637,6 @@ Sending the factory apps…	Αποστολή εργοστασιακών εφαρ
 Some factory apps were not sent; it will try again later.	Ορισμένες εργοστασιακές εφαρμογές δεν στάλθηκαν· θα ξαναδοκιμάσει αργότερα.
 The factory apps were sent to the developer.	Οι εργοστασιακές εφαρμογές στάλθηκαν στον προγραμματιστή.
 not chosen	δεν επιλέχθηκε
+Help support this unit	Βοηθήστε την υποστήριξη αυτής της μονάδας
+Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	Να σταλούν η αναφορά συσκευής και οι εργοστασιακές εφαρμογές της μονάδας (ραδιόφωνο, Bluetooth, MCU) στον προγραμματιστή; Έτσι το ραδιόφωνο, το Bluetooth και τα υπόλοιπα θα λειτουργούν καλύτερα σε αυτή τη μονάδα. Τίποτα προσωπικό δεν στέλνεται. Αλλαγή στο Setup → Λογισμικό → Αναφορά συσκευής.
+Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Να σταλεί η αναφορά συσκευής στον προγραμματιστή; Έτσι το ραδιόφωνο, το Bluetooth και τα υπόλοιπα θα λειτουργούν καλύτερα σε αυτή τη μονάδα. Τίποτα προσωπικό δεν στέλνεται.

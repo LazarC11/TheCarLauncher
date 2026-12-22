@@ -637,3 +637,6 @@ Sending the factory apps…	Siunčiamos gamyklinės programos…
 Some factory apps were not sent; it will try again later.	Kai kurios gamyklinės programos neišsiųstos; vėliau bus bandoma dar kartą.
 The factory apps were sent to the developer.	Gamyklinės programos išsiųstos kūrėjui.
 not chosen	nepasirinkta
+Help support this unit	Padėkite palaikyti šį įrenginį
+Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	Ar siųsti kūrėjui įrenginio ataskaitą ir šio įrenginio gamyklines programas (radijas, Bluetooth, MCU)? Taip radijas, Bluetooth ir kita gali geriau veikti šiame įrenginyje. Nieko asmeniško nesiunčiama. Pakeisti: Setup → Programinė įranga → Įrenginio ataskaita.
+Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Ar siųsti įrenginio ataskaitą kūrėjui? Taip radijas, Bluetooth ir kita gali geriau veikti šiame įrenginyje. Nieko asmeniško nesiunčiama.

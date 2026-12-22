@@ -38,7 +38,9 @@ public final class ApkUpload {
     /** Firmware fingerprint whose apps were all sent. */
     private static final String P_DONE = "apk_upload_done";
     private static final long MAX_ZIP = 45L * 1024 * 1024, MAX_TOTAL = 300L * 1024 * 1024;
-    private static volatile boolean running;
+    /** The question after an update was shown (it is shown once). */
+    private static final String P_OFFERED = "apk_upload_offered";
+    private static volatile boolean running, offering;
 
     private ApkUpload() {}
 
@@ -90,6 +92,85 @@ public final class ApkUpload {
                 });
             }
         }, "apk-ask").start();
+    }
+
+    /**
+     * The first start after the update that brought this: asks once whether the device report and
+     * the factory apps may be sent, and sends them on yes. Units that already answered skip it.
+     */
+    public static void offerAfterUpdate(final LauncherActivity act) {
+        if (offering || Prefs.bool(act, P_OFFERED, false)) return;
+        final boolean apps = canSend(act) && consent(act) < 0, report = Compat.canSend(act);
+        if (!apps && !report) return;
+        offering = true;
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                final List<PackageInfo> list = apps ? DeviceReport.factoryApps(act) : new java.util.ArrayList<PackageInfo>();
+                long b = 0;
+                for (PackageInfo p : list) b += new File(p.applicationInfo.sourceDir).length();
+                final long mb = Math.max(1, b / (1024 * 1024));
+                act.runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        offering = false;
+                        if (act.isFinishing() || Prefs.bool(act, P_OFFERED, false)) return;
+                        showOffer(act, apps && !list.isEmpty(), report, list.size(), mb);
+                    }
+                });
+            }
+        }, "apk-offer").start();
+    }
+
+    private static void showOffer(final LauncherActivity act, final boolean apps, final boolean report, int count, long mb) {
+        if (!apps && !report) {
+            Prefs.put(act, P_OFFERED, true);
+            return;
+        }
+        MibSheet sh = MibSheet.create(act, Mib.t(act, "Pomozi podršku za ovaj uređaj", "Help support this unit"));
+        sh.note(apps
+                ? Mib.t(act, "Da li da pošaljem programeru izveštaj o uređaju i fabričke aplikacije ovog uređaja (radio, Bluetooth, MCU)? "
+                        + "Tako radio, Bluetooth i ostalo mogu bolje da rade na ovom uređaju. Ništa lično se ne šalje. "
+                        + "Možeš to promeniti u Setup → Softver → Izveštaj o uređaju.",
+                "Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? "
+                        + "That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. "
+                        + "You can change this in Setup → Software → Device report.")
+                        + "\n\n" + count + " APK · ~" + mb + " MB"
+                : Mib.t(act, "Da li da pošaljem izveštaj o uređaju programeru? Tako radio, Bluetooth i ostalo mogu bolje da rade "
+                        + "na ovom uređaju. Ništa lično se ne šalje.",
+                "Send the device report to the developer? That way the radio, Bluetooth and the rest can work better "
+                        + "on this unit. Nothing personal is sent."));
+        sh.key(Mib.t(act, "Ne", "No"), true, new Runnable() {
+            @Override
+            public void run() {
+                Prefs.put(act, P_OFFERED, true);
+                if (apps) setConsent(act, false);
+            }
+        });
+        sh.key(Mib.t(act, "Pošalji", "Send"), true, new Runnable() {
+            @Override
+            public void run() {
+                Prefs.put(act, P_OFFERED, true);
+                if (report) {
+                    LoadingBanner.start("report-send", Mib.t(act, "Slanje izveštaja o uređaju…", "Sending the device report…"));
+                    Compat.sendReportAfterUpdate(act, new Compat.Sent() {
+                        @Override
+                        public void onSent(String url, String savedPath, String error) {
+                            LoadingBanner.stop("report-send");
+                            if (url != null) LoadingBanner.flash("report-sent", Mib.t(act, "Izveštaj o uređaju je poslat programeru.",
+                                    "The device report was sent to the developer."), 4000);
+                            else if ("offline".equals(error)) LoadingBanner.flash("report-sent", Mib.t(act,
+                                    "Izveštaj o uređaju biće poslat čim uređaj dobije internet. Sačuvan je i ovde: ",
+                                    "The device report will be sent as soon as the unit is online. It is also saved here: ") + savedPath, 6000);
+                            if (apps) setConsent(act, true);
+                        }
+                    });
+                } else if (apps) {
+                    setConsent(act, true);
+                }
+            }
+        });
+        sh.show();
     }
 
     /** From Setup → Device report: the question again (the answer can be changed). */

@@ -637,3 +637,6 @@ Sending the factory apps…	Fabrieksapps verzenden…
 Some factory apps were not sent; it will try again later.	Sommige fabrieksapps zijn niet verzonden; later wordt het opnieuw geprobeerd.
 The factory apps were sent to the developer.	De fabrieksapps zijn naar de ontwikkelaar gestuurd.
 not chosen	niet gekozen
+Help support this unit	Help de ondersteuning voor dit apparaat
+Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	Het apparaatrapport en de fabrieksapps van dit apparaat (radio, Bluetooth, MCU) naar de ontwikkelaar sturen? Zo kunnen radio, Bluetooth en de rest beter werken op dit apparaat. Er wordt niets persoonlijks verzonden. Wijzigen in Setup → Software → Apparaatrapport.
+Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Het apparaatrapport naar de ontwikkelaar sturen? Zo kunnen radio, Bluetooth en de rest beter werken op dit apparaat. Er wordt niets persoonlijks verzonden.

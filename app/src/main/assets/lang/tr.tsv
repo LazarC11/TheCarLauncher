@@ -683,3 +683,6 @@ Sending the factory apps…	Fabrika uygulamaları gönderiliyor…
 Some factory apps were not sent; it will try again later.	Bazı fabrika uygulamaları gönderilemedi; daha sonra yeniden denenecek.
 The factory apps were sent to the developer.	Fabrika uygulamaları geliştiriciye gönderildi.
 not chosen	seçilmedi
+Help support this unit	Bu ünitenin desteğine yardım edin
+Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	Cihaz raporu ve bu ünitenin fabrika uygulamaları (radyo, Bluetooth, MCU) geliştiriciye gönderilsin mi? Böylece radyo, Bluetooth ve diğerleri bu ünitede daha iyi çalışabilir. Kişisel hiçbir şey gönderilmez. Setup → Yazılım → Cihaz raporu'ndan değiştirebilirsiniz.
+Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Cihaz raporu geliştiriciye gönderilsin mi? Böylece radyo, Bluetooth ve diğerleri bu ünitede daha iyi çalışabilir. Kişisel hiçbir şey gönderilmez.

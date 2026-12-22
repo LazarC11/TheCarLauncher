@@ -637,3 +637,6 @@ Sending the factory apps…	Werks-Apps werden gesendet…
 Some factory apps were not sent; it will try again later.	Einige Werks-Apps wurden nicht gesendet; später wird es erneut versucht.
 The factory apps were sent to the developer.	Die Werks-Apps wurden an den Entwickler gesendet.
 not chosen	nicht gewählt
+Help support this unit	Unterstützung für dieses Gerät verbessern
+Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	Den Gerätebericht und die Werks-Apps dieses Geräts (Radio, Bluetooth, MCU) an den Entwickler senden? So können Radio, Bluetooth und der Rest auf diesem Gerät besser funktionieren. Nichts Persönliches wird gesendet. Ändern unter Setup → Software → Gerätebericht.
+Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Den Gerätebericht an den Entwickler senden? So können Radio, Bluetooth und der Rest auf diesem Gerät besser funktionieren. Nichts Persönliches wird gesendet.

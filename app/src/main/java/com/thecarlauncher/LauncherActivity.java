@@ -385,6 +385,13 @@ public class LauncherActivity extends Activity implements LocationTracker.Listen
         };
         com.thecarlauncher.util.Updater.autoCheck(this);
         checkCompatibility();
+        // Once after the update: ask whether the device report and the factory apps may be sent.
+        main.postDelayed(new Runnable() {
+            public void run() {
+                if (!isFinishing() && current != WELCOME && current != INTRO)
+                    com.thecarlauncher.util.ApkUpload.offerAfterUpdate(LauncherActivity.this);
+            }
+        }, 5000);
         if (!setupOnly(this)) {
             main.removeCallbacks(carAlerts);
             main.post(carAlerts);

@@ -637,3 +637,6 @@ Sending the factory apps…	Qed jintbagħtu l-apps tal-fabbrika…
 Some factory apps were not sent; it will try again later.	Xi apps tal-fabbrika ma ntbagħtux; se jerġa' jipprova aktar tard.
 The factory apps were sent to the developer.	L-apps tal-fabbrika ntbagħtu lill-iżviluppatur.
 not chosen	mhux magħżul
+Help support this unit	Għin l-appoġġ għal din l-unità
+Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	Nibagħtu r-rapport tal-apparat u l-apps tal-fabbrika ta' din l-unità (radju, Bluetooth, MCU) lill-iżviluppatur? Hekk ir-radju, il-Bluetooth u l-bqija jistgħu jaħdmu aħjar fuq din l-unità. Xejn personali ma jintbagħat. Tista' tibdel dan f'Setup → Softwer → Rapport tal-apparat.
+Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Nibagħtu r-rapport tal-apparat lill-iżviluppatur? Hekk ir-radju, il-Bluetooth u l-bqija jistgħu jaħdmu aħjar fuq din l-unità. Xejn personali ma jintbagħat.

@@ -637,3 +637,6 @@ Sending the factory apps…	Invio delle app di fabbrica…
 Some factory apps were not sent; it will try again later.	Alcune app di fabbrica non sono state inviate; si riproverà più tardi.
 The factory apps were sent to the developer.	Le app di fabbrica sono state inviate allo sviluppatore.
 not chosen	non scelto
+Help support this unit	Aiuta il supporto di questa unità
+Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	Inviare il rapporto dispositivo e le app di fabbrica di questa unità (radio, Bluetooth, MCU) allo sviluppatore? Così radio, Bluetooth e il resto possono funzionare meglio su questa unità. Niente di personale viene inviato. Modificabile in Setup → Software → Rapporto dispositivo.
+Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Inviare il rapporto dispositivo allo sviluppatore? Così radio, Bluetooth e il resto possono funzionare meglio su questa unità. Niente di personale viene inviato.
