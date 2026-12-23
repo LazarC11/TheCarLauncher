@@ -1,8 +1,10 @@
 [en]
+- TopWay units: Bluetooth music works like on QF units: the song, artist, length and position, play / pause / next / previous and the connected phone come straight from the unit's Bluetooth module, without opening the factory Bluetooth app.
 - Fixed freezes and closes on some units (TopWay) at first start and while reading music and videos from USB and storage.
 - Video covers and folder pictures are read at a small size, so large files no longer run the launcher out of memory.
 - Device reports carry an anonymous unit tag (the same on every report of a unit) and Android's record of why the launcher last closed.
 [sr]
+- TopWay uređaji: Bluetooth muzika radi kao na QF uređajima: pesma, izvođač, trajanje i pozicija, pusti / pauza / sledeća / prethodna i povezani telefon dolaze direktno iz Bluetooth modula uređaja, bez otvaranja fabričke Bluetooth aplikacije.
 - Ispravljena zamrzavanja i zatvaranja na nekim uređajima (TopWay) pri prvom pokretanju i pri čitanju muzike i videa sa USB-a i memorije.
 - Omoti videa i slike fascikli čitaju se u maloj veličini, pa veliki fajlovi više ne troše svu memoriju pokretača.
 - Izveštaji o uređaju nose anonimnu oznaku uređaja (istu na svakom izveštaju tog uređaja) i Androidov zapis zašto se pokretač poslednji put zatvorio.
