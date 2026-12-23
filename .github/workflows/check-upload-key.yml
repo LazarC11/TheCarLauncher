@@ -1,0 +1,30 @@
+name: Check upload key
+
+# Writes checks/upload-key.txt into LazarC11/mibdroid-unit-apks with the APK_TOKEN secret, the
+# same way a unit sends its factory apps, so a wrong token permission shows here with GitHub's
+# own message instead of only on the units.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/check-upload-key.yml
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Write a test file with the upload key
+        env:
+          APK_TOKEN: ${{ secrets.APK_TOKEN }}
+        run: |
+          if [ -z "$APK_TOKEN" ]; then echo "::error::The APK_TOKEN secret is not set"; exit 1; fi
+          url=https://api.github.com/repos/LazarC11/mibdroid-unit-apks/contents/checks/upload-key.txt
+          auth=(-H "Authorization: Bearer $APK_TOKEN" -H "Accept: application/vnd.github+json")
+          sha=$(curl -s "${auth[@]}" "$url" | jq -r '.sha // empty')
+          body=$(jq -n --arg c "$(printf 'Upload key works. Checked %s by run %s.\n' "$(date -u +%FT%TZ)" "$GITHUB_RUN_ID" | base64 -w0)" \
+                       --arg s "$sha" '{message:"Check the upload key",content:$c} + (if $s=="" then {} else {sha:$s} end)')
+          code=$(curl -s -o out.json -w '%{http_code}' -X PUT "${auth[@]}" -H "Content-Type: application/json" "$url" -d "$body")
+          msg=$(jq -r '.message // "ok"' out.json)
+          echo "GitHub answered HTTP $code: $msg"
+          if [ "$code" != "200" ] && [ "$code" != "201" ]; then echo "::error::Upload key refused: HTTP $code $msg"; exit 1; fi
+          echo "::notice::Upload key works: wrote checks/upload-key.txt"

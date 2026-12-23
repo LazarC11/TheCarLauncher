@@ -641,3 +641,20 @@ Help support this unit	Padėkite palaikyti šį įrenginį
 Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	Ar siųsti kūrėjui įrenginio ataskaitą ir šio įrenginio gamyklines programas (radijas, Bluetooth, MCU)? Taip radijas, Bluetooth ir kita gali geriau veikti šiame įrenginyje. Nieko asmeniško nesiunčiama. Pakeisti: Setup → Programinė įranga → Įrenginio ataskaita.
 Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Ar siųsti įrenginio ataskaitą kūrėjui? Taip radijas, Bluetooth ir kita gali geriau veikti šiame įrenginyje. Nieko asmeniško nesiunčiama.
 Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Ar siųsti kūrėjui įrenginio ataskaitą ir šio įrenginio gamyklines programas (radijas, Bluetooth, MCU)? Taip radijas, Bluetooth ir kita gali geriau veikti šiame įrenginyje. Nieko asmeniško nesiunčiama.
+App upload	Programų siuntimas
+Factory app upload	Gamyklinių programų siuntimas
+It tries again by itself, quietly, at most every 6 hours.	Bandys iš naujo pats, tyliai, ne dažniau kaip kas 6 valandas.
+List of the apps	Programų sąrašas
+Nothing to send	Nėra ką siųsti
+Send now	Siųsti dabar
+The factory apps go with every device report (Setup → Software → Device report).	Gamyklinės programos siunčiamos su kiekviena įrenginio ataskaita (Setup → Programinė įranga → Įrenginio ataskaita).
+To	Į
+Try again	Bandyti dar kartą
+Upload failed	Siuntimas nepavyko
+Upload finished	Siuntimas baigtas
+Waiting for the internet	Laukia interneto
+already there	jau yra
+in progress	vyksta
+show	rodyti
+skipped	praleista
+waiting	laukia

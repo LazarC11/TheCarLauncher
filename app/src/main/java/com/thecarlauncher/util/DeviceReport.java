@@ -154,6 +154,7 @@ public final class DeviceReport {
             if (brand != null) r.append("  vehicle brand=").append(brand).append('\n');
             for (String line : checks.split("\n")) r.append("  ").append(line).append('\n');
         }
+        r.append("\n== Factory app upload ==\n  ").append(ApkUpload.lastResult(c)).append('\n');
         String crashes = CrashLog.read(c);
         r.append("\n== Launcher crashes ==\n").append(crashes == null ? "  none\n" : crashes);
         return scrub(r.toString());

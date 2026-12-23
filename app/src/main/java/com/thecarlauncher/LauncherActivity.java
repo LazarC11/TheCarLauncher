@@ -69,13 +69,13 @@ public class LauncherActivity extends Activity implements LocationTracker.Listen
     public static final String EXTRA_SCREEN = "screen";
     /** The launcher is the app in front (between onResume and onPause). */
     public static volatile boolean inFront;
-    public static final int MENU = 0, NAV = 1, MEDIA = 2, APPS = 3, SETTINGS = 4, VEHICLE = 5, RADIO = 6, AMBIENT = 7, SOUND = 8, APPCONNECT = 9, BTDEVICES = 10, SOFTWARE = 11, WELCOME = 12, INTRO = 13;
+    public static final int MENU = 0, NAV = 1, MEDIA = 2, APPS = 3, SETTINGS = 4, VEHICLE = 5, RADIO = 6, AMBIENT = 7, SOUND = 8, APPCONNECT = 9, BTDEVICES = 10, SOFTWARE = 11, WELCOME = 12, INTRO = 13, UPLOAD = 14;
 
     private static final int REQ_PERMS = 41;
     private static final Pattern RADIO_APP = Pattern.compile("(?i).*(radio|\\bfm\\b|\\bdab\\b).*");
 
     private final Handler main = new Handler(Looper.getMainLooper());
-    private final Screen[] screens = new Screen[14];
+    private final Screen[] screens = new Screen[15];
     private int current = -1;
 
     private FrameLayout content;
@@ -143,7 +143,7 @@ public class LauncherActivity extends Activity implements LocationTracker.Listen
 
     /** Pages the setup app may show. */
     private static boolean setupPage(int idx) {
-        return idx == INTRO || idx == WELCOME || idx == SETTINGS || idx == SOFTWARE;
+        return idx == INTRO || idx == WELCOME || idx == SETTINGS || idx == SOFTWARE || idx == UPLOAD;
     }
 
     @Override
@@ -214,6 +214,7 @@ public class LauncherActivity extends Activity implements LocationTracker.Listen
         screens[SOFTWARE] = new com.thecarlauncher.screens.UpdateScreen(this);
         screens[WELCOME] = new com.thecarlauncher.screens.WelcomeScreen(this);
         screens[INTRO] = new com.thecarlauncher.screens.IntroScreen(this);
+        screens[UPLOAD] = new com.thecarlauncher.screens.UploadScreen(this);
 
         int start = MENU;
         if (savedInstanceState != null) start = savedInstanceState.getInt("screen", MENU);

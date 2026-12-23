@@ -641,3 +641,20 @@ Help support this unit	Auta tämän laitteen tuessa
 Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	Lähetetäänkö laiteraportti ja laitteen tehdassovellukset (radio, Bluetooth, MCU) kehittäjälle? Näin radio, Bluetooth ja muu voivat toimia paremmin tässä laitteessa. Mitään henkilökohtaista ei lähetetä. Muuta kohdassa Setup → Ohjelmisto → Laiteraportti.
 Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Lähetetäänkö laiteraportti kehittäjälle? Näin radio, Bluetooth ja muu voivat toimia paremmin tässä laitteessa. Mitään henkilökohtaista ei lähetetä.
 Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Lähetetäänkö laiteraportti ja laitteen tehdassovellukset (radio, Bluetooth, MCU) kehittäjälle? Näin radio, Bluetooth ja muu voivat toimia paremmin tässä laitteessa. Mitään henkilökohtaista ei lähetetä.
+App upload	Sovellusten lähetys
+Factory app upload	Tehdassovellusten lähetys
+It tries again by itself, quietly, at most every 6 hours.	Se yrittää itse uudelleen, hiljaa, enintään 6 tunnin välein.
+List of the apps	Sovellusluettelo
+Nothing to send	Ei mitään lähetettävää
+Send now	Lähetä nyt
+The factory apps go with every device report (Setup → Software → Device report).	Tehdassovellukset lähtevät jokaisen laiteraportin mukana (Setup → Ohjelmisto → Laiteraportti).
+To	Kohde
+Try again	Yritä uudelleen
+Upload failed	Lähetys epäonnistui
+Upload finished	Lähetys valmis
+Waiting for the internet	Odottaa internetiä
+already there	on jo siellä
+in progress	käynnissä
+show	näytä
+skipped	ohitettu
+waiting	odottaa

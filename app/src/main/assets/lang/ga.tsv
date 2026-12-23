@@ -641,3 +641,20 @@ Help support this unit	Cabhraigh le tacaíocht don aonad seo
 Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	An seolfar tuairisc an ghléis agus aipeanna monarchan an aonaid seo (raidió, Bluetooth, MCU) chuig an bhforbróir? Mar sin is féidir leis an raidió, Bluetooth agus an chuid eile oibriú níos fearr ar an aonad seo. Ní sheoltar faic phearsanta. Athraigh é i Setup → Bogearraí → Tuairisc gléis.
 Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	An seolfar tuairisc an ghléis chuig an bhforbróir? Mar sin is féidir leis an raidió, Bluetooth agus an chuid eile oibriú níos fearr ar an aonad seo. Ní sheoltar faic phearsanta.
 Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	An seolfar tuairisc an ghléis agus aipeanna monarchan an aonaid seo (raidió, Bluetooth, MCU) chuig an bhforbróir? Mar sin is féidir leis an raidió, Bluetooth agus an chuid eile oibriú níos fearr ar an aonad seo. Ní sheoltar faic phearsanta.
+App upload	Uaslódáil aipeanna
+Factory app upload	Uaslódáil aipeanna monarchan
+It tries again by itself, quietly, at most every 6 hours.	Déanfaidh sé iarracht arís é féin, go ciúin, uair sna 6 huaire ar a mhéad.
+List of the apps	Liosta na n-aipeanna
+Nothing to send	Faic le seoladh
+Send now	Seol anois
+The factory apps go with every device report (Setup → Software → Device report).	Téann na haipeanna monarchan le gach tuairisc gléis (Setup → Bogearraí → Tuairisc gléis).
+To	Chuig
+Try again	Bain triail eile as
+Upload failed	Theip ar an uaslódáil
+Upload finished	Uaslódáil críochnaithe
+Waiting for the internet	Ag fanacht leis an idirlíon
+already there	ann cheana
+in progress	ar siúl
+show	taispeáin
+skipped	scipeáilte
+waiting	ag fanacht

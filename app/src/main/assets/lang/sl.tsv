@@ -641,3 +641,20 @@ Help support this unit	Pomagajte pri podpori te enote
 Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	Razvijalcu poslati poročilo o napravi in tovarniške aplikacije te enote (radio, Bluetooth, MCU)? Tako lahko radio, Bluetooth in ostalo na tej enoti delujejo bolje. Nič osebnega se ne pošlje. Spremenite v Setup → Programska oprema → Poročilo o napravi.
 Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Razvijalcu poslati poročilo o napravi? Tako lahko radio, Bluetooth in ostalo na tej enoti delujejo bolje. Nič osebnega se ne pošlje.
 Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Razvijalcu poslati poročilo o napravi in tovarniške aplikacije te enote (radio, Bluetooth, MCU)? Tako lahko radio, Bluetooth in ostalo na tej enoti delujejo bolje. Nič osebnega se ne pošlje.
+App upload	Pošiljanje aplikacij
+Factory app upload	Pošiljanje tovarniških aplikacij
+It tries again by itself, quietly, at most every 6 hours.	Sam bo poskusil znova, tiho, največ vsakih 6 ur.
+List of the apps	Seznam aplikacij
+Nothing to send	Ničesar za pošiljanje
+Send now	Pošlji zdaj
+The factory apps go with every device report (Setup → Software → Device report).	Tovarniške aplikacije gredo z vsakim poročilom o napravi (Setup → Programska oprema → Poročilo o napravi).
+To	V
+Try again	Poskusi znova
+Upload failed	Pošiljanje ni uspelo
+Upload finished	Pošiljanje končano
+Waiting for the internet	Čaka na internet
+already there	že obstaja
+in progress	v teku
+show	prikaži
+skipped	preskočeno
+waiting	čaka

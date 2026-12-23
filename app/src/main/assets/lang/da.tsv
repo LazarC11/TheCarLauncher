@@ -641,3 +641,20 @@ Help support this unit	Hjælp med understøttelse af enheden
 Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	Send enhedsrapporten og enhedens fabriksapps (radio, Bluetooth, MCU) til udvikleren? Så kan radio, Bluetooth og resten virke bedre på enheden. Intet personligt sendes. Kan ændres i Setup → Software → Enhedsrapport.
 Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Send enhedsrapporten til udvikleren? Så kan radio, Bluetooth og resten virke bedre på enheden. Intet personligt sendes.
 Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Send enhedsrapporten og enhedens fabriksapps (radio, Bluetooth, MCU) til udvikleren? Så kan radio, Bluetooth og resten virke bedre på enheden. Intet personligt sendes.
+App upload	App-upload
+Factory app upload	Upload af fabriksapps
+It tries again by itself, quietly, at most every 6 hours.	Den prøver selv igen, stille, højst hver 6. time.
+List of the apps	Liste over apps
+Nothing to send	Intet at sende
+Send now	Send nu
+The factory apps go with every device report (Setup → Software → Device report).	Fabriksapps følger med hver enhedsrapport (Setup → Software → Enhedsrapport).
+To	Til
+Try again	Prøv igen
+Upload failed	Upload mislykkedes
+Upload finished	Upload færdig
+Waiting for the internet	Venter på internet
+already there	findes allerede
+in progress	i gang
+show	vis
+skipped	sprunget over
+waiting	venter

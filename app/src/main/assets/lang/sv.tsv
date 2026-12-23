@@ -641,3 +641,20 @@ Help support this unit	Hjälp till med stödet för enheten
 Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	Skicka enhetsrapporten och enhetens fabriksappar (radio, Bluetooth, MCU) till utvecklaren? Då kan radio, Bluetooth och resten fungera bättre på enheten. Inget personligt skickas. Ändra i Setup → Programvara → Enhetsrapport.
 Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Skicka enhetsrapporten till utvecklaren? Då kan radio, Bluetooth och resten fungera bättre på enheten. Inget personligt skickas.
 Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Skicka enhetsrapporten och enhetens fabriksappar (radio, Bluetooth, MCU) till utvecklaren? Då kan radio, Bluetooth och resten fungera bättre på enheten. Inget personligt skickas.
+App upload	Appuppladdning
+Factory app upload	Uppladdning av fabriksappar
+It tries again by itself, quietly, at most every 6 hours.	Den försöker själv igen, tyst, högst var 6:e timme.
+List of the apps	Lista över appar
+Nothing to send	Inget att skicka
+Send now	Skicka nu
+The factory apps go with every device report (Setup → Software → Device report).	Fabriksapparna följer med varje enhetsrapport (Setup → Programvara → Enhetsrapport).
+To	Till
+Try again	Försök igen
+Upload failed	Uppladdningen misslyckades
+Upload finished	Uppladdningen klar
+Waiting for the internet	Väntar på internet
+already there	finns redan
+in progress	pågår
+show	visa
+skipped	hoppades över
+waiting	väntar

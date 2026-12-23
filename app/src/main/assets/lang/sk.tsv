@@ -641,3 +641,20 @@ Help support this unit	Pomôžte s podporou tejto jednotky
 Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	Poslať vývojárovi správu o zariadení a továrenské aplikácie tejto jednotky (rádio, Bluetooth, MCU)? Rádio, Bluetooth a ostatné potom môžu na tejto jednotke fungovať lepšie. Nič osobné sa neposiela. Zmeniť v Setup → Softvér → Správa o zariadení.
 Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Poslať vývojárovi správu o zariadení? Rádio, Bluetooth a ostatné potom môžu na tejto jednotke fungovať lepšie. Nič osobné sa neposiela.
 Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Poslať vývojárovi správu o zariadení a továrenské aplikácie tejto jednotky (rádio, Bluetooth, MCU)? Rádio, Bluetooth a ostatné potom môžu na tejto jednotke fungovať lepšie. Nič osobné sa neposiela.
+App upload	Odosielanie aplikácií
+Factory app upload	Odosielanie továrenských aplikácií
+It tries again by itself, quietly, at most every 6 hours.	Skúsi to znova sám, potichu, najviac každých 6 hodín.
+List of the apps	Zoznam aplikácií
+Nothing to send	Nič na odoslanie
+Send now	Odoslať teraz
+The factory apps go with every device report (Setup → Software → Device report).	Továrenské aplikácie idú s každou správou o zariadení (Setup → Softvér → Správa o zariadení).
+To	Do
+Try again	Skúsiť znova
+Upload failed	Odosielanie zlyhalo
+Upload finished	Odosielanie dokončené
+Waiting for the internet	Čaká na internet
+already there	už existuje
+in progress	prebieha
+show	zobraziť
+skipped	preskočené
+waiting	čaká

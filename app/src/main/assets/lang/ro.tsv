@@ -641,3 +641,20 @@ Help support this unit	Ajutați suportul pentru această unitate
 Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	Trimiteți dezvoltatorului raportul dispozitivului și aplicațiile de fabrică ale acestei unități (radio, Bluetooth, MCU)? Astfel radioul, Bluetooth-ul și restul pot funcționa mai bine pe această unitate. Nu se trimite nimic personal. Puteți schimba în Setup → Software → Raport dispozitiv.
 Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Trimiteți raportul dispozitivului dezvoltatorului? Astfel radioul, Bluetooth-ul și restul pot funcționa mai bine pe această unitate. Nu se trimite nimic personal.
 Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Trimiteți dezvoltatorului raportul dispozitivului și aplicațiile de fabrică ale acestei unități (radio, Bluetooth, MCU)? Astfel radioul, Bluetooth-ul și restul pot funcționa mai bine pe această unitate. Nu se trimite nimic personal.
+App upload	Trimiterea aplicațiilor
+Factory app upload	Trimiterea aplicațiilor de fabrică
+It tries again by itself, quietly, at most every 6 hours.	Reîncearcă singur, discret, cel mult la 6 ore.
+List of the apps	Lista aplicațiilor
+Nothing to send	Nimic de trimis
+Send now	Trimite acum
+The factory apps go with every device report (Setup → Software → Device report).	Aplicațiile de fabrică merg cu fiecare raport al dispozitivului (Setup → Software → Raport dispozitiv).
+To	În
+Try again	Reîncearcă
+Upload failed	Trimiterea a eșuat
+Upload finished	Trimitere încheiată
+Waiting for the internet	Așteaptă internetul
+already there	există deja
+in progress	în curs
+show	arată
+skipped	omis
+waiting	în așteptare

@@ -641,3 +641,20 @@ Help support this unit	Ayuda a dar soporte a esta unidad
 Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	¿Enviar el informe del dispositivo y las apps de fábrica de esta unidad (radio, Bluetooth, MCU) al desarrollador? Así la radio, el Bluetooth y lo demás pueden funcionar mejor en esta unidad. No se envía nada personal. Puedes cambiarlo en Setup → Software → Informe del dispositivo.
 Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	¿Enviar el informe del dispositivo al desarrollador? Así la radio, el Bluetooth y lo demás pueden funcionar mejor en esta unidad. No se envía nada personal.
 Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	¿Enviar el informe del dispositivo y las apps de fábrica de esta unidad (radio, Bluetooth, MCU) al desarrollador? Así la radio, el Bluetooth y lo demás pueden funcionar mejor en esta unidad. No se envía nada personal.
+App upload	Envío de apps
+Factory app upload	Envío de las apps de fábrica
+It tries again by itself, quietly, at most every 6 hours.	Lo vuelve a intentar solo, en silencio, como mucho cada 6 horas.
+List of the apps	Lista de las apps
+Nothing to send	Nada que enviar
+Send now	Enviar ahora
+The factory apps go with every device report (Setup → Software → Device report).	Las apps de fábrica van con cada informe del dispositivo (Setup → Software → Informe del dispositivo).
+To	A
+Try again	Reintentar
+Upload failed	Envío fallido
+Upload finished	Envío terminado
+Waiting for the internet	Esperando Internet
+already there	ya está
+in progress	en curso
+show	mostrar
+skipped	omitido
+waiting	en espera
