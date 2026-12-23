@@ -56,9 +56,10 @@ public final class ApkUpload {
     public static boolean canSend(Context c) { return token(c) != null; }
 
     /** A new report folder, e.g. reports/2026-12-22_2141_TopWay_TS10_3fa2. */
-    static String newFolder() {
+    /** reports/<date>_<maker_model>_unit-<tag>_<random>: the unit tag is the same for every report of a unit. */
+    static String newFolder(Context c) {
         String when = new java.text.SimpleDateFormat("yyyy-MM-dd_HHmm", java.util.Locale.US).format(new java.util.Date());
-        return "reports/" + when + "_" + clean(Build.MANUFACTURER + "_" + Build.MODEL) + "_"
+        return "reports/" + when + "_" + clean(Build.MANUFACTURER + "_" + Build.MODEL) + "_unit-" + DeviceReport.unitTag(c) + "_"
                 + Integer.toHexString(0x1000 + new java.util.Random().nextInt(0xefff));
     }
 
