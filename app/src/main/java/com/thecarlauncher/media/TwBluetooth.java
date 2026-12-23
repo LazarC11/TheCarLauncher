@@ -238,9 +238,12 @@ public final class TwBluetooth {
             case RETURN_SEARCH:
                 if (m.arg1 == 0) {
                     searching = false;
+                    lastSearch = "ended by the module after "
+                            + (android.os.SystemClock.elapsedRealtime() - searchStarted) / 1000 + " s, " + foundAt.size() + " found";
                     phonesChanged();
                 } else {
                     if (m.arg1 == 1) foundAt.clear();
+                    if (clean(s3) == null) emptyFinds++;
                     if (clean(s3) != null) {
                         foundAt.put(clean(s3), m.arg1);
                         HzbhdService.PhoneListener l = phoneListener;
@@ -348,9 +351,23 @@ public final class TwBluetooth {
         send(GET_PAIR_INFO, 3, 0, 2);
     }
 
+    private volatile long searchStarted;
+    private volatile int emptyFinds;
+    private volatile String lastSearch = "none";
+
+    boolean searching() { return searching; }
+
     void scan(boolean on) {
+        if (on) {
+            foundAt.clear();
+            emptyFinds = 0;
+            searchStarted = android.os.SystemClock.elapsedRealtime();
+            lastSearch = "running";
+        } else if (searching) {
+            lastSearch = "stopped by the launcher after "
+                    + (android.os.SystemClock.elapsedRealtime() - searchStarted) / 1000 + " s, " + foundAt.size() + " found";
+        }
         searching = on;
-        if (on) foundAt.clear();
         send(REQUEST_SEARCH, on ? 255 : 0, 0, 2);
     }
 
@@ -391,6 +408,8 @@ public final class TwBluetooth {
                 + " connected=" + connected + " phone=" + (name != null ? "yes" : "no")
                 + " playing=" + playing() + " song=" + (title != null ? "yes" : "no")
                 + " pos=" + positionMs + "/" + lengthMs + "\n"
+                + "  last search: " + lastSearch + (emptyFinds > 0 ? " (" + emptyFinds + " finds without an address)" : "")
+                + ", paired list: " + paired.size() + "\n"
                 + "  bt messages: " + r + "\n";
     }
 }

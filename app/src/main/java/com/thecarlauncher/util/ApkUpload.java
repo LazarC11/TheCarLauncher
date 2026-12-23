@@ -129,17 +129,30 @@ public final class ApkUpload {
             @Override
             public void run() { Prefs.put(act, P_OFFERED, true); }
         });
+        if (apps) {
+            sh.key(Mib.t(act, "Samo izveštaj", "Report only"), true, new Runnable() {
+                @Override
+                public void run() { sendAfterUpdate(act, false); }
+            });
+        }
         sh.key(Mib.t(act, "Pošalji", "Send"), true, new Runnable() {
             @Override
-            public void run() {
+            public void run() { sendAfterUpdate(act, true); }
+        });
+        sh.show();
+    }
+
+    private static void sendAfterUpdate(final LauncherActivity act, final boolean withApps) {
+        {
+            {
                 Prefs.put(act, P_OFFERED, true);
                 LoadingBanner.start("report-send", Mib.t(act, "Slanje izveštaja o uređaju…", "Sending the device report…"));
-                Compat.sendReportAfterUpdate(act, new Compat.Sent() {
+                Compat.sendReportAfterUpdate(act, withApps, new Compat.Sent() {
                     @Override
                     public void onSent(String url, String savedPath, String error) {
                         LoadingBanner.stop("report-send");
                         // The apps went with it: their page shows what goes where.
-                        if (waiting(act)) act.show(LauncherActivity.UPLOAD, true);
+                        if (withApps && waiting(act)) act.show(LauncherActivity.UPLOAD, true);
                         if (url != null) LoadingBanner.flash("report-sent", Mib.t(act, "Izveštaj o uređaju je poslat programeru.",
                                 "The device report was sent to the developer."), 4000);
                         else if ("offline".equals(error)) LoadingBanner.flash("report-sent", Mib.t(act,
@@ -148,8 +161,7 @@ public final class ApkUpload {
                     }
                 });
             }
-        });
-        sh.show();
+        }
     }
 
     // ---- Progress (shown on the upload page, like Software update) ---------------------------

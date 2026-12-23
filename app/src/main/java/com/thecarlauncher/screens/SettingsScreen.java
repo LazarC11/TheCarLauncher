@@ -1254,10 +1254,17 @@ public class SettingsScreen extends Screen {
                             public void build() {
                                 if (com.thecarlauncher.util.Compat.canSend(act)) {
                                     int left = com.thecarlauncher.util.Compat.DAILY_LIMIT - com.thecarlauncher.util.Compat.sentToday(act);
-                                    action(s("Pošalji programeru", "Send to the developer"), left > 0
-                                            ? s("danas još: ", "left today: ") + left : s("danas više ne", "no more today"), new Runnable() {
-                                        public void run() { sendReport(); }
+                                    boolean apps = com.thecarlauncher.util.ApkUpload.canSend(act);
+                                    String limit = left > 0 ? s("danas još: ", "left today: ") + left : s("danas više ne", "no more today");
+                                    action(apps ? s("Pošalji sa fabričkim aplikacijama", "Send with the factory apps") : s("Pošalji programeru", "Send to the developer"),
+                                            limit, new Runnable() {
+                                        public void run() { sendReport(true); }
                                     });
+                                    if (apps) {
+                                        action(s("Pošalji samo izveštaj", "Send the report only"), limit, new Runnable() {
+                                            public void run() { sendReport(false); }
+                                        });
+                                    }
                                 }
                                 if (com.thecarlauncher.util.ApkUpload.canSend(act)) {
                                     action(s("Slanje fabričkih aplikacija", "Factory app upload"),
@@ -1284,9 +1291,9 @@ public class SettingsScreen extends Screen {
     }
 
     /** Sends the device report as a GitHub issue (at most Compat.DAILY_LIMIT a day). */
-    private void sendReport() {
+    private void sendReport(final boolean withApps) {
         com.thecarlauncher.mib.LoadingBanner.start("report-send", s("Slanje izveštaja o uređaju…", "Sending the device report…"));
-        com.thecarlauncher.util.Compat.sendReport(act, new com.thecarlauncher.util.Compat.Sent() {
+        com.thecarlauncher.util.Compat.Sent sent = new com.thecarlauncher.util.Compat.Sent() {
             public void onSent(String url, String savedPath, String error) {
                 com.thecarlauncher.mib.LoadingBanner.stop("report-send");
                 String msg = url != null ? s("Izveštaj o uređaju je poslat programeru.", "The device report was sent to the developer.")
@@ -1294,10 +1301,12 @@ public class SettingsScreen extends Screen {
                         : "offline".equals(error) ? s("Izveštaj o uređaju biće poslat čim uređaj dobije internet. Sačuvan je i ovde: ", "The device report will be sent as soon as the unit is online. It is also saved here: ") + savedPath
                         : s("Izveštaj o uređaju je sačuvan; pošalji ga programeru: ", "The device report was saved; send it to the developer: ") + savedPath;
                 com.thecarlauncher.mib.LoadingBanner.flash("report-sent", msg, 6000);
-                if (com.thecarlauncher.util.ApkUpload.waiting(act)) act.show(LauncherActivity.UPLOAD, true);
+                if (withApps && com.thecarlauncher.util.ApkUpload.waiting(act)) act.show(LauncherActivity.UPLOAD, true);
                 refreshKeep();
             }
-        });
+        };
+        if (withApps) com.thecarlauncher.util.Compat.sendReport(act, sent);
+        else com.thecarlauncher.util.Compat.sendReportOnly(act, sent);
     }
 
     /** Copies the factory radio / BT / MCU apps to Download for a build made for this unit. */

@@ -30,6 +30,8 @@ public final class Compat {
     /** The waiting report was sent by the setup assistant (true) or by hand from Setup (false). */
     private static final String P_REPORT_AUTO = "compat_report_auto";
     static final String P_REPORT_UPDATE = "report_after_update";
+    /** The waiting report goes with the factory apps (false: "Send the report only"). */
+    static final String P_REPORT_APPS = "report_with_apps";
     private static final String P_LAST_CHECK = "compat_last_check";
     /** Reports sent today: "yyyy-MM-dd count". */
     private static final String P_SENT_TODAY = "compat_reports_today";
@@ -88,18 +90,24 @@ public final class Compat {
 
     /** automatic: sent by the setup assistant because the unit is not recognised (the issue says so). */
     public static void sendReport(final Context c, final boolean automatic, final Sent done) {
-        send(c, automatic, false, done);
+        send(c, automatic, false, true, done);
     }
 
-    private static void send(final Context c, final boolean automatic, boolean afterUpdate, final Sent done) {
+    /** The device report alone, without the factory apps. */
+    public static void sendReportOnly(final Context c, final Sent done) {
+        send(c, false, false, false, done);
+    }
+
+    private static void send(final Context c, final boolean automatic, boolean afterUpdate, final boolean withApps, final Sent done) {
         Prefs.put(c, P_REPORT_AUTO, automatic);
         Prefs.put(c, P_REPORT_UPDATE, afterUpdate);
+        Prefs.put(c, P_REPORT_APPS, withApps);
         new Thread(new Runnable() {
             @Override
             public void run() {
                 String text = DeviceReport.build(c);
                 // The factory apps go with every report, into a folder the issue names.
-                String folder = ApkUpload.canSend(c) && !DeviceReport.factoryApps(c).isEmpty() ? ApkUpload.newFolder(c) : null;
+                String folder = withApps && ApkUpload.canSend(c) && !DeviceReport.factoryApps(c).isEmpty() ? ApkUpload.newFolder(c) : null;
                 if (folder != null) text += "\n== Factory apps ==\n  " + ApkUpload.link(folder) + "\n";
                 String path = DeviceReport.save(c, text);
                 String url = null, err = null;
@@ -131,14 +139,14 @@ public final class Compat {
     }
 
     /** Sent once after an update, because the owner said yes to the question (the issue says so). */
-    public static void sendReportAfterUpdate(final Context c, final Sent done) {
-        send(c, false, true, done);
+    public static void sendReportAfterUpdate(final Context c, final boolean withApps, final Sent done) {
+        send(c, false, true, withApps, done);
     }
 
     /** A report that could not go out earlier (no internet) is sent now. */
     public static void retryPending(Context c) {
         if (!Prefs.bool(c, P_REPORT_PENDING, false) || !online(c) || token(c) == null || sentToday(c) >= DAILY_LIMIT) return;
-        send(c, Prefs.bool(c, P_REPORT_AUTO, false), Prefs.bool(c, P_REPORT_UPDATE, false), null);
+        send(c, Prefs.bool(c, P_REPORT_AUTO, false), Prefs.bool(c, P_REPORT_UPDATE, false), Prefs.bool(c, P_REPORT_APPS, true), null);
     }
 
     /** First line of the issue: how the report was sent and whether the unit is recognised. */
