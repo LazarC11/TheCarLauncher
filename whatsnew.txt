@@ -1,12 +1,8 @@
 [en]
-- New: TopWay units (TS9 / TS10 / TS18, com.tw.* firmware) get their own build, TheCarLauncher_tw.apk. The built-in radio drives the unit's tuner (tune, seek, station name and radio text, local); Bluetooth music plays through the com.tw.bt app. Software update installs it on these units. Needs testing.
-- Device reports now say how they were sent (by the setup assistant or by hand from Setup) and whether the unit is recognised.
-- A device report now brings the unit's factory apps (radio, Bluetooth, MCU) along, so new units can be supported without asking the owner for them. Phone names, hardware addresses and serial numbers are taken out of the report.
-- On the first start after this update, the launcher asks once whether to send the device report.
-- Fixed: on a unit not known yet, MibDroid.apk's setup assistant failed to install the default (QF) build ("not a newer version").
+- Fixed: the factory apps that go with a device report are retried quietly in the background (at most every 6 hours, 5 times) instead of showing a banner every time the unit gets online.
+- The question after an update is shown only once, even when it is closed without an answer.
+- Device reports now say how the last factory app upload went, with the reason when it failed.
 [sr]
-- Novo: TopWay uređaji (TS9 / TS10 / TS18, com.tw.* firmver) dobijaju svoju verziju, TheCarLauncher_tw.apk. Ugrađeni radio upravlja tjunerom uređaja (podešavanje, pretraga, ime stanice i radio tekst, lokalno); Bluetooth muzika ide preko aplikacije com.tw.bt. Ažuriranje softvera je instalira na ovim uređajima. Potrebno testiranje.
-- Izveštaji o uređaju sada navode kako su poslati (asistent za podešavanje ili ručno iz Setup-a) i da li je uređaj prepoznat.
-- Izveštaj o uređaju sada nosi i fabričke aplikacije uređaja (radio, Bluetooth, MCU), da bi se novi uređaji podržali bez traženja od vlasnika. Imena telefona, hardverske adrese i serijski brojevi se uklanjaju iz izveštaja.
-- Pri prvom pokretanju posle ovog ažuriranja launcher jednom pita da li da pošalje izveštaj o uređaju.
-- Ispravljeno: na uređaju koji još nije poznat, asistent za podešavanje u MibDroid.apk nije uspevao da instalira osnovnu (QF) verziju („verzija nije novija”).
+- Ispravljeno: fabričke aplikacije koje idu uz izveštaj o uređaju ponovo se šalju tiho u pozadini (najviše na svakih 6 sati, 5 puta) umesto da se traka pojavi svaki put kada uređaj dobije internet.
+- Pitanje posle ažuriranja prikazuje se samo jednom, čak i kada se zatvori bez odgovora.
+- Izveštaji o uređaju sada navode kako je prošlo poslednje slanje fabričkih aplikacija, sa razlogom ako nije uspelo.

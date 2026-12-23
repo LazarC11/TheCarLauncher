@@ -40,6 +40,10 @@ public final class ApkUpload {
     private static final String P_FOLDER = "apk_upload_folder", P_ISSUE = "apk_upload_issue";
     /** The question after an update was answered (it is asked once). */
     private static final String P_OFFERED = "apk_upload_offered";
+    /** Failed tries of the waiting folder, when the last one was, and GitHub's last answer. */
+    private static final String P_TRIES = "apk_upload_tries", P_LAST_TRY = "apk_upload_last_try", P_LAST_RESULT = "apk_upload_result";
+    private static final int MAX_TRIES = 5;
+    private static final long RETRY_GAP = 6L * 3600 * 1000;
     private static volatile boolean running, offering;
 
     private ApkUpload() {}
@@ -75,7 +79,8 @@ public final class ApkUpload {
         }
         Prefs.put(c, P_FOLDER, folder);
         Prefs.put(c, P_ISSUE, issueUrl == null ? "" : issueUrl);
-        resume(c);
+        Prefs.put(c, P_TRIES, 0);
+        start(c, true);
     }
 
     /**
@@ -98,6 +103,8 @@ public final class ApkUpload {
                     public void run() {
                         offering = false;
                         if (act.isFinishing() || Prefs.bool(act, P_OFFERED, false)) return;
+                        // Asked once: it counts as asked as soon as it shows, whatever happens next.
+                        Prefs.put(act, P_OFFERED, true);
                         showOffer(act, !list.isEmpty(), list.size(), mb);
                     }
                 });
@@ -144,13 +151,28 @@ public final class ApkUpload {
 
     /** Sends a report folder still waiting (online, with an upload key). */
     public static void resume(final Context c) {
+        // Tries again in the background, without banners: at most every 6 hours, 5 times.
+        if (Prefs.integer(c, P_TRIES, 0) >= MAX_TRIES) return;
+        if (System.currentTimeMillis() - Prefs.longVal(c, P_LAST_TRY, 0) < RETRY_GAP) return;
+        start(c, false);
+    }
+
+    /** What the last upload did, for the device report (so a failure shows its reason). */
+    public static String lastResult(Context c) {
+        String r = Prefs.str(c, P_LAST_RESULT, "");
+        int tries = Prefs.integer(c, P_TRIES, 0);
+        return (r.isEmpty() ? "no upload yet" : r) + (tries > 0 ? " (failed tries of the waiting report: " + tries + ")" : "");
+    }
+
+    private static void start(final Context c, final boolean shown) {
         if (running || Prefs.str(c, P_FOLDER, "").isEmpty() || !canSend(c) || !Compat.online(c)) return;
         running = true;
+        Prefs.put(c, P_LAST_TRY, System.currentTimeMillis());
         new Thread(new Runnable() {
             @Override
             public void run() {
                 try {
-                    upload(c.getApplicationContext());
+                    upload(c.getApplicationContext(), shown);
                 } finally {
                     running = false;
                 }
@@ -158,7 +180,7 @@ public final class ApkUpload {
         }, "apk-upload").start();
     }
 
-    private static void upload(Context c) {
+    private static void upload(Context c, boolean shown) {
         String tok = token(c);
         String folder = Prefs.str(c, P_FOLDER, "");
         String issue = Prefs.str(c, P_ISSUE, "");
@@ -174,11 +196,12 @@ public final class ApkUpload {
                 .append("report issue: ").append(issue.isEmpty() ? "not sent as an issue (see report.txt)" : issue)
                 .append("\n\napps:\n");
         int sent = 0, failed = 0, i = 0;
+        String lastError = null;
         long total = 0;
         File tmp = new File(c.getCacheDir(), "apk-upload.zip");
         for (PackageInfo p : apps) {
             i++;
-            LoadingBanner.start("apk-upload", Mib.t(c, "Slanje fabričkih aplikacija…", "Sending the factory apps…") + " "
+            if (shown) LoadingBanner.start("apk-upload", Mib.t(c, "Slanje fabričkih aplikacija…", "Sending the factory apps…") + " "
                     + i + "/" + apps.size());
             String line = "  " + p.packageName + " v" + p.versionName + " (" + versionCode(p) + ")";
             try {
@@ -196,7 +219,8 @@ public final class ApkUpload {
                 index.append(line).append("  ").append(path).append('\n');
             } catch (Exception e) {
                 failed++;
-                index.append(line).append("  failed: ").append(e.getClass().getSimpleName()).append('\n');
+                lastError = e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName();
+                index.append(line).append("  failed: ").append(lastError).append('\n');
             }
         }
         tmp.delete();
@@ -212,12 +236,18 @@ public final class ApkUpload {
             idx.delete();
         } catch (Exception e) {
             ok = false;
+            lastError = e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName();
         }
+        String when = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.US).format(new java.util.Date());
+        Prefs.put(c, P_LAST_RESULT, when + (ok ? " sent (" + sent + " new apps) to " + folder
+                : " failed: " + lastError + " (" + failed + " of " + apps.size() + " apps failed)"));
+        if (!ok) Prefs.put(c, P_TRIES, Prefs.integer(c, P_TRIES, 0) + 1);
         // Only a folder still the latest is cleared (a newer report may have come meanwhile).
         if (ok && folder.equals(Prefs.str(c, P_FOLDER, ""))) {
             Prefs.put(c, P_FOLDER, "");
             report.delete();
         }
+        if (!shown) return;
         LoadingBanner.stop("apk-upload");
         LoadingBanner.flash("apk-upload-done", ok
                 ? Mib.t(c, "Fabričke aplikacije su poslate programeru.", "The factory apps were sent to the developer.") + " (" + sent + ")"
@@ -286,8 +316,9 @@ public final class ApkUpload {
             return null;
         }
         if (code != 200) {
+            String m = errorText(h);
             h.disconnect();
-            throw new java.io.IOException("HTTP " + code);
+            throw new java.io.IOException("HTTP " + code + " " + m);
         }
         InputStream in = h.getInputStream();
         java.io.ByteArrayOutputStream b = new java.io.ByteArrayOutputStream();
@@ -328,7 +359,23 @@ public final class ApkUpload {
         o.close();
         int code = h.getResponseCode();
         h.disconnect();
-        if (code != 200 && code != 201) throw new java.io.IOException("HTTP " + code);
+        if (code != 200 && code != 201) throw new java.io.IOException("HTTP " + code + " " + errorText(h));
+    }
+
+    /** GitHub's error message ("Resource not accessible by personal access token" …). */
+    private static String errorText(HttpURLConnection h) {
+        try {
+            InputStream in = h.getErrorStream();
+            if (in == null) return "";
+            java.io.ByteArrayOutputStream b = new java.io.ByteArrayOutputStream();
+            byte[] buf = new byte[4096];
+            int r;
+            while ((r = in.read(buf)) > 0 && b.size() < 8192) b.write(buf, 0, r);
+            in.close();
+            return new JSONObject(b.toString("UTF-8")).optString("message", "");
+        } catch (Exception e) {
+            return "";
+        }
     }
 
     /** Lets the base64 stream finish without closing the connection under it. */
