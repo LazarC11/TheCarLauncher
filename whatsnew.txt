@@ -1,4 +1,6 @@
 [en]
+- Device reports can be sent without the factory apps: "Send the report only" in Setup → Android system → Device report, and "Report only" in the question after an update.
 - TopWay units: the Bluetooth search for new phones also runs while a phone is connected (like the factory Bluetooth app) and waits until the unit's module has finished, so phones that answer late are listed too.
 [sr]
+- Izveštaj o uređaju može da se pošalje i bez fabričkih aplikacija: „Pošalji samo izveštaj“ u Setup → Android sistem → Izveštaj o uređaju i „Samo izveštaj“ u pitanju posle ažuriranja.
 - TopWay uređaji: traženje novih telefona preko Bluetooth-a radi i dok je telefon povezan (kao u fabričkoj Bluetooth aplikaciji) i čeka da modul uređaja završi, pa se prikazuju i telefoni koji se jave kasnije.
