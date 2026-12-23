@@ -38,7 +38,9 @@ public final class MusicLibrary {
         }
     }
 
-    private static List<Track> sCache;
+    private static volatile List<Track> sCache;
+    /** Raised by invalidate(): a scan that started before it does not keep its (old) result. */
+    private static volatile int generation;
 
     private MusicLibrary() {}
 
@@ -52,19 +54,29 @@ public final class MusicLibrary {
                 || (com.thecarlauncher.util.Storage.needsAllFiles() && com.thecarlauncher.util.Storage.hasAllFiles());
     }
 
-    public static synchronized void invalidate() {
+    /**
+     * Not synchronized: it is called on the main thread (USB stick mounted, permission granted)
+     * and must never wait for a scan of a slow USB stick, or Android reports the launcher as
+     * not responding (seen on TopWay units at first start).
+     */
+    public static void invalidate() {
+        generation++;
         sCache = null;
     }
 
     /** All tracks sorted by title. Blocking: call off the main thread. */
     public static synchronized List<Track> all(Context c) {
-        if (sCache != null) return sCache;
+        List<Track> cached = sCache;
+        if (cached != null) return cached;
         List<Track> out = new ArrayList<>();
         if (!hasPermission(c)) return out;
         com.thecarlauncher.mib.LoadingBanner.start("library", com.thecarlauncher.mib.Mib.t(c,
                 "Čitanje muzike sa USB-a i memorije…", "Reading music from USB and storage…"));
         try {
-            return scanAll(c, out);
+            int g = generation;
+            List<Track> r = scanAll(c, out);
+            if (g == generation) sCache = r;
+            return r;
         } finally {
             com.thecarlauncher.mib.LoadingBanner.stop("library");
         }
@@ -156,14 +168,15 @@ public final class MusicLibrary {
                 return col.compare(a.title, b.title);
             }
         });
-        sCache = out;
         return out;
     }
 
     // ---- USB sticks / SD cards read as folders --------------------------------------------
 
-    private static final java.util.Set<String> indexed = new java.util.HashSet<>();
-    private static final Map<Long, String> paths = new java.util.HashMap<>();
+    // Read by the cover loaders on other threads while a scan fills them: concurrent maps.
+    private static final java.util.Set<String> indexed =
+            java.util.Collections.newSetFromMap(new java.util.concurrent.ConcurrentHashMap<String, Boolean>());
+    private static final Map<Long, String> paths = new java.util.concurrent.ConcurrentHashMap<>();
     private static final java.util.regex.Pattern AUDIO =
             java.util.regex.Pattern.compile("(?i).+\\.(mp3|m4a|aac|flac|ogg|oga|opus|wav|wma|amr|3gp|mka)$");
     private static final java.util.regex.Pattern VIDEO =
@@ -244,7 +257,16 @@ public final class MusicLibrary {
             if (pic != null) return decodeSampled(pic, size);
             if (isVideo(path)) {
                 // Music video: a frame from a few seconds in stands for the cover.
-                Bitmap f = r.getFrameAtTime(8_000_000, android.media.MediaMetadataRetriever.OPTION_CLOSEST_SYNC);
+                // Scaled: a full 4K frame is ~33 MB and runs the launcher out of memory.
+                Bitmap f = Build.VERSION.SDK_INT >= 27
+                        ? r.getScaledFrameAtTime(8_000_000, android.media.MediaMetadataRetriever.OPTION_CLOSEST_SYNC, size, size)
+                        : r.getFrameAtTime(8_000_000, android.media.MediaMetadataRetriever.OPTION_CLOSEST_SYNC);
+                if (f != null && Math.max(f.getWidth(), f.getHeight()) > size * 2) {
+                    float k = (float) size / Math.max(f.getWidth(), f.getHeight());
+                    Bitmap s = Bitmap.createScaledBitmap(f, Math.max(1, (int) (f.getWidth() * k)), Math.max(1, (int) (f.getHeight() * k)), true);
+                    if (s != f) f.recycle();
+                    f = s;
+                }
                 if (f != null) return f;
             }
         } catch (Throwable ignored) {
@@ -259,9 +281,18 @@ public final class MusicLibrary {
             for (String n : new String[]{"cover.jpg", "folder.jpg", "Cover.jpg", "Folder.jpg", "front.jpg", "cover.png"}) {
                 java.io.File f = new java.io.File(dir, n);
                 if (f.isFile()) {
-                    BitmapFactory.Options o = new BitmapFactory.Options();
-                    o.inSampleSize = 2;
-                    return BitmapFactory.decodeFile(f.getPath(), o);
+                    try {
+                        BitmapFactory.Options o = new BitmapFactory.Options();
+                        o.inJustDecodeBounds = true;
+                        BitmapFactory.decodeFile(f.getPath(), o);
+                        int sample = 1;
+                        while (o.outWidth / (sample * 2) >= size) sample *= 2;
+                        o = new BitmapFactory.Options();
+                        o.inSampleSize = sample;
+                        return BitmapFactory.decodeFile(f.getPath(), o);
+                    } catch (Throwable e) {
+                        return null;
+                    }
                 }
             }
         }

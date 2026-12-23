@@ -31,10 +31,108 @@ public final class DeviceReport {
                     + "autokit|easyconn|audio|amp|eq|sound|car|vehicle|launcher|goc|xr8|allwinner|sunxi|hzbhd|nfore).*");
 
     /** Builds the report (blocking: a few seconds; call on a worker thread). */
+    /**
+     * Android's own record of why the launcher last stopped (Android 11+): it also has the closes
+     * the crash log can't see, a freeze ("not responding") with its stack, a native crash, or
+     * the system ending it for memory.
+     */
+    /**
+     * Anonymous tag of this unit: the first 8 hex digits of a one-way hash of its Android ID, so
+     * reports of the same unit can be told apart from those of another unit of the same model
+     * without sending the ID itself. Changes only with a factory reset.
+     */
+    public static String unitTag(Context c) {
+        try {
+            String id = android.provider.Settings.Secure.getString(c.getContentResolver(), android.provider.Settings.Secure.ANDROID_ID);
+            if (id == null || id.isEmpty()) id = Build.FINGERPRINT + Build.HARDWARE;
+            byte[] h = java.security.MessageDigest.getInstance("SHA-256").digest(("mibdroid-unit:" + id).getBytes("UTF-8"));
+            StringBuilder s = new StringBuilder();
+            for (int i = 0; i < 4; i++) s.append(String.format(Locale.US, "%02x", h[i] & 0xff));
+            return s.toString();
+        } catch (Exception e) {
+            return "unknown";
+        }
+    }
+
+    static String exits(Context c) {
+        if (Build.VERSION.SDK_INT < 30) return "";
+        StringBuilder b = new StringBuilder("\n== Why the launcher last closed (Android) ==\n");
+        try {
+            android.app.ActivityManager am = (android.app.ActivityManager) c.getSystemService(Context.ACTIVITY_SERVICE);
+            java.util.List<android.app.ApplicationExitInfo> l = am.getHistoricalProcessExitReasons(null, 0, 10);
+            if (l.isEmpty()) b.append("  nothing recorded\n");
+            java.text.SimpleDateFormat f = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.US);
+            int traces = 0;
+            for (android.app.ApplicationExitInfo e : l) {
+                b.append("  ").append(f.format(new java.util.Date(e.getTimestamp()))).append("  ")
+                        .append(exitReason(e.getReason())).append("  status=").append(e.getStatus())
+                        .append("  importance=").append(e.getImportance())
+                        .append("  pss=").append(e.getPss() / 1024).append("MB");
+                if (e.getDescription() != null) b.append("  ").append(e.getDescription());
+                b.append('\n');
+                if (traces < 2 && (e.getReason() == android.app.ApplicationExitInfo.REASON_ANR
+                        || e.getReason() == android.app.ApplicationExitInfo.REASON_CRASH_NATIVE)) {
+                    traces++;
+                    String t = trace(e);
+                    if (t != null) b.append(t);
+                }
+            }
+        } catch (Throwable e) {
+            b.append("  not readable: ").append(e).append('\n');
+        }
+        return b.toString();
+    }
+
+    private static String exitReason(int r) {
+        switch (r) {
+            case 1: return "exited by itself";
+            case 2: return "killed (signal)";
+            case 3: return "LOW MEMORY";
+            case 4: return "CRASH (Java)";
+            case 5: return "CRASH (native)";
+            case 6: return "NOT RESPONDING (ANR)";
+            case 7: return "start-up failed";
+            case 8: return "permission change";
+            case 9: return "too many resources";
+            case 10: return "closed by the user";
+            case 11: return "stopped by the user";
+            case 12: return "dependency died";
+            case 13: return "other";
+            case 14: return "frozen";
+            default: return "unknown (" + r + ")";
+        }
+    }
+
+    /** The main thread of a freeze's trace (or the top of a native crash's), kept short. */
+    private static String trace(android.app.ApplicationExitInfo e) {
+        try {
+            java.io.InputStream in = e.getTraceInputStream();
+            if (in == null) return null;
+            java.io.BufferedReader rd = new java.io.BufferedReader(new java.io.InputStreamReader(in, "UTF-8"));
+            StringBuilder out = new StringBuilder();
+            String line;
+            boolean main = e.getReason() != android.app.ApplicationExitInfo.REASON_ANR;
+            int n = 0;
+            while ((line = rd.readLine()) != null && n < 45) {
+                if (!main && line.startsWith("\"main\"")) main = true;
+                else if (main && e.getReason() == android.app.ApplicationExitInfo.REASON_ANR && line.isEmpty() && n > 0) break;
+                if (main) {
+                    out.append("    ").append(line).append('\n');
+                    n++;
+                }
+            }
+            rd.close();
+            return out.length() == 0 ? null : out.toString();
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
     public static String build(Context c) {
         StringBuilder r = new StringBuilder();
         r.append("MibDroid device report  ").append(new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US).format(new Date())).append('\n');
-        r.append("launcher ").append(Updater.installedName(c)).append(" (").append(Updater.installedCode(c)).append(")\n\n");
+        r.append("launcher ").append(Updater.installedName(c)).append(" (").append(Updater.installedCode(c)).append(")\n");
+        r.append("unit tag ").append(unitTag(c)).append("  (the same on every report of this unit)\n\n");
 
         r.append("== Build ==\n");
         r.append("manufacturer=").append(Build.MANUFACTURER).append(" brand=").append(Build.BRAND).append(" model=").append(Build.MODEL)
@@ -157,6 +255,7 @@ public final class DeviceReport {
         r.append("\n== Factory app upload ==\n  ").append(ApkUpload.lastResult(c)).append('\n');
         String crashes = CrashLog.read(c);
         r.append("\n== Launcher crashes ==\n").append(crashes == null ? "  none\n" : crashes);
+        r.append(exits(c));
         return scrub(r.toString());
     }
 

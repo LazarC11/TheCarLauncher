@@ -99,7 +99,7 @@ public final class Compat {
             public void run() {
                 String text = DeviceReport.build(c);
                 // The factory apps go with every report, into a folder the issue names.
-                String folder = ApkUpload.canSend(c) && !DeviceReport.factoryApps(c).isEmpty() ? ApkUpload.newFolder() : null;
+                String folder = ApkUpload.canSend(c) && !DeviceReport.factoryApps(c).isEmpty() ? ApkUpload.newFolder(c) : null;
                 if (folder != null) text += "\n== Factory apps ==\n  " + ApkUpload.link(folder) + "\n";
                 String path = DeviceReport.save(c, text);
                 String url = null, err = null;
@@ -160,15 +160,15 @@ public final class Compat {
         }
     }
 
-    static String unitTitle() {
+    static String unitTitle(Context c) {
         return "Unit report: " + Build.MANUFACTURER + " " + Build.MODEL + " (" + Build.HARDWARE + ", Android "
-                + Build.VERSION.RELEASE + ")";
+                + Build.VERSION.RELEASE + ") [unit " + DeviceReport.unitTag(c) + "]";
     }
 
     private static String postIssue(Context c, String report) throws Exception {
         String body = report.length() > 60000 ? report.substring(0, 60000) + "\n…(cut)" : report;
         JSONObject o = new JSONObject();
-        o.put("title", unitTitle());
+        o.put("title", unitTitle(c));
         o.put("body", reportHeader(c) + "\n\n```\n" + body + "\n```");
         HttpURLConnection h = (HttpURLConnection) new URL("https://api.github.com/repos/" + Updater.REPO + "/issues").openConnection();
         h.setRequestMethod("POST");

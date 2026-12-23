@@ -63,8 +63,20 @@ public final class TwService implements UnitBackend {
         }
     }
 
+    /** The unit's Bluetooth module, or null when the unit uses Android's Bluetooth. */
+    private final TwBluetooth bt;
+
+    /** True when the phone link runs in the unit's own Bluetooth module (not Android's). */
+    public static boolean ownBluetooth() { return present() && TwBluetooth.used(); }
+
+    public boolean hasOwnBluetooth() { return bt != null; }
+
+    /** The unit's Bluetooth module, for the devices page (null with Android's Bluetooth). */
+    public TwBluetooth module() { return bt; }
+
     private TwService(Context c) {
         app = c;
+        bt = TwBluetooth.used() ? new TwBluetooth() : null;
         HandlerThread t = new HandlerThread("tw-mcu");
         t.start();
         worker = new Handler(t.getLooper());
@@ -272,43 +284,43 @@ public final class TwService implements UnitBackend {
     public int[] radioStations() { return null; }
 
     @Override
-    public void enterBluetooth() {}
+    public void enterBluetooth() { if (bt != null) bt.enter(); }
 
     @Override
-    public void exitBluetooth() {}
+    public void exitBluetooth() { if (bt != null) bt.exit(); }
 
     @Override
-    public String[] btSong() { return null; }
+    public String[] btSong() { return bt != null ? bt.song() : null; }
 
     @Override
-    public int btPlaying() { return -1; }
+    public int btPlaying() { return bt != null ? bt.playing() : -1; }
 
     @Override
-    public long btDurationMs() { return 0; }
+    public long btDurationMs() { return bt != null ? bt.lengthMs() : 0; }
 
     @Override
-    public long btPositionMs() { return -1; }
+    public long btPositionMs() { return bt != null ? bt.positionMs() : -1; }
 
     @Override
-    public void btPlayPause() {}
+    public void btPlayPause() { if (bt != null) bt.playPause(); }
 
     @Override
-    public void btPlay() {}
+    public void btPlay() { if (bt != null) bt.play(); }
 
     @Override
-    public void btNext() {}
+    public void btNext() { if (bt != null) bt.next(); }
 
     @Override
-    public void btPrevious() {}
+    public void btPrevious() { if (bt != null) bt.previous(); }
 
     @Override
     public void btPowerOn() {}
 
     @Override
-    public void btConnect(String address, String name) {}
+    public void btConnect(String address, String name) { if (bt != null) bt.connect(address); }
 
     @Override
-    public String[] btPhone() { return null; }
+    public String[] btPhone() { return bt != null ? bt.phone() : null; }
 
     @Override
     public String appOnTop() { return null; }
@@ -329,6 +341,7 @@ public final class TwService implements UnitBackend {
         return "  freq=" + freq + " band=" + band + " flags=0x" + Integer.toHexString(flags) + " radioOn=" + radioOn
                 + " source=" + source + " ps=" + ps + (error != null ? " (" + error + ")" : "") + "\n"
                 + "  presets=" + java.util.Arrays.toString(presets) + "\n"
-                + "  messages: " + r + "\n";
+                + "  messages: " + r + "\n"
+                + (bt != null ? bt.describe() : "  bluetooth: Android's (persist.tw.bt.module=0)\n");
     }
 }

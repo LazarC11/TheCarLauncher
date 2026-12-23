@@ -1,6 +1,10 @@
 [en]
-- The releases page now shows only MibDroid.apk; the builds for each unit are downloaded from their own place by Software update.
-- App upload page (from 4.20.1): the device report and each factory app with its own progress bar and where it goes (Setup → Android system → Device report).
+- TopWay units: Bluetooth music works like on QF units: the song, artist, length and position, play / pause / next / previous and the connected phone come straight from the unit's Bluetooth module, without opening the factory Bluetooth app. Phones are searched, paired, connected and disconnected on MibDroid's Bluetooth devices page.
+- Fixed freezes and closes on some units (TopWay) at first start and while reading music and videos from USB and storage.
+- Video covers and folder pictures are read at a small size, so large files no longer run the launcher out of memory.
+- Device reports carry an anonymous unit tag (the same on every report of a unit) and Android's record of why the launcher last closed.
 [sr]
-- Stranica izdanja sada prikazuje samo MibDroid.apk; verzije za svaki uređaj Ažuriranje softvera preuzima sa njihovog posebnog mesta.
-- Stranica Slanje aplikacija (od 4.20.1): izveštaj o uređaju i svaka fabrička aplikacija sa svojom trakom napretka i odredištem.
+- TopWay uređaji: Bluetooth muzika radi kao na QF uređajima: pesma, izvođač, trajanje i pozicija, pusti / pauza / sledeća / prethodna i povezani telefon dolaze direktno iz Bluetooth modula uređaja, bez otvaranja fabričke Bluetooth aplikacije. Telefoni se traže, uparuju, povezuju i odspajaju na MibDroid stranici Bluetooth uređaja.
+- Ispravljena zamrzavanja i zatvaranja na nekim uređajima (TopWay) pri prvom pokretanju i pri čitanju muzike i videa sa USB-a i memorije.
+- Omoti videa i slike fascikli čitaju se u maloj veličini, pa veliki fajlovi više ne troše svu memoriju pokretača.
+- Izveštaji o uređaju nose anonimnu oznaku uređaja (istu na svakom izveštaju tog uređaja) i Androidov zapis zašto se pokretač poslednji put zatvorio.
