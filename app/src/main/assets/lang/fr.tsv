@@ -647,7 +647,7 @@ It tries again by itself, quietly, at most every 6 hours.	Il réessaie seul, dis
 List of the apps	Liste des applications
 Nothing to send	Rien à envoyer
 Send now	Envoyer maintenant
-The factory apps go with every device report (Setup → Software → Device report).	Les applications d'usine accompagnent chaque rapport de l'appareil (Setup → Logiciel → Rapport de l'appareil).
+The factory apps go with every device report (Setup → Android system → Device report).	Les applications d'usine accompagnent chaque rapport de l'appareil (Setup → Android → Rapport de l'appareil).
 To	Vers
 Try again	Réessayer
 Upload failed	Échec de l'envoi

@@ -647,7 +647,7 @@ It tries again by itself, quietly, at most every 6 hours.	Den försöker själv 
 List of the apps	Lista över appar
 Nothing to send	Inget att skicka
 Send now	Skicka nu
-The factory apps go with every device report (Setup → Software → Device report).	Fabriksapparna följer med varje enhetsrapport (Setup → Programvara → Enhetsrapport).
+The factory apps go with every device report (Setup → Android system → Device report).	Fabriksapparna följer med varje enhetsrapport (Setup → Android → Enhetsrapport).
 To	Till
 Try again	Försök igen
 Upload failed	Uppladdningen misslyckades

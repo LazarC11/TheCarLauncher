@@ -647,7 +647,7 @@ It tries again by itself, quietly, at most every 6 hours.	Reîncearcă singur, d
 List of the apps	Lista aplicațiilor
 Nothing to send	Nimic de trimis
 Send now	Trimite acum
-The factory apps go with every device report (Setup → Software → Device report).	Aplicațiile de fabrică merg cu fiecare raport al dispozitivului (Setup → Software → Raport dispozitiv).
+The factory apps go with every device report (Setup → Android system → Device report).	Aplicațiile de fabrică merg cu fiecare raport al dispozitivului (Setup → Android → Raport dispozitiv).
 To	În
 Try again	Reîncearcă
 Upload failed	Trimiterea a eșuat

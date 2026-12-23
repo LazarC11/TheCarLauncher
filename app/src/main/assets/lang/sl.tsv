@@ -647,7 +647,7 @@ It tries again by itself, quietly, at most every 6 hours.	Sam bo poskusil znova,
 List of the apps	Seznam aplikacij
 Nothing to send	Ničesar za pošiljanje
 Send now	Pošlji zdaj
-The factory apps go with every device report (Setup → Software → Device report).	Tovarniške aplikacije gredo z vsakim poročilom o napravi (Setup → Programska oprema → Poročilo o napravi).
+The factory apps go with every device report (Setup → Android system → Device report).	Tovarniške aplikacije gredo z vsakim poročilom o napravi (Setup → Android → Poročilo o napravi).
 To	V
 Try again	Poskusi znova
 Upload failed	Pošiljanje ni uspelo

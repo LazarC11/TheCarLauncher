@@ -647,7 +647,7 @@ It tries again by itself, quietly, at most every 6 hours.	Tā pati mēģinās v�
 List of the apps	Lietotņu saraksts
 Nothing to send	Nav ko sūtīt
 Send now	Sūtīt tagad
-The factory apps go with every device report (Setup → Software → Device report).	Rūpnīcas lietotnes tiek sūtītas ar katru ierīces atskaiti (Setup → Programmatūra → Ierīces atskaite).
+The factory apps go with every device report (Setup → Android system → Device report).	Rūpnīcas lietotnes tiek sūtītas ar katru ierīces atskaiti (Setup → Android → Ierīces atskaite).
 To	Uz
 Try again	Mēģināt vēlreiz
 Upload failed	Sūtīšana neizdevās

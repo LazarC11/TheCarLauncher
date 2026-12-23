@@ -118,8 +118,8 @@ public class UploadScreen extends Screen implements ApkUpload.Watcher {
         list.addView(top);
 
         if (items.isEmpty()) {
-            note(s("Fabričke aplikacije idu uz svaki izveštaj o uređaju (Setup → Softver → Izveštaj o uređaju).",
-                    "The factory apps go with every device report (Setup → Software → Device report)."));
+            note(s("Fabričke aplikacije idu uz svaki izveštaj o uređaju (Setup → Android sistem → Izveštaj o uređaju).",
+                    "The factory apps go with every device report (Setup → Android system → Device report)."));
             note(com.thecarlauncher.util.ApkUpload.lastResult(act));
             if (waiting) key(s("Pošalji sada", "Send now"), new Runnable() {
                 public void run() { ApkUpload.retryNow(act); render(); }

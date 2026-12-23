@@ -693,7 +693,7 @@ It tries again by itself, quietly, at most every 6 hours.	Spróbuje ponownie sam
 List of the apps	Lista aplikacji
 Nothing to send	Nic do wysłania
 Send now	Wyślij teraz
-The factory apps go with every device report (Setup → Software → Device report).	Aplikacje fabryczne idą z każdym raportem urządzenia (Setup → Oprogramowanie → Raport urządzenia).
+The factory apps go with every device report (Setup → Android system → Device report).	Aplikacje fabryczne idą z każdym raportem urządzenia (Setup → Android → Raport urządzenia).
 To	Do
 Try again	Spróbuj ponownie
 Upload failed	Wysyłanie nie powiodło się

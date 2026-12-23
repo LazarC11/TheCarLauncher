@@ -647,7 +647,7 @@ It tries again by itself, quietly, at most every 6 hours.	Het probeert het zelf 
 List of the apps	Lijst van de apps
 Nothing to send	Niets te verzenden
 Send now	Nu verzenden
-The factory apps go with every device report (Setup → Software → Device report).	De fabrieksapps gaan mee met elk apparaatrapport (Setup → Software → Apparaatrapport).
+The factory apps go with every device report (Setup → Android system → Device report).	De fabrieksapps gaan mee met elk apparaatrapport (Setup → Android → Apparaatrapport).
 To	Naar
 Try again	Opnieuw proberen
 Upload failed	Upload mislukt

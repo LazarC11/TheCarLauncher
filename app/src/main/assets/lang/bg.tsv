@@ -647,7 +647,7 @@ It tries again by itself, quietly, at most every 6 hours.	Ще опита отн
 List of the apps	Списък на приложенията
 Nothing to send	Няма нищо за изпращане
 Send now	Изпрати сега
-The factory apps go with every device report (Setup → Software → Device report).	Фабричните приложения вървят с всеки отчет за устройството (Setup → Софтуер → Отчет за устройството).
+The factory apps go with every device report (Setup → Android system → Device report).	Фабричните приложения вървят с всеки отчет за устройството (Setup → Android → Отчет за устройството).
 To	В
 Try again	Опитай отново
 Upload failed	Изпращането не успя

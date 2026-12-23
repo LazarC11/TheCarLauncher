@@ -693,7 +693,7 @@ It tries again by itself, quietly, at most every 6 hours.	Kendisi sessizce yenid
 List of the apps	Uygulama listesi
 Nothing to send	Gönderilecek bir şey yok
 Send now	Şimdi gönder
-The factory apps go with every device report (Setup → Software → Device report).	Fabrika uygulamaları her cihaz raporuyla gider (Setup → Yazılım → Cihaz raporu).
+The factory apps go with every device report (Setup → Android system → Device report).	Fabrika uygulamaları her cihaz raporuyla gider (Setup → Android → Cihaz raporu).
 To	Hedef
 Try again	Yeniden dene
 Upload failed	Gönderim başarısız

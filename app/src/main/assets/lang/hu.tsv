@@ -647,7 +647,7 @@ It tries again by itself, quietly, at most every 6 hours.	Magától újrapróbá
 List of the apps	Az alkalmazások listája
 Nothing to send	Nincs mit küldeni
 Send now	Küldés most
-The factory apps go with every device report (Setup → Software → Device report).	A gyári alkalmazások minden eszközjelentéssel mennek (Setup → Szoftver → Eszközjelentés).
+The factory apps go with every device report (Setup → Android system → Device report).	A gyári alkalmazások minden eszközjelentéssel mennek (Setup → Android → Eszközjelentés).
 To	Ide
 Try again	Újra
 Upload failed	A küldés nem sikerült
