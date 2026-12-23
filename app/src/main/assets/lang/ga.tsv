@@ -647,7 +647,7 @@ It tries again by itself, quietly, at most every 6 hours.	Déanfaidh sé iarrach
 List of the apps	Liosta na n-aipeanna
 Nothing to send	Faic le seoladh
 Send now	Seol anois
-The factory apps go with every device report (Setup → Software → Device report).	Téann na haipeanna monarchan le gach tuairisc gléis (Setup → Bogearraí → Tuairisc gléis).
+The factory apps go with every device report (Setup → Android system → Device report).	Téann na haipeanna monarchan le gach tuairisc gléis (Setup → Android → Tuairisc gléis).
 To	Chuig
 Try again	Bain triail eile as
 Upload failed	Theip ar an uaslódáil

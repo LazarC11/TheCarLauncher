@@ -647,7 +647,7 @@ It tries again by itself, quietly, at most every 6 hours.	Volta a tentar sozinho
 List of the apps	Lista das apps
 Nothing to send	Nada para enviar
 Send now	Enviar agora
-The factory apps go with every device report (Setup → Software → Device report).	As apps de fábrica vão com cada relatório do dispositivo (Setup → Software → Relatório do dispositivo).
+The factory apps go with every device report (Setup → Android system → Device report).	As apps de fábrica vão com cada relatório do dispositivo (Setup → Android → Relatório do dispositivo).
 To	Para
 Try again	Tentar novamente
 Upload failed	Envio falhou

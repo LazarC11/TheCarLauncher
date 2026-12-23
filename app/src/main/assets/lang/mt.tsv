@@ -647,7 +647,7 @@ It tries again by itself, quietly, at most every 6 hours.	Jerġa' jipprova waħd
 List of the apps	Lista tal-apps
 Nothing to send	Xejn x'jintbagħat
 Send now	Ibgħat issa
-The factory apps go with every device report (Setup → Software → Device report).	L-apps tal-fabbrika jmorru ma' kull rapport tal-apparat (Setup → Softwer → Rapport tal-apparat).
+The factory apps go with every device report (Setup → Android system → Device report).	L-apps tal-fabbrika jmorru ma' kull rapport tal-apparat (Setup → Android → Rapport tal-apparat).
 To	Lejn
 Try again	Erġa' pprova
 Upload failed	It-tlugħ ma rnexxiex

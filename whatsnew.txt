@@ -1,12 +1,6 @@
 [en]
-- New App upload page, laid out like Software update: the device report and each factory app with its own progress bar, and where it goes. It opens after sending a device report and from Setup → Software → Device report.
-- The report goes up first and the apps from the smallest; an upload cut short (unit switched off) carries on at the next start.
-- Retries after a failure are quiet (no banner), at most every 6 hours and 5 times.
-- The question after an update is shown only once, even when it is closed without an answer.
-- Device reports say how the last factory app upload went, with the reason when it failed.
+- The releases page now shows only MibDroid.apk; the builds for each unit are downloaded from their own place by Software update.
+- App upload page (from 4.20.1): the device report and each factory app with its own progress bar and where it goes (Setup → Android system → Device report).
 [sr]
-- Nova stranica Slanje aplikacija, kao Ažuriranje softvera: izveštaj o uređaju i svaka fabrička aplikacija sa svojom trakom napretka i odredištem. Otvara se posle slanja izveštaja o uređaju i iz Setup → Softver → Izveštaj o uređaju.
-- Izveštaj ide prvi, a aplikacije od najmanje; prekinuto slanje (isključen uređaj) nastavlja se pri sledećem pokretanju.
-- Ponovni pokušaji posle greške su tihi (bez trake), najviše na svakih 6 sati i 5 puta.
-- Pitanje posle ažuriranja prikazuje se samo jednom, čak i kada se zatvori bez odgovora.
-- Izveštaji o uređaju navode kako je prošlo poslednje slanje fabričkih aplikacija, sa razlogom ako nije uspelo.
+- Stranica izdanja sada prikazuje samo MibDroid.apk; verzije za svaki uređaj Ažuriranje softvera preuzima sa njihovog posebnog mesta.
+- Stranica Slanje aplikacija (od 4.20.1): izveštaj o uređaju i svaka fabrička aplikacija sa svojom trakom napretka i odredištem.

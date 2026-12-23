@@ -647,7 +647,7 @@ It tries again by itself, quietly, at most every 6 hours.	Θα ξαναδοκι�
 List of the apps	Λίστα εφαρμογών
 Nothing to send	Τίποτα για αποστολή
 Send now	Αποστολή τώρα
-The factory apps go with every device report (Setup → Software → Device report).	Οι εργοστασιακές εφαρμογές πηγαίνουν με κάθε αναφορά συσκευής (Setup → Λογισμικό → Αναφορά συσκευής).
+The factory apps go with every device report (Setup → Android system → Device report).	Οι εργοστασιακές εφαρμογές πηγαίνουν με κάθε αναφορά συσκευής (Setup → Android → Αναφορά συσκευής).
 To	Σε
 Try again	Δοκιμάστε ξανά
 Upload failed	Η αποστολή απέτυχε

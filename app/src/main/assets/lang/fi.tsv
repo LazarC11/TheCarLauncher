@@ -647,7 +647,7 @@ It tries again by itself, quietly, at most every 6 hours.	Se yrittää itse uude
 List of the apps	Sovellusluettelo
 Nothing to send	Ei mitään lähetettävää
 Send now	Lähetä nyt
-The factory apps go with every device report (Setup → Software → Device report).	Tehdassovellukset lähtevät jokaisen laiteraportin mukana (Setup → Ohjelmisto → Laiteraportti).
+The factory apps go with every device report (Setup → Android system → Device report).	Tehdassovellukset lähtevät jokaisen laiteraportin mukana (Setup → Android → Laiteraportti).
 To	Kohde
 Try again	Yritä uudelleen
 Upload failed	Lähetys epäonnistui

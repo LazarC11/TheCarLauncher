@@ -647,7 +647,7 @@ It tries again by itself, quietly, at most every 6 hours.	Zkusí to znovu sám, 
 List of the apps	Seznam aplikací
 Nothing to send	Nic k odeslání
 Send now	Odeslat nyní
-The factory apps go with every device report (Setup → Software → Device report).	Tovární aplikace jdou s každou zprávou o zařízení (Setup → Software → Zpráva o zařízení).
+The factory apps go with every device report (Setup → Android system → Device report).	Tovární aplikace jdou s každou zprávou o zařízení (Setup → Android → Zpráva o zařízení).
 To	Do
 Try again	Zkusit znovu
 Upload failed	Odeslání selhalo

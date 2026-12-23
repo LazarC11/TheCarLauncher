@@ -38,6 +38,27 @@ import java.util.regex.Pattern;
  */
 public final class Updater {
     public static final String REPO = "LazarC11/TheCarLauncher";
+    /**
+     * Since 4.21.0 a release shows only MibDroid.apk; the unit builds, units.json and the Magisk zip
+     * are in the "builds" branch, one folder per release tag. Such a release says so in its text.
+     */
+    static final String BUILDS = "https://raw.githubusercontent.com/" + REPO + "/builds/";
+    private static final String BUILDS_MARK = "unitBuilds: builds";
+
+    /** A file of the release: from its assets, else from its folder in the builds branch (or null). */
+    private static String fileUrl(JSONObject release, String name) {
+        JSONArray assets = release.optJSONArray("assets");
+        if (assets != null) {
+            for (int i = 0; i < assets.length(); i++) {
+                JSONObject a = assets.optJSONObject(i);
+                if (a != null && a.optString("name").equals(name)) return a.optString("browser_download_url");
+            }
+        }
+        if (release.optString("body", "").contains(BUILDS_MARK) && release.optString("tag_name").length() > 0) {
+            return BUILDS + release.optString("tag_name") + "/" + name;
+        }
+        return null;
+    }
     public static final String P_AUTO = "update_auto_check", P_BETA = "update_test_builds", P_LAST = "update_last_check";
     private static final String ACTION_DONE = "com.thecarlauncher.UPDATE_INSTALLED";
 
@@ -239,17 +260,14 @@ public final class Updater {
     /** units.json from the newest release that has one (best effort: the launcher's own rules stay otherwise). */
     private static void fetchRules(Context c, JSONArray releases) {
         for (int i = 0; i < releases.length(); i++) {
-            JSONArray assets = releases.optJSONObject(i) == null ? null : releases.optJSONObject(i).optJSONArray("assets");
-            if (assets == null) continue;
-            for (int k = 0; k < assets.length(); k++) {
-                JSONObject a = assets.optJSONObject(k);
-                if (a == null || !"units.json".equals(a.optString("name"))) continue;
-                try {
-                    UnitKind.offerRules(c, new String(get(a.optString("browser_download_url")), "UTF-8"));
-                } catch (Exception ignored) {
-                }
-                return;
+            JSONObject r = releases.optJSONObject(i);
+            String url = r == null ? null : fileUrl(r, "units.json");
+            if (url == null) continue;
+            try {
+                UnitKind.offerRules(c, new String(get(url), "UTF-8"));
+            } catch (Exception ignored) {
             }
+            return;
         }
     }
 
@@ -258,17 +276,7 @@ public final class Updater {
 
     /** A release, with the APK built for this unit ("TheCarLauncher_hzbhd.apk" …; the asset names keep the old name so every version finds them); null without one. */
     private static Release parse(JSONObject o, String wantAsset) {
-        String apk = null;
-        JSONArray assets = o.optJSONArray("assets");
-        if (assets != null) {
-            for (int i = 0; i < assets.length(); i++) {
-                JSONObject a = assets.optJSONObject(i);
-                if (a != null && a.optString("name").equals(wantAsset)) {
-                    apk = a.optString("browser_download_url");
-                    break;
-                }
-            }
-        }
+        String apk = wantAsset == null ? null : fileUrl(o, wantAsset);
         if (apk == null || apk.isEmpty()) return null;
         String body = o.optString("body", "");
         Matcher m = CODE.matcher(body);

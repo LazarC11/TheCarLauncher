@@ -647,7 +647,7 @@ It tries again by itself, quietly, at most every 6 hours.	Es versucht es selbst 
 List of the apps	Liste der Apps
 Nothing to send	Nichts zu senden
 Send now	Jetzt senden
-The factory apps go with every device report (Setup → Software → Device report).	Die Werks-Apps gehen mit jedem Gerätebericht mit (Setup → Software → Gerätebericht).
+The factory apps go with every device report (Setup → Android system → Device report).	Die Werks-Apps gehen mit jedem Gerätebericht mit (Setup → Android → Gerätebericht).
 To	Nach
 Try again	Erneut versuchen
 Upload failed	Upload fehlgeschlagen
