@@ -18,14 +18,20 @@ import java.lang.reflect.Method;
  * 20 REQUEST_AV_PLAY (0 play / pause, 2 next, 3 previous), 21 RETURN_AV_PLAY (arg1 != 0: playing),
  * 55 RETURN_ID3 (obj3 title, obj4 "artist-#album"), 71 RETURN_MS (arg1 position ms, arg2 length
  * ms). 40465,192,8 makes Bluetooth the unit's audio source (136: leaves it).
+ * Phones: 28,255 starts the search and 28,0 stops it; 29 RETURN_SEARCH lists what it finds
+ * (arg1 0: done, 1..n: place in the list; obj3 address, obj4 name) and 28,n connects (and
+ * pairs) the n-th found phone. The paired list comes as 4 with arg1 1..n (1 starts a new list),
+ * after 3,3; 6,1,address connects a paired phone and 6,0 disconnects; 30 asks the unit's own
+ * name (31 RETURN_NAME). The factory app can only clear the whole paired list (5), not one phone.
  * Units with persist.tw.bt.module=0 use Android's Bluetooth instead (the stock app does the same).
  */
-final class TwBluetooth {
+public final class TwBluetooth {
     private static final String CLS = "android.tw.john.TWUtil";
     private static final short[] IDS = {262, 267, 274, 513, 515, 769, 1296, (short) 40456, (short) 40477};
     private static final int GET_PAIR_INFO = 3, RETURN_PAIR_INFO = 4, RETURN_HFP = 7, GET_HFP_INFO = 8,
             RETURN_HFP_INFO = 9, GET_AV_INFO = 16, REQUEST_AV_PLAY = 20, RETURN_AV_PLAY = 21,
-            RETURN_ID3 = 55, RETURN_MS = 71, MSG_ACTIVITY = 40465;
+            RETURN_ID3 = 55, RETURN_MS = 71, MSG_ACTIVITY = 40465,
+            REQUEST_HFP = 6, REQUEST_SEARCH = 28, RETURN_SEARCH = 29, REQUEST_NAME = 30, RETURN_NAME = 31;
     private static final long GAP_MS = 60;
 
     private final Handler worker;
@@ -34,7 +40,7 @@ final class TwBluetooth {
         public void handleMessage(Message m) { onMessage(m); }
     };
     private Object tw;
-    private Method write1, write2, write3;
+    private Method write1, write2, write3, write5;
     private String error = "not connected yet";
     private long lastOpenTry, nextAt;
 
@@ -42,6 +48,11 @@ final class TwBluetooth {
     private volatile String title, artist, album, address, name;
     private volatile long positionMs = -1, lengthMs, positionAt;
     private final java.util.Map<Integer, String> raw = new java.util.TreeMap<>();
+    /** The module's paired list and the search's finds (address as the module writes it → name). */
+    private final java.util.LinkedHashMap<String, String> paired = new java.util.LinkedHashMap<>();
+    private final java.util.LinkedHashMap<String, Integer> foundAt = new java.util.LinkedHashMap<>();
+    private volatile String localName;
+    private volatile HzbhdService.PhoneListener phoneListener;
 
     /** True when this unit's phone link runs in the TWUtil module (not in Android's Bluetooth). */
     static boolean used() {
@@ -87,12 +98,18 @@ final class TwBluetooth {
             write1 = k.getMethod("write", int.class);
             write2 = k.getMethod("write", int.class, int.class);
             write3 = k.getMethod("write", int.class, int.class, int.class);
+            try {
+                write5 = k.getMethod("write", int.class, int.class, int.class, Object.class, Object.class);
+            } catch (NoSuchMethodException e) {
+                write5 = null;
+            }
             tw = o;
             error = r instanceof Integer && (Integer) r != 0 ? "open() returned " + r : null;
             // Ask the module what it knows: the phone, the call link, the music.
             send(GET_HFP_INFO, -1, 0, 1);
             send(GET_PAIR_INFO, 2, 0, 2);
             send(GET_AV_INFO, -1, 0, 1);
+            send(REQUEST_NAME, -1, 0, 1);
             return true;
         } catch (Throwable t) {
             Throwable c = t instanceof java.lang.reflect.InvocationTargetException && t.getCause() != null ? t.getCause() : t;
@@ -124,6 +141,33 @@ final class TwBluetooth {
                     if (argc >= 3) m3.invoke(o, what, a1, a2);
                     else if (argc == 2) m2.invoke(o, what, a1);
                     else m1.invoke(o, what);
+                } catch (Throwable t) {
+                    synchronized (TwBluetooth.this) {
+                        error = "write " + what + ": " + t.getClass().getSimpleName();
+                        tw = null;
+                    }
+                }
+            }
+        }, nextAt);
+    }
+
+    /** what, a1, 0, text (the module's address commands). */
+    private synchronized void sendText(final int what, final int a1, final String text) {
+        long now = android.os.SystemClock.uptimeMillis();
+        nextAt = Math.max(now, nextAt + GAP_MS);
+        worker.postAtTime(new Runnable() {
+            @Override
+            public void run() {
+                Object o;
+                Method m5;
+                synchronized (TwBluetooth.this) {
+                    if (tw == null && !open()) return;
+                    o = tw;
+                    m5 = write5;
+                }
+                if (m5 == null) return;
+                try {
+                    m5.invoke(o, what, a1, 0, text, null);
                 } catch (Throwable t) {
                     synchronized (TwBluetooth.this) {
                         error = "write " + what + ": " + t.getClass().getSimpleName();
@@ -176,7 +220,36 @@ final class TwBluetooth {
                 if (m.arg1 == 0) {
                     if (clean(s3) != null) address = clean(s3);
                     if (clean(s4) != null) name = clean(s4);
+                    phonesChanged();
+                } else {
+                    if (m.arg1 == 1) paired.clear();
+                    if (clean(s3) != null) {
+                        paired.put(clean(s3), clean(s4));
+                        if (clean(s3).equals(address) && clean(s4) != null) name = clean(s4);
+                    }
+                    HzbhdService.PhoneListener l = phoneListener;
+                    if (l != null) {
+                        String[] a = paired.keySet().toArray(new String[0]);
+                        String[] n = paired.values().toArray(new String[0]);
+                        l.onPairedList(a, n);
+                    }
                 }
+                break;
+            case RETURN_SEARCH:
+                if (m.arg1 == 0) {
+                    searching = false;
+                    phonesChanged();
+                } else {
+                    if (m.arg1 == 1) foundAt.clear();
+                    if (clean(s3) != null) {
+                        foundAt.put(clean(s3), m.arg1);
+                        HzbhdService.PhoneListener l = phoneListener;
+                        if (l != null) l.onFound(clean(s3), clean(s4));
+                    }
+                }
+                break;
+            case RETURN_NAME:
+                if (clean(s3) != null) localName = clean(s3);
                 break;
             case RETURN_AV_PLAY:
                 playing = m.arg1 != 0;
@@ -199,7 +272,13 @@ final class TwBluetooth {
         }
     }
 
+    private void phonesChanged() {
+        HzbhdService.PhoneListener l = phoneListener;
+        if (l != null) l.onPhonesChanged();
+    }
+
     private void setConnected(boolean on) {
+        boolean was = connected;
         if (on && !connected) send(GET_PAIR_INFO, 1, 0, 2);
         if (!on) {
             address = null;
@@ -210,6 +289,7 @@ final class TwBluetooth {
             lengthMs = 0;
         }
         connected = on;
+        if (was != on) phonesChanged();
     }
 
     // ---- For TwService -------------------------------------------------------------------------
@@ -256,6 +336,51 @@ final class TwBluetooth {
         if (!connected) return null;
         return new String[]{address, name};
     }
+
+    // ---- Phones (for BtDevices) -----------------------------------------------------------------
+
+    private volatile boolean searching;
+
+    void setPhoneListener(HzbhdService.PhoneListener l) { phoneListener = l; }
+
+    void requestPaired() {
+        send(GET_HFP_INFO, -1, 0, 1);
+        send(GET_PAIR_INFO, 3, 0, 2);
+    }
+
+    void scan(boolean on) {
+        searching = on;
+        if (on) foundAt.clear();
+        send(REQUEST_SEARCH, on ? 255 : 0, 0, 2);
+    }
+
+    /** The address as the module wrote it (it may differ in form from the launcher's). */
+    private String raw(String address) {
+        String n = BtDevices.norm(address);
+        for (String a : paired.keySet()) if (BtDevices.norm(a).equals(n)) return a;
+        for (String a : foundAt.keySet()) if (BtDevices.norm(a).equals(n)) return a;
+        return address;
+    }
+
+    /** A phone from the search pairs and connects by its place in the found list; a paired one by address. */
+    void pair(String address) {
+        String a = raw(address);
+        Integer at = foundAt.get(a);
+        if (searching) scan(false);
+        if (at != null && at > 0) send(REQUEST_SEARCH, at, 0, 2);
+        else connect(a);
+    }
+
+    void connect(String address) {
+        if (searching) scan(false);
+        sendText(REQUEST_HFP, 1, raw(address));
+    }
+
+    void disconnect() {
+        send(REQUEST_HFP, 0, 0, 2);
+    }
+
+    String localName() { return localName; }
 
     String describe() {
         String r;

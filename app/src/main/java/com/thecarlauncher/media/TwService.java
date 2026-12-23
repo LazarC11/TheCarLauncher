@@ -71,6 +71,9 @@ public final class TwService implements UnitBackend {
 
     public boolean hasOwnBluetooth() { return bt != null; }
 
+    /** The unit's Bluetooth module, for the devices page (null with Android's Bluetooth). */
+    public TwBluetooth module() { return bt; }
+
     private TwService(Context c) {
         app = c;
         bt = TwBluetooth.used() ? new TwBluetooth() : null;
@@ -314,7 +317,7 @@ public final class TwService implements UnitBackend {
     public void btPowerOn() {}
 
     @Override
-    public void btConnect(String address, String name) {}
+    public void btConnect(String address, String name) { if (bt != null) bt.connect(address); }
 
     @Override
     public String[] btPhone() { return bt != null ? bt.phone() : null; }

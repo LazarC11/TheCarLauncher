@@ -74,8 +74,7 @@ public final class BtDevices {
     private BtDevices(Context c) {
         app = c;
         load();
-        if ("hzbhd".equals(com.thecarlauncher.unit.Unit.ID)) {
-            HzbhdService.get(c).setPhoneListener(new HzbhdService.PhoneListener() {
+        HzbhdService.PhoneListener phones = new HzbhdService.PhoneListener() {
                 @Override
                 public void onPairedList(final String[] a, final String[] n) {
                     main.post(new Runnable() {
@@ -110,7 +109,12 @@ public final class BtDevices {
                         }
                     });
                 }
-            });
+            };
+        if ("hzbhd".equals(com.thecarlauncher.unit.Unit.ID)) HzbhdService.get(c).setPhoneListener(phones);
+        TwBluetooth tw = twModule();
+        if (tw != null) {
+            tw.setPhoneListener(phones);
+            tw.requestPaired();
         }
         goc().addLineListener(new GocBluetooth.LineListener() {
             @Override
@@ -126,10 +130,57 @@ public final class BtDevices {
 
     /** hzbhd unit whose nForce Bluetooth service answers: everything goes through it. */
     public boolean nforce() {
-        return "hzbhd".equals(com.thecarlauncher.unit.Unit.ID) && hz().btAvailable();
+        if (twModule() != null) return true;
+        return "hzbhd".equals(com.thecarlauncher.unit.Unit.ID) && HzbhdService.get(app).btAvailable();
     }
 
-    private HzbhdService hz() { return HzbhdService.get(app); }
+    /**
+     * The unit's own Bluetooth module, behind one face: hzbhd's nForce service or the TopWay
+     * module on TWUtil channel 8. Both pair, list and connect phones themselves.
+     */
+    private interface Module {
+        String[] btPhone();
+        void requestPaired();
+        void scan(boolean on);
+        void pair(String address);
+        void btConnect(String address, String name);
+        void disconnectAll();
+        void unpair(String address);
+        String localName();
+    }
+
+    private TwBluetooth twModule() {
+        if (!"tw".equals(com.thecarlauncher.unit.Unit.ID)) return null;
+        return TwService.ownBluetooth() ? TwService.get(app).module() : null;
+    }
+
+    private Module hz() {
+        final TwBluetooth tw = twModule();
+        if (tw != null) {
+            return new Module() {
+                public String[] btPhone() { return tw.phone(); }
+                public void requestPaired() { tw.requestPaired(); }
+                public void scan(boolean on) { tw.scan(on); }
+                public void pair(String address) { tw.pair(address); }
+                public void btConnect(String address, String name) { tw.connect(address); }
+                public void disconnectAll() { tw.disconnect(); }
+                // The module can only clear its whole paired list: the phone is forgotten here.
+                public void unpair(String address) {}
+                public String localName() { return tw.localName(); }
+            };
+        }
+        final HzbhdService h = HzbhdService.get(app);
+        return new Module() {
+            public String[] btPhone() { return h.btPhone(); }
+            public void requestPaired() { h.requestPaired(); }
+            public void scan(boolean on) { h.scan(on); }
+            public void pair(String address) { h.pair(address); }
+            public void btConnect(String address, String name) { h.btConnect(address, name); }
+            public void disconnectAll() { h.disconnectAll(); }
+            public void unpair(String address) { h.unpair(address); }
+            public String localName() { return h.localName(); }
+        };
+    }
 
     /** {address, name} of the phone the nForce module has connected, or null. */
     private String[] hzPhone() { return hz().btPhone(); }
