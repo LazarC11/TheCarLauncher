@@ -173,7 +173,7 @@ public class BtDevicesScreen extends Screen implements BtDevices.Listener {
                 render(false);
             }
         });
-        if (!bt().isConnected()) bt().search();
+        if (!bt().isConnected() || bt().searchWhileConnected()) bt().search();
     }
 
     private void render(boolean fade) {
@@ -230,7 +230,7 @@ public class BtDevicesScreen extends Screen implements BtDevices.Listener {
 
     private void buildNew() {
         String name = bt().localName();
-        if (bt().isConnected()) {
+        if (bt().isConnected() && !bt().searchWhileConnected()) {
             note(s("Telefon je povezan. Za novi uređaj prvo ga odspoji.",
                     "A phone is connected. Disconnect it first to add a new device."));
             LinearLayout dis = row(R.drawable.ui_ic_bt, s("Odspoji trenutni telefon", "Disconnect the current phone"), null, false);

@@ -103,6 +103,11 @@ public final class BtDevices {
                 public void onPhonesChanged() {
                     main.post(new Runnable() {
                         public void run() {
+                            TwBluetooth tw = twModule();
+                            if (tw != null && searching && !tw.searching()) {
+                                searching = false;
+                                LoadingBanner.stop("bt-search");
+                            }
                             // Paired (or failed): the paired list says which.
                             if (pairing) hz().requestPaired();
                             changed();
@@ -365,8 +370,11 @@ public final class BtDevices {
         }
     }
 
+    /** TopWay's module searches while a phone is connected (its factory app does so too). */
+    public boolean searchWhileConnected() { return twModule() != null; }
+
     public void search() {
-        if (isConnected()) {
+        if (isConnected() && !searchWhileConnected()) {
             LoadingBanner.flash("bt-search", LoadingBanner.t("Prvo odspoji telefon", "Disconnect the phone first"), 2500);
             return;
         }
@@ -378,6 +386,7 @@ public final class BtDevices {
         LoadingBanner.start("bt-search", LoadingBanner.t("Traženje uređaja…", "Searching for devices…"));
         if (nf) {
             hz().scan(true);
+            // TopWay's module ends the search itself and says so: give it up to 45 s.
             main.postDelayed(new Runnable() {
                 public void run() {
                     if (!searching) return;
@@ -386,7 +395,7 @@ public final class BtDevices {
                     LoadingBanner.stop("bt-search");
                     changed();
                 }
-            }, 15000);
+            }, twModule() != null ? 45000 : 15000);
             return;
         }
         goc().listen(16000);
