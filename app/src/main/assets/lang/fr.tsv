@@ -641,3 +641,20 @@ Help support this unit	Aider la prise en charge de cet appareil
 Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	Envoyer le rapport de l'appareil et ses applications d'usine (radio, Bluetooth, MCU) au développeur ? Ainsi la radio, le Bluetooth et le reste peuvent mieux fonctionner sur cet appareil. Rien de personnel n'est envoyé. Modifiable dans Setup → Logiciel → Rapport de l'appareil.
 Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Envoyer le rapport de l'appareil au développeur ? Ainsi la radio, le Bluetooth et le reste peuvent mieux fonctionner sur cet appareil. Rien de personnel n'est envoyé.
 Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Envoyer le rapport de l'appareil et ses applications d'usine (radio, Bluetooth, MCU) au développeur ? Ainsi la radio, le Bluetooth et le reste peuvent mieux fonctionner sur cet appareil. Rien de personnel n'est envoyé.
+App upload	Envoi des applis
+Factory app upload	Envoi des applications d'usine
+It tries again by itself, quietly, at most every 6 hours.	Il réessaie seul, discrètement, au plus toutes les 6 heures.
+List of the apps	Liste des applications
+Nothing to send	Rien à envoyer
+Send now	Envoyer maintenant
+The factory apps go with every device report (Setup → Software → Device report).	Les applications d'usine accompagnent chaque rapport de l'appareil (Setup → Logiciel → Rapport de l'appareil).
+To	Vers
+Try again	Réessayer
+Upload failed	Échec de l'envoi
+Upload finished	Envoi terminé
+Waiting for the internet	En attente d'Internet
+already there	déjà présent
+in progress	en cours
+show	afficher
+skipped	ignoré
+waiting	en attente

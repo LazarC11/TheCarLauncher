@@ -641,3 +641,20 @@ Help support this unit	Помогнете за поддръжката на то�
 Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	Да се изпратят ли на разработчика отчетът за устройството и фабричните му приложения (радио, Bluetooth, MCU)? Така радиото, Bluetooth и останалото могат да работят по-добре на това устройство. Нищо лично не се изпраща. Може да се промени в Setup → Софтуер → Отчет за устройството.
 Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Да се изпрати ли отчетът за устройството на разработчика? Така радиото, Bluetooth и останалото могат да работят по-добре на това устройство. Нищо лично не се изпраща.
 Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Да се изпратят ли на разработчика отчетът за устройството и фабричните му приложения (радио, Bluetooth, MCU)? Така радиото, Bluetooth и останалото могат да работят по-добре на това устройство. Нищо лично не се изпраща.
+App upload	Изпращане на приложения
+Factory app upload	Изпращане на фабричните приложения
+It tries again by itself, quietly, at most every 6 hours.	Ще опита отново сам, тихо, най-много на всеки 6 часа.
+List of the apps	Списък на приложенията
+Nothing to send	Няма нищо за изпращане
+Send now	Изпрати сега
+The factory apps go with every device report (Setup → Software → Device report).	Фабричните приложения вървят с всеки отчет за устройството (Setup → Софтуер → Отчет за устройството).
+To	В
+Try again	Опитай отново
+Upload failed	Изпращането не успя
+Upload finished	Изпращането завърши
+Waiting for the internet	Чака интернет
+already there	вече е там
+in progress	в ход
+show	покажи
+skipped	пропуснато
+waiting	чака

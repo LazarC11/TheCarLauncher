@@ -641,3 +641,20 @@ Help support this unit	Help de ondersteuning voor dit apparaat
 Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	Het apparaatrapport en de fabrieksapps van dit apparaat (radio, Bluetooth, MCU) naar de ontwikkelaar sturen? Zo kunnen radio, Bluetooth en de rest beter werken op dit apparaat. Er wordt niets persoonlijks verzonden. Wijzigen in Setup → Software → Apparaatrapport.
 Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Het apparaatrapport naar de ontwikkelaar sturen? Zo kunnen radio, Bluetooth en de rest beter werken op dit apparaat. Er wordt niets persoonlijks verzonden.
 Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Het apparaatrapport en de fabrieksapps van dit apparaat (radio, Bluetooth, MCU) naar de ontwikkelaar sturen? Zo kunnen radio, Bluetooth en de rest beter werken op dit apparaat. Er wordt niets persoonlijks verzonden.
+App upload	App-upload
+Factory app upload	Upload van de fabrieksapps
+It tries again by itself, quietly, at most every 6 hours.	Het probeert het zelf opnieuw, stil, hooguit elke 6 uur.
+List of the apps	Lijst van de apps
+Nothing to send	Niets te verzenden
+Send now	Nu verzenden
+The factory apps go with every device report (Setup → Software → Device report).	De fabrieksapps gaan mee met elk apparaatrapport (Setup → Software → Apparaatrapport).
+To	Naar
+Try again	Opnieuw proberen
+Upload failed	Upload mislukt
+Upload finished	Upload voltooid
+Waiting for the internet	Wacht op internet
+already there	al aanwezig
+in progress	bezig
+show	tonen
+skipped	overgeslagen
+waiting	wacht

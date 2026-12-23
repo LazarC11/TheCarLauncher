@@ -641,3 +641,20 @@ Help support this unit	Aita selle seadme toega
 Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	Kas saata arendajale seadme aruanne ja seadme tehaserakendused (raadio, Bluetooth, MCU)? Nii võivad raadio, Bluetooth ja muu sel seadmel paremini töötada. Midagi isiklikku ei saadeta. Muuda: Setup → Tarkvara → Seadme aruanne.
 Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Kas saata seadme aruanne arendajale? Nii võivad raadio, Bluetooth ja muu sel seadmel paremini töötada. Midagi isiklikku ei saadeta.
 Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Kas saata arendajale seadme aruanne ja seadme tehaserakendused (raadio, Bluetooth, MCU)? Nii võivad raadio, Bluetooth ja muu sel seadmel paremini töötada. Midagi isiklikku ei saadeta.
+App upload	Rakenduste saatmine
+Factory app upload	Tehaserakenduste saatmine
+It tries again by itself, quietly, at most every 6 hours.	See proovib ise uuesti, vaikselt, kõige rohkem iga 6 tunni järel.
+List of the apps	Rakenduste loend
+Nothing to send	Pole midagi saata
+Send now	Saada kohe
+The factory apps go with every device report (Setup → Software → Device report).	Tehaserakendused lähevad iga seadme aruandega kaasa (Setup → Tarkvara → Seadme aruanne).
+To	Sihtkoht
+Try again	Proovi uuesti
+Upload failed	Saatmine ebaõnnestus
+Upload finished	Saatmine lõpetatud
+Waiting for the internet	Ootab internetti
+already there	juba olemas
+in progress	käimas
+show	näita
+skipped	vahele jäetud
+waiting	ootab

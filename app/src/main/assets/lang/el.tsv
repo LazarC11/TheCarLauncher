@@ -641,3 +641,20 @@ Help support this unit	Βοηθήστε την υποστήριξη αυτής �
 Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	Να σταλούν η αναφορά συσκευής και οι εργοστασιακές εφαρμογές της μονάδας (ραδιόφωνο, Bluetooth, MCU) στον προγραμματιστή; Έτσι το ραδιόφωνο, το Bluetooth και τα υπόλοιπα θα λειτουργούν καλύτερα σε αυτή τη μονάδα. Τίποτα προσωπικό δεν στέλνεται. Αλλαγή στο Setup → Λογισμικό → Αναφορά συσκευής.
 Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Να σταλεί η αναφορά συσκευής στον προγραμματιστή; Έτσι το ραδιόφωνο, το Bluetooth και τα υπόλοιπα θα λειτουργούν καλύτερα σε αυτή τη μονάδα. Τίποτα προσωπικό δεν στέλνεται.
 Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Να σταλούν η αναφορά συσκευής και οι εργοστασιακές εφαρμογές της μονάδας (ραδιόφωνο, Bluetooth, MCU) στον προγραμματιστή; Έτσι το ραδιόφωνο, το Bluetooth και τα υπόλοιπα θα λειτουργούν καλύτερα σε αυτή τη μονάδα. Τίποτα προσωπικό δεν στέλνεται.
+App upload	Αποστολή εφαρμογών
+Factory app upload	Αποστολή εργοστασιακών εφαρμογών
+It tries again by itself, quietly, at most every 6 hours.	Θα ξαναδοκιμάσει μόνο του, αθόρυβα, το πολύ κάθε 6 ώρες.
+List of the apps	Λίστα εφαρμογών
+Nothing to send	Τίποτα για αποστολή
+Send now	Αποστολή τώρα
+The factory apps go with every device report (Setup → Software → Device report).	Οι εργοστασιακές εφαρμογές πηγαίνουν με κάθε αναφορά συσκευής (Setup → Λογισμικό → Αναφορά συσκευής).
+To	Σε
+Try again	Δοκιμάστε ξανά
+Upload failed	Η αποστολή απέτυχε
+Upload finished	Η αποστολή ολοκληρώθηκε
+Waiting for the internet	Αναμονή για internet
+already there	υπάρχει ήδη
+in progress	σε εξέλιξη
+show	εμφάνιση
+skipped	παραλείφθηκε
+waiting	σε αναμονή

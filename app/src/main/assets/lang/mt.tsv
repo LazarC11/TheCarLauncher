@@ -641,3 +641,20 @@ Help support this unit	Għin l-appoġġ għal din l-unità
 Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	Nibagħtu r-rapport tal-apparat u l-apps tal-fabbrika ta' din l-unità (radju, Bluetooth, MCU) lill-iżviluppatur? Hekk ir-radju, il-Bluetooth u l-bqija jistgħu jaħdmu aħjar fuq din l-unità. Xejn personali ma jintbagħat. Tista' tibdel dan f'Setup → Softwer → Rapport tal-apparat.
 Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Nibagħtu r-rapport tal-apparat lill-iżviluppatur? Hekk ir-radju, il-Bluetooth u l-bqija jistgħu jaħdmu aħjar fuq din l-unità. Xejn personali ma jintbagħat.
 Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Nibagħtu r-rapport tal-apparat u l-apps tal-fabbrika ta' din l-unità (radju, Bluetooth, MCU) lill-iżviluppatur? Hekk ir-radju, il-Bluetooth u l-bqija jistgħu jaħdmu aħjar fuq din l-unità. Xejn personali ma jintbagħat.
+App upload	Tlugħ tal-apps
+Factory app upload	Tlugħ tal-apps tal-fabbrika
+It tries again by itself, quietly, at most every 6 hours.	Jerġa' jipprova waħdu, bil-kwiet, l-aktar kull 6 sigħat.
+List of the apps	Lista tal-apps
+Nothing to send	Xejn x'jintbagħat
+Send now	Ibgħat issa
+The factory apps go with every device report (Setup → Software → Device report).	L-apps tal-fabbrika jmorru ma' kull rapport tal-apparat (Setup → Softwer → Rapport tal-apparat).
+To	Lejn
+Try again	Erġa' pprova
+Upload failed	It-tlugħ ma rnexxiex
+Upload finished	It-tlugħ lest
+Waiting for the internet	Qed jistenna l-internet
+already there	diġà hemm
+in progress	għaddej
+show	uri
+skipped	maqbuż
+waiting	qed jistenna

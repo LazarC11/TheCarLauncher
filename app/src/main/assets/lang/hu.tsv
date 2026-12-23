@@ -641,3 +641,20 @@ Help support this unit	Segítsen az egység támogatásában
 Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	Elküldjük a fejlesztőnek az eszközjelentést és az egység gyári alkalmazásait (rádió, Bluetooth, MCU)? Így a rádió, a Bluetooth és a többi jobban működhet ezen az egységen. Semmi személyes nem megy el. Módosítás: Setup → Szoftver → Eszközjelentés.
 Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Elküldjük az eszközjelentést a fejlesztőnek? Így a rádió, a Bluetooth és a többi jobban működhet ezen az egységen. Semmi személyes nem megy el.
 Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Elküldjük a fejlesztőnek az eszközjelentést és az egység gyári alkalmazásait (rádió, Bluetooth, MCU)? Így a rádió, a Bluetooth és a többi jobban működhet ezen az egységen. Semmi személyes nem megy el.
+App upload	Alkalmazások küldése
+Factory app upload	Gyári alkalmazások küldése
+It tries again by itself, quietly, at most every 6 hours.	Magától újrapróbálja, csendben, legfeljebb 6 óránként.
+List of the apps	Az alkalmazások listája
+Nothing to send	Nincs mit küldeni
+Send now	Küldés most
+The factory apps go with every device report (Setup → Software → Device report).	A gyári alkalmazások minden eszközjelentéssel mennek (Setup → Szoftver → Eszközjelentés).
+To	Ide
+Try again	Újra
+Upload failed	A küldés nem sikerült
+Upload finished	A küldés kész
+Waiting for the internet	Internetre vár
+already there	már megvan
+in progress	folyamatban
+show	megjelenítés
+skipped	kihagyva
+waiting	vár

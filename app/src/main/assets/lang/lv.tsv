@@ -641,3 +641,20 @@ Help support this unit	Palīdziet atbalstīt šo ierīci
 Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent. You can change this in Setup → Software → Device report.	Vai nosūtīt izstrādātājam ierīces atskaiti un šīs ierīces rūpnīcas lietotnes (radio, Bluetooth, MCU)? Tā radio, Bluetooth un pārējais var labāk darboties šajā ierīcē. Nekas personisks netiek sūtīts. Mainīt: Setup → Programmatūra → Ierīces atskaite.
 Send the device report to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Vai nosūtīt ierīces atskaiti izstrādātājam? Tā radio, Bluetooth un pārējais var labāk darboties šajā ierīcē. Nekas personisks netiek sūtīts.
 Send the device report and this unit's factory apps (radio, Bluetooth, MCU) to the developer? That way the radio, Bluetooth and the rest can work better on this unit. Nothing personal is sent.	Vai nosūtīt izstrādātājam ierīces atskaiti un šīs ierīces rūpnīcas lietotnes (radio, Bluetooth, MCU)? Tā radio, Bluetooth un pārējais var labāk darboties šajā ierīcē. Nekas personisks netiek sūtīts.
+App upload	Lietotņu sūtīšana
+Factory app upload	Rūpnīcas lietotņu sūtīšana
+It tries again by itself, quietly, at most every 6 hours.	Tā pati mēģinās vēlreiz, klusi, ne biežāk kā ik pēc 6 stundām.
+List of the apps	Lietotņu saraksts
+Nothing to send	Nav ko sūtīt
+Send now	Sūtīt tagad
+The factory apps go with every device report (Setup → Software → Device report).	Rūpnīcas lietotnes tiek sūtītas ar katru ierīces atskaiti (Setup → Programmatūra → Ierīces atskaite).
+To	Uz
+Try again	Mēģināt vēlreiz
+Upload failed	Sūtīšana neizdevās
+Upload finished	Sūtīšana pabeigta
+Waiting for the internet	Gaida internetu
+already there	jau ir
+in progress	notiek
+show	rādīt
+skipped	izlaists
+waiting	gaida

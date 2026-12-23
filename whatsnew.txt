@@ -1,8 +1,12 @@
 [en]
-- Fixed: the factory apps that go with a device report are retried quietly in the background (at most every 6 hours, 5 times) instead of showing a banner every time the unit gets online.
+- New App upload page, laid out like Software update: the device report and each factory app with its own progress bar, and where it goes. It opens after sending a device report and from Setup → Software → Device report.
+- The report goes up first and the apps from the smallest; an upload cut short (unit switched off) carries on at the next start.
+- Retries after a failure are quiet (no banner), at most every 6 hours and 5 times.
 - The question after an update is shown only once, even when it is closed without an answer.
-- Device reports now say how the last factory app upload went, with the reason when it failed.
+- Device reports say how the last factory app upload went, with the reason when it failed.
 [sr]
-- Ispravljeno: fabričke aplikacije koje idu uz izveštaj o uređaju ponovo se šalju tiho u pozadini (najviše na svakih 6 sati, 5 puta) umesto da se traka pojavi svaki put kada uređaj dobije internet.
+- Nova stranica Slanje aplikacija, kao Ažuriranje softvera: izveštaj o uređaju i svaka fabrička aplikacija sa svojom trakom napretka i odredištem. Otvara se posle slanja izveštaja o uređaju i iz Setup → Softver → Izveštaj o uređaju.
+- Izveštaj ide prvi, a aplikacije od najmanje; prekinuto slanje (isključen uređaj) nastavlja se pri sledećem pokretanju.
+- Ponovni pokušaji posle greške su tihi (bez trake), najviše na svakih 6 sati i 5 puta.
 - Pitanje posle ažuriranja prikazuje se samo jednom, čak i kada se zatvori bez odgovora.
-- Izveštaji o uređaju sada navode kako je prošlo poslednje slanje fabričkih aplikacija, sa razlogom ako nije uspelo.
+- Izveštaji o uređaju navode kako je prošlo poslednje slanje fabričkih aplikacija, sa razlogom ako nije uspelo.
