@@ -27,7 +27,9 @@ text still missing a translation. The screenshots below use English.
 ## Compatibility
 
 Each head-unit family gets its own APK. *Setup → Software update* detects the unit and installs
-the matching one; on a first install, pick it from the [latest release](../../releases/latest).
+the matching one; on a first install, use **MibDroid.apk** from the [latest release](../../releases/latest).
+Since 4.21.0 the releases page shows only MibDroid.apk: the unit builds, `units.json` and the Magisk
+zip are in the [`builds` branch](../../tree/builds), one folder per release tag (`builds/v4.21.0/…`).
 
 ### How Software update finds the right APK (4.12.0 and newer)
 
@@ -471,7 +473,8 @@ The text and icons are a touch dimmer than the screen content, like the factory 
 
 1. Download **MibDroid.apk** from the latest release on the [Releases page](../../releases). It runs on
    every unit; on first start its setup assistant recognises the unit and installs the build made
-   for it over itself (same app). The per-unit APKs (`TheCarLauncher*.apk`) are still there too.
+   for it over itself (same app). The per-unit APKs (`TheCarLauncher*.apk`) are in the
+   [`builds` branch](../../tree/builds), in the folder of each release tag.
    Builds of `main` are published as releases (`v4.6.0`); other branches publish test builds
    (pre-releases, `build-N`).
 2. Copy it to a USB stick, or download it on the unit, and open it. Allow *Install unknown apps*
@@ -523,7 +526,7 @@ Making a skin from another train:
 
 ### As a system app (Magisk module)
 
-Each release also carries **TheCarLauncher-magisk.zip**, a Magisk module that installs the launcher
+Each release also has **TheCarLauncher-magisk.zip** (in its folder of the [`builds` branch](../../tree/builds)), a Magisk module that installs the launcher
 as a privileged system app (`/system/priv-app`), mounted by Magisk at boot without changing the
 system partition. As a system app it updates itself silently and can use the privileged permissions
 listed in `magisk/system/etc/permissions/privapp-permissions-com.thecarlauncher.xml` (installing

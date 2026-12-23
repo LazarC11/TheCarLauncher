@@ -110,6 +110,41 @@ jobs:
             echo 'WHATSNEW_EOF'
           } >> "$GITHUB_ENV"
 
+      # Releases show only MibDroid.apk. The unit builds, units.json and the Magisk zip go into the
+      # "builds" branch, one folder per tag (builds/<tag>/...), which the launcher reads since 4.21.0.
+      # Bridge: launchers older than 4.21.0 only look at release files, so main releases keep the
+      # unit files too while BRIDGE_UNIT_FILES is "yes"; set it to "no" once units are on 4.21.0+.
+      - name: Unit builds into the builds branch
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R: ${{ github.repository }}
+          BRIDGE_UNIT_FILES: "yes"
+        run: |
+          if [ "$GITHUB_REF" = refs/heads/main ]; then TAG="v$VNAME"; else TAG="build-$GITHUB_RUN_NUMBER"; fi
+          FILES="TheCarLauncher.apk TheCarLauncher_hzbhd.apk TheCarLauncher_carsvc.apk TheCarLauncher_syu.apk TheCarLauncher_hcn.apk TheCarLauncher_tw.apk units.json TheCarLauncher-magisk.zip"
+          for try in 1 2 3 4; do
+            rm -rf "$RUNNER_TEMP/b" && mkdir "$RUNNER_TEMP/b" && cd "$RUNNER_TEMP/b"
+            git init -q && git remote add origin "https://x-access-token:$GH_TOKEN@github.com/$R.git"
+            if git fetch -q --depth 1 origin builds 2>/dev/null; then git checkout -q FETCH_HEAD -- . ; fi
+            mkdir -p "$TAG" && (cd "$GITHUB_WORKSPACE" && cp $FILES "$RUNNER_TEMP/b/$TAG/")
+            # Keep the newest 3 versions and the newest 2 test builds (same as the releases page).
+            ls -d v*/ 2>/dev/null | tr -d / | sort -V | head -n -3 | xargs -r rm -rf
+            ls -d build-*/ 2>/dev/null | tr -d / | sort -V | head -n -2 | xargs -r rm -rf
+            printf 'Unit builds of MibDroid, one folder per release tag. Read by the launcher; download MibDroid.apk from the Releases page.\n' > README.md
+            git add -A && git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Unit builds of $TAG"
+            # One commit, replaced each time, so old APKs don't pile up in the history.
+            git push -qf origin HEAD:refs/heads/builds && break
+            sleep $((try * 10))
+          done
+          cd "$GITHUB_WORKSPACE"
+          for f in $FILES; do curl -fsI "https://raw.githubusercontent.com/$R/builds/$TAG/$f" > /dev/null || sleep 20; done
+          if [ "$GITHUB_REF" = refs/heads/main ] && [ "$BRIDGE_UNIT_FILES" = yes ]; then
+            { echo 'RELEASE_FILES<<RF_EOF'; echo MibDroid.apk; echo $FILES | tr ' ' '\n'; echo RF_EOF; } >> "$GITHUB_ENV"
+          else
+            echo "RELEASE_FILES=MibDroid.apk" >> "$GITHUB_ENV"
+          fi
+
       - name: Publish release (main)
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
@@ -118,15 +153,7 @@ jobs:
           name: MibDroid ${{ env.VNAME }}
           target_commitish: ${{ github.sha }}
           files: |
-            TheCarLauncher.apk
-            TheCarLauncher_hzbhd.apk
-            TheCarLauncher_carsvc.apk
-            TheCarLauncher_syu.apk
-            TheCarLauncher_hcn.apk
-            TheCarLauncher_tw.apk
-            MibDroid.apk
-            units.json
-            TheCarLauncher-magisk.zip
+            ${{ env.RELEASE_FILES }}
           prerelease: false
           make_latest: true
           body: |
@@ -135,7 +162,8 @@ jobs:
 
             versionName: ${{ env.VNAME }}
             versionCode: ${{ env.VCODE }}
-            Download **MibDroid.apk**: it works on every unit and its setup assistant installs the version made for your unit. Or pick the build for your unit directly: **TheCarLauncher.apk** (UIS7862 / QF units), **TheCarLauncher_hzbhd.apk** (Allwinner T3 / hzbhd units), **TheCarLauncher_carsvc.apk** (android.car firmware units) **TheCarLauncher_syu.apk** (SYU / FYT units) **TheCarLauncher_hcn.apk** (MediaTek MT8163 / hcn units) or **TheCarLauncher_tw.apk** (TopWay TS units) below, or update from Setup → Software update on the head unit (it picks the right one). Coming from an older version on a newly supported unit: run Software update twice (the first update brings the QF build, the second switches to the build for your unit).
+            unitBuilds: builds
+            Download **MibDroid.apk**: it works on every unit, and its setup assistant installs the version made for your unit. Already installed: Setup → Software update on the head unit picks the right build by itself.
 
       - name: Publish test build (other branches)
         if: github.event_name == 'push' && github.ref != 'refs/heads/main'
@@ -145,15 +173,7 @@ jobs:
           name: MibDroid ${{ env.VNAME }} test build ${{ github.run_number }}
           target_commitish: ${{ github.sha }}
           files: |
-            TheCarLauncher.apk
-            TheCarLauncher_hzbhd.apk
-            TheCarLauncher_carsvc.apk
-            TheCarLauncher_syu.apk
-            TheCarLauncher_hcn.apk
-            TheCarLauncher_tw.apk
-            MibDroid.apk
-            units.json
-            TheCarLauncher-magisk.zip
+            ${{ env.RELEASE_FILES }}
           prerelease: true
           make_latest: false
           body: |
@@ -164,7 +184,8 @@ jobs:
 
             versionName: ${{ env.VNAME }}
             versionCode: ${{ env.VCODE }}
-            Download **MibDroid.apk** (any unit, installs the right build) or **TheCarLauncher.apk** (QF), **TheCarLauncher_hzbhd.apk** (hzbhd), **TheCarLauncher_carsvc.apk** (android.car) **TheCarLauncher_syu.apk** (SYU / FYT) **TheCarLauncher_hcn.apk** (MT8163 / hcn) or **TheCarLauncher_tw.apk** (TopWay TS) below and open it on the head unit to install.
+            unitBuilds: builds
+            Download **MibDroid.apk** (any unit, installs the right build) and open it on the head unit to install.
 
       # Keeps the releases page short: the newest 3 versions and the newest test build stay (the
       # launcher only updates from the newest release, and "Test builds" from the newest test
